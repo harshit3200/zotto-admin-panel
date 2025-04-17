@@ -95,6 +95,11 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             path: "/order",
           },
           {
+            icon: <FiShoppingBag size={20} />,
+            label: "Send Notification",
+            path: "/sendNotification",
+          },
+          {
             icon: <IoIosCard size={20} />,
             label: "Banner",
             path: "/banner",

@@ -13,6 +13,27 @@ import EditDelBoy from "../pages/modules/DeliveryBoy/EditDelBoy.jsx";
 import Payments from "../pages/modules/DeliveryBoy/Payments.jsx";
 import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
 
+// product imports
+import ProductList from '../pages/modules/product/ProductList.jsx';
+import AddProduct from '../pages/modules/product/AddProduct.jsx';
+import ViewProductDetails from '../pages/modules/product/ViewProductDetails.jsx';
+import EditProductDetails from '../pages/modules/product/EditProductDetails.jsx';
+import AssignProductToBranch from '../pages/modules/product/AssignProductToBranch.jsx';
+
+// order imports
+import Order from '../pages/modules/order/Order.jsx';
+import ViewOrderDetails from '../pages/modules/order/ViewOrderDetails.jsx';
+
+// banner import
+import Banner from '../pages/modules/banner/Banner.jsx';
+import AddBanner from '../pages/modules/banner/AddBanner.jsx';
+import EditBannerList from '../pages/modules/banner/EditBannerList.jsx';
+
+// send notification import
+import SendNotification from '../pages/modules/notification/SendNotification.jsx';
+
+
+
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
@@ -91,8 +112,30 @@ const PublicRoute = () => {
             </Layout>
           }
         />
-      </Route>
-    </Routes>
+
+
+  {/* product routes */}
+   <Route path="/products" element={<Layout><ProductList /></Layout>}/>
+   <Route path="/products/addProduct" element={<Layout><AddProduct /></Layout>}/>
+   <Route path="/products/viewProduct" element={<Layout><ViewProductDetails /></Layout>}/>
+   <Route path="/products/editProduct" element={<Layout><EditProductDetails /></Layout>}/>
+   <Route path="/products/assignBranch" element={<Layout><AssignProductToBranch /></Layout>}/>
+
+   {/* order routes*/}
+   <Route path="/order" element={<Layout><Order /></Layout>}/>
+   <Route path="/order/viewOrder" element={<Layout><ViewOrderDetails /></Layout>}/>
+
+   {/* Banner routes */}
+   <Route path="/banner" element={<Layout><Banner /></Layout>}/>
+   <Route path="/banner/aadbannerlist" element={<Layout><AddBanner /></Layout>}/>
+   <Route path="/banner/editbannerlist" element={<Layout><EditBannerList /></Layout>}/>
+
+   {/* send notification route */}
+   <Route path="/sendNotification" element={<Layout><SendNotification /></Layout>}/>
+
+
+  </Route>      
+  </Routes>
   )
 };
 
