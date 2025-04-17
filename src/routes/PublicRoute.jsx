@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
 import Login from "../pages/auth/Login.jsx";
+import CustomerList from '../pages/modules/customer/CustomerList.jsx'
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -16,6 +17,19 @@ const PublicRoute = () => {
           <Login />
         }
       />
+      <Route
+          path="/example"
+          element={
+            <Layout
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+            >
+              <CustomerList />
+            </Layout>
+          }
+        />
+
+
       <Route element={<ProtectedRoute />}>
 
         {/* User Management  */}
