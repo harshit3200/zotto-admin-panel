@@ -75,14 +75,9 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             path: "/customers",
           },
           {
-            icon: <BsBoxSeam size={25} />,
-            label: "Products",
-            path: "/products",
-          },
-          {
-            icon: <FiShoppingBag size={20} />,
-            label: "Order Receive",
-            path: "/orderreceive",
+            icon: <MdOutlineWarehouse size={20} />,
+            label: "Branch",
+            path: "/branch",
           },
           {
             icon: <GiScooter size={20} />,
@@ -90,9 +85,24 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             path: "/deliveryboy",
           },
           {
-            icon: <MdOutlineWarehouse size={20} />,
-            label: "Branch Details",
-            path: "/branchdetails",
+            icon: <BsBoxSeam size={25} />,
+            label: "Products",
+            path: "/products",
+          },
+          {
+            icon: <FiShoppingBag size={20} />,
+            label: "Order",
+            path: "/order",
+          },
+          {
+            icon: <IoIosCard size={20} />,
+            label: "Banner",
+            path: "/banner",
+          },
+          {
+            icon: <IoIosCard size={20} />,
+            label: "Customer Testimonial",
+            path: "/customerTestimonial",
           },
           {
             icon: <IoIosCard size={20} />,
@@ -110,7 +120,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             <div
               key={index}
               onClick={() => item.path && handleNavigation(item.path)}
-              className={`flex items-center gap-3 text-sm rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${
+              className={`flex items-center gap-3 text-sm rounded-2xl px-2 p-1.5 cursor-pointer transition-all duration-300 ${
                 isActive
                   ? "text-white bg-[#FF6584]":"text-[#FF6584] shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
                   

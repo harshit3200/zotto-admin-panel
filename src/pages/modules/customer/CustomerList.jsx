@@ -59,7 +59,7 @@ const CustomerList = () => {
 
       </div>
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        {/* <h1 className="ml-1">Select Branch</h1> */}
+        <h1 className="ml-1">Select Branch</h1>
         <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
           <button
             onClick={() => setIsOpen(!isOpen)}
