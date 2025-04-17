@@ -15,8 +15,8 @@ const Header = () => {
   const dropdownRef = useRef(null);
   const imageRef = useRef(null); 
   const setAdminInfo = useSetRecoilState(adminAuthState);
-  const {resetAdmin} = useLogin()
-  const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
+  // const {resetAdmin} = useLogin()
+  // const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
 
   const handleNavigation = (path) => {
     navigate(path);
@@ -43,12 +43,12 @@ const Header = () => {
     };
   }, [isOpen]);
 
-  const handleLogout = () => {
-    setAdminInfo({ isAuthenticated: false }); // Update state first
-    sessionStorage.clear(); // Clear session storage
-    resetAdmin()
-    navigate("/"); // Navigate afterward
-};
+//   const handleLogout = () => {
+//     setAdminInfo({ isAuthenticated: false }); // Update state first
+//     sessionStorage.clear(); // Clear session storage
+//     resetAdmin()
+//     navigate("/"); // Navigate afterward
+// };
 
   return (
     <div className="bg-white  p-4 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
@@ -99,7 +99,8 @@ const Header = () => {
 
         <div className="px-4 cursor-pointer" ref={dropdownRef}>
           <div className="flex" onClick={() => setIsOpen(!isOpen)}>
-            <span className="text-black text-sm font-medium">{adminProfile.firstName} {adminProfile?.lastName}</span>
+            <span className="text-black text-sm font-medium">Admin</span>
+            {/* <span className="text-black text-sm font-medium">{adminProfile.firstName} {adminProfile?.lastName}</span> */}
               <RiArrowDropDownLine
             className={`text-2xl ${isOpen ? " " : "invisible"} `}
             

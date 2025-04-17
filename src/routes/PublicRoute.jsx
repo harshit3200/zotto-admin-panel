@@ -4,6 +4,14 @@ import { Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
 import Login from "../pages/auth/Login.jsx";
+import Customerlist from "../pages/modules/customer/CustomerList.jsx";
+import EditCustomerInfo from "../pages/modules/customer/EditCustomerInfo.jsx";
+import ViewInfo from "../pages/modules/customer/ViewInfo.jsx";
+import DeliveryBoy from "../pages/modules/DeliveryBoy/DeliveryBoy.jsx";
+import AddDelBoy from "../pages/modules/DeliveryBoy/AddDelBoy.jsx";
+import EditDelBoy from "../pages/modules/DeliveryBoy/EditDelBoy.jsx";
+import Payments from "../pages/modules/DeliveryBoy/Payments.jsx";
+import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -16,21 +24,73 @@ const PublicRoute = () => {
           <Login />
         }
       />
-      <Route element={<ProtectedRoute />}>
+      <Route >
 
         {/* User Management  */}
-        <Route
-          path="/example"
+   <Route
+          path="/customers"
           element={
-            <Layout
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-            >
-              {/* <UserManagementPanel /> */}
+            <Layout>
+             <Customerlist />
             </Layout>
           }
         />
-
+   <Route
+          path="/customers/editCustomerInfo"
+          element={
+            <Layout>
+             <EditCustomerInfo />
+            </Layout>
+          }
+        />
+   <Route
+          path="/customers/viewInfo"
+          element={
+            <Layout>
+             <ViewInfo />
+            </Layout>
+          }
+        />
+   <Route
+          path="/deliveryBoy"
+          element={
+            <Layout>
+             <DeliveryBoy />
+            </Layout>
+          }
+        />
+   <Route
+          path="/deliveryBoy/addDelBoy"
+          element={
+            <Layout>
+             <AddDelBoy />
+            </Layout>
+          }
+        />
+   <Route
+          path="/deliveryBoy/editDelBoy"
+          element={
+            <Layout>
+             <EditDelBoy />
+            </Layout>
+          }
+        />
+   <Route
+          path="/payments"
+          element={
+            <Layout>
+             <Payments />
+            </Layout>
+          }
+        />
+   <Route
+          path="/deliveryBoy/viewDelInfo"
+          element={
+            <Layout>
+             <ViewDelInfo />
+            </Layout>
+          }
+        />
       </Route>
     </Routes>
   )
