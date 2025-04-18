@@ -67,7 +67,7 @@ const ReferAndEarnEdit = () => {
         <div className="space-x-2">
           <button
             onClick={handleUpdate}
-            className="bg-red-700 text-white rounded-md px-14 text-md tracking-wide py-3"
+            className="bg-[#FF6584] text-white rounded-md px-14 text-md tracking-wide py-3"
           >
             Update
           </button>

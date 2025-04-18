@@ -3,33 +3,227 @@ import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
-// import Login from "../pages/auth/Login.jsx";
+import Login from "../pages/auth/Login.jsx";
+import Customerlist from "../pages/modules/customer/CustomerList.jsx";
+import EditCustomerInfo from "../pages/modules/customer/EditCustomerInfo.jsx";
+import ViewInfo from "../pages/modules/customer/ViewInfo.jsx";
+import DeliveryBoy from "../pages/modules/DeliveryBoy/DeliveryBoy.jsx";
+import AddDelBoy from "../pages/modules/DeliveryBoy/AddDelBoy.jsx";
+import EditDelBoy from "../pages/modules/DeliveryBoy/EditDelBoy.jsx";
+import Payments from "../pages/modules/DeliveryBoy/Payments.jsx";
+import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
 
+// product imports
+import ProductList from "../pages/modules/product/ProductList.jsx";
+import AddProduct from "../pages/modules/product/AddProduct.jsx";
+import ViewProductDetails from "../pages/modules/product/ViewProductDetails.jsx";
+import EditProductDetails from "../pages/modules/product/EditProductDetails.jsx";
+import AssignProductToBranch from "../pages/modules/product/AssignProductToBranch.jsx";
 
+// order imports
+import Order from "../pages/modules/order/Order.jsx";
+import ViewOrderDetails from "../pages/modules/order/ViewOrderDetails.jsx";
+
+// banner import
+import Banner from "../pages/modules/banner/Banner.jsx";
+import AddBanner from "../pages/modules/banner/AddBanner.jsx";
+import EditBannerList from "../pages/modules/banner/EditBannerList.jsx";
+
+// send notification import
+import SendNotification from "../pages/modules/notification/SendNotification.jsx";
+
+// setting
 import AppSetting from "../pages/modules/setting/AppSetting.jsx";
 import Pravicy_policy from "../pages/modules/setting/Privacy_policy.jsx";
 import Terms_condition from "../pages/modules/setting/Terms_condition.jsx";
 import AboutUs from "../pages/modules/setting/AboutUs.jsx";
 import ReferAndEarnEdit from "../pages/modules/setting/ReferAndEarnEdit.jsx";
+
+// CustomerTestimonial
+import CustomerTestimonial from "../pages/modules/customertestimonial/CustomerTestimonial.jsx";
+import AddCustomerTestimonial from '../pages/modules/customertestimonial/AddCustomerTestimonial.jsx';
+import EditCustomerTestimonial from "../pages/modules/customertestimonial/EditCustomerTestimonial.jsx";
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
   return (
     <Routes>
-      {/* <Route element={<ProtectedRoute />}> */}
-
+      <Route path="/" element={<Login />} />
+      <Route>
         {/* User Management  */}
-  
-        <Route path="/" element={<Layout><AppSetting /></Layout>} />
-        <Route path="/app-setting" element={<Layout><AppSetting /></Layout>} />
-        <Route path="/app-setting/editTerm" element={<Layout><Terms_condition /></Layout>} />
-        <Route path="/app-setting/ReferAndEarn" element={<Layout><ReferAndEarnEdit /></Layout>} />
-        <Route path="/app-setting/AboutUs" element={<Layout><AboutUs /></Layout>} />
-        <Route path="/app-setting/editPrivacy" element={<Layout><Pravicy_policy /></Layout>} />
+        <Route
+          path="/customers"
+          element={
+            <Layout>
+              <Customerlist />
+            </Layout>
+          }
+        />
+        <Route
+          path="/customers/editCustomerInfo"
+          element={
+            <Layout>
+              <EditCustomerInfo />
+            </Layout>
+          }
+        />
+        <Route
+          path="/customers/viewInfo"
+          element={
+            <Layout>
+              <ViewInfo />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy"
+          element={
+            <Layout>
+              <DeliveryBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/addDelBoy"
+          element={
+            <Layout>
+              <AddDelBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/editDelBoy"
+          element={
+            <Layout>
+              <EditDelBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/payments"
+          element={
+            <Layout>
+              <Payments />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/viewDelInfo"
+          element={
+            <Layout>
+              <ViewDelInfo />
+            </Layout>
+          }
+        />
 
-      {/* </Route> */}
+        {/* product routes */}
+        <Route
+          path="/products"
+          element={
+            <Layout>
+              <ProductList />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/addProduct"
+          element={
+            <Layout>
+              <AddProduct />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/viewProduct"
+          element={
+            <Layout>
+              <ViewProductDetails />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/editProduct"
+          element={
+            <Layout>
+              <EditProductDetails />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/assignBranch"
+          element={
+            <Layout>
+              <AssignProductToBranch />
+            </Layout>
+          }
+        />
+
+        {/* order routes*/}
+        <Route
+          path="/order"
+          element={
+            <Layout>
+              <Order />
+            </Layout>
+          }
+        />
+        <Route
+          path="/order/viewOrder"
+          element={
+            <Layout>
+              <ViewOrderDetails />
+            </Layout>
+          }
+        />
+
+        {/* Banner routes */}
+        <Route
+          path="/banner"
+          element={
+            <Layout>
+              <Banner />
+            </Layout>
+          }
+        />
+        <Route
+          path="/banner/aadbannerlist"
+          element={
+            <Layout>
+              <AddBanner />
+            </Layout>
+          }
+        />
+        <Route
+          path="/banner/editbannerlist"
+          element={
+            <Layout>
+              <EditBannerList />
+            </Layout>
+          }
+        />
+
+        {/* send notification route */}
+        <Route
+          path="/sendNotification"
+          element={
+            <Layout>
+              <SendNotification />
+            </Layout>
+          }
+        />
+{/* setting routes */}
+        <Route path="/app-setting" element={<Layout><AppSetting /></Layout> } />
+        <Route path="/app-setting/editTerm" element={<Layout><Terms_condition /></Layout> }/>
+        <Route path="/app-setting/editPrivacy" element={<Layout><Pravicy_policy /></Layout> }/>
+        <Route path="/app-setting/AboutUs" element={<Layout><AboutUs /></Layout> }/>
+
+        <Route path="/customer-testimonial" element={<Layout><CustomerTestimonial /></Layout> }/>
+        <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout> }/>
+        <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout> }/>
+       
+      </Route>
     </Routes>
-  )
+  );
 };
 
 export default PublicRoute;

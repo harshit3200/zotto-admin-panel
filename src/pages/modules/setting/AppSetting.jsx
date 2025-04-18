@@ -21,7 +21,6 @@ const AppSetting = () => {
 
   return (
     <><div className="flex gap-4 items-center bg-white py-4 px-4 my-2">
-      <img src={LeftArrow} alt="Back" className="w-10 h-10 cursor-pointer" />
       <h1 className="text-3xl font-semibold my-4">Setting</h1>
     </div>
       <div className="bg-white py-4 flex flex-col gap-4">
