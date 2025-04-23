@@ -26,14 +26,9 @@ dist-ssr
 .env
 kqk-fpbh-duf
 
-
-
-Abhay Kumar Mishra
-10:53
-
-
 # Dependencies
 node_modules
+package-lock.json
 
 # Build files
 dist
