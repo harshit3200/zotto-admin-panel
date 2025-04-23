@@ -8,10 +8,8 @@ import { MdOutlineWarehouse } from "react-icons/md";
 import { IoIosCard } from "react-icons/io";
 import { IoSettingsOutline, IoLogOut } from "react-icons/io5";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useSetRecoilState } from "recoil";
-import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
-import useLogin from "../../hooks/auth/useLogin";
-import logo from '../../assets/logo.png'
+
+import logo from "../../assets/logo.png";
 
 const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   const navigate = useNavigate();
@@ -19,18 +17,16 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   // const setAdminInfo = useSetRecoilState(adminAuthState);
   // const {resetAdmin} = useLogin()
 
-
   const handleNavigation = (path) => {
     navigate(path);
   };
 
-//   const handleLogout = () => {
-//     setAdminInfo({ isAuthenticated: false }); // Update state first
-//     sessionStorage.clear(); // Clear session storage
-//     // resetAdmin()
-//     navigate("/"); // Navigate afterward
-// };
-
+  //   const handleLogout = () => {
+  //     setAdminInfo({ isAuthenticated: false }); // Update state first
+  //     sessionStorage.clear(); // Clear session storage
+  //     // resetAdmin()
+  //     navigate("/"); // Navigate afterward
+  // };
 
   return (
     <aside
@@ -38,7 +34,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         isCollapsed ? "w-20" : "w-[300px]"
       } text-white flex flex-col`}
     >
-      {/* Sidebar Header */}  
+      {/* Sidebar Header */}
       <div className="shadow-sm flex bg-white items-center justify-between h-14 border-b-2 px-2 relative ">
         {!isCollapsed && (
           <img
@@ -57,7 +53,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             }`}
             size={24}
             onClick={toggleSidebar}
-          /> 
+          />
         </div>
       </div>
 
@@ -65,7 +61,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       <section className="space-y-4 bg-[#FFFFFF] pl-4 pt-5 text-[20px] flex-grow ">
         {[
           {
-            icon: <MdOutlineDashboard size={20}/>,
+            icon: <MdOutlineDashboard size={20} />,
             label: "DashBoard",
             path: "/dashboard",
           },
@@ -107,7 +103,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
           {
             icon: <IoIosCard size={20} />,
             label: "Customer Testimonial",
-            path: "/customerTestimonial",
+            path: "/customer-testimonial",
           },
           {
             icon: <IoIosCard size={20} />,
@@ -117,7 +113,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
           {
             icon: <IoSettingsOutline size={20} />,
             label: "Setting",
-            path: "/settings",
+            path: "/app-setting",
           },
         ].map((item, index) => {
           const isActive = location.pathname.startsWith(item.path);
@@ -127,8 +123,8 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
               onClick={() => item.path && handleNavigation(item.path)}
               className={`flex items-center gap-3 text-sm rounded-2xl px-2 p-1.5 cursor-pointer transition-all duration-300 ${
                 isActive
-                  ? "text-white bg-[#FF6584]":"text-[#FF6584] shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
-                  
+                  ? "text-white bg-[#FF6584]"
+                  : "text-[#FF6584] shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
               } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
             >
               <div className="w-6 h-6 flex ml-1 justify-center items-center ">
@@ -139,7 +135,8 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
           );
         })}
         {/* Logout Button (Moved Up) */}
-        <div onClick={()=>handleLogout()}
+        <div
+          onClick={() => handleLogout()}
           className={`flex items-center gap-3 text-sm rounded-l-2xl p-1 cursor-pointer transition-all duration-300 ${
             isCollapsed ? "justify-center px-0" : "justify-start"
           } text-white hover:bg-white hover:text-[#FF95AA]  mt-32`}
@@ -151,7 +148,6 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         </div>
       </section>
     </aside>
-   
   );
 };
 

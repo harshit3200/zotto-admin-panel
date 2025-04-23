@@ -6,7 +6,7 @@ const Layout = ({ children, hideSidebarAndHeader = false }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div className="flex h-screen w-full bg-[#F2F3F5]">
+    <div className="flex h-screen w-full bg-[#FFFAFB] relative">
       {!hideSidebarAndHeader && (
         <Sidebar
           isCollapsed={isCollapsed}
@@ -17,7 +17,7 @@ const Layout = ({ children, hideSidebarAndHeader = false }) => {
       {/* Main content */}
       <div className="flex flex-col flex-1">
         {!hideSidebarAndHeader && <Header />}
-        <main className="flex-1 overflow-y-scroll scrollbar-hide">
+        <main className="flex-1 overflow-y-scroll scrollbar-hide m-6">
           {children}
         </main>
       </div>

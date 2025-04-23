@@ -1,40 +1,14 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import dropDown from "../../../assets/dropDown.svg";
+import React from "react";
+import { Link} from "react-router-dom";
+
 import { IoArrowBackCircleOutline } from "react-icons/io5";
 
 const AddBanner = () => {
-  // const navigate = useNavigate();
-  const [currentIndex, setCurrentIndex] = useState(0); // Track current Product index
 
-  // Sample Product data
-  const [Products, setProducts] = useState([
-    {
-      ProductCategory: "",
-      ProductStatus: "",
-    },
-  ]);
 
-  const [dropdowns, setDropdowns] = useState({
-    Product: false,
-  });
 
-  const handleSelection = (key, value) => {
-    setProducts((prevProducts) =>
-      prevProducts.map((Product, index) =>
-        index === currentIndex ? { ...Product, [key]: value } : Product
-      )
-    );
-    setDropdowns({ ...dropdowns, [key]: false });
-  };
 
-  const toggleDropdown = (key) => {
-    setDropdowns({ ...dropdowns, [key]: !dropdowns[key] });
-  };
 
-  const dropdownItems = {
-    Product: ["Product 1", "Product 2", "Product 3"],
-  };
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
