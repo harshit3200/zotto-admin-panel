@@ -12,6 +12,10 @@ import AddDelBoy from "../pages/modules/DeliveryBoy/AddDelBoy.jsx";
 import EditDelBoy from "../pages/modules/DeliveryBoy/EditDelBoy.jsx";
 import Payments from "../pages/modules/DeliveryBoy/Payments.jsx";
 import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
+import ForgetPassword from "../pages/auth/ForgetPassword.jsx";
+import OtpVerification from "../pages/auth/OtpVerification.jsx";
+import ResetPassword from "../pages/auth/ResetPassword.jsx";
+
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -24,6 +28,31 @@ const PublicRoute = () => {
           <Login />
         }
       />
+      <Route
+          path="/forgetpassword"
+          element={
+            
+             <ForgetPassword />
+           
+          }
+        />
+        <Route
+          path="/otpverification"
+          element={
+            
+             <OtpVerification/>
+           
+          }
+        />
+         <Route
+          path="/resetpassword"
+          element={
+            
+             <ResetPassword/>
+           
+          }
+        />
+        
       <Route >
 
         {/* User Management  */}
@@ -91,6 +120,7 @@ const PublicRoute = () => {
             </Layout>
           }
         />
+         
       </Route>
     </Routes>
   )
