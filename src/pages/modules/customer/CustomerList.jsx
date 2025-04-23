@@ -85,7 +85,7 @@ const CustomerList = () => {
         </div>
       </div>
 
-      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
+      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full">
         <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
           <table className="w-full min-h-screen rounded-md overflow-hidden">
             <thead className="bg-[#FF6584] text-white">
@@ -131,7 +131,7 @@ const CustomerList = () => {
           </table>
         </div>
           <div className="flex justify-between items-center text-xl text-gray-700 mt-10 ">
-          <span>Showing {Math.min((page - 1) * rowsPerPage + 1, filteredRows.length)} to {Math.min(page * rowsPerPage, filteredRows.length)} of {filteredRows.length} entries</span>
+          <span>Showing {Math.min((page - 1) * rowsPerPage + 1, filteredRows.length)} to {Math.min(page * rowsPerPage, filteredRows.length)} of {filteredRows.length}entries</span>
           <div className="flex flex-wrap gap-2 text-[#FF6584] text-lg">
             <button onClick={() => handlePageChange(page - 1)} disabled={page === 1} className="px-4 py-2 border border-[#FF6584] rounded-lg">Previous</button>
             {[...Array(totalPages)].map((_, idx) => (

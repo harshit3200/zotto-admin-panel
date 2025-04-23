@@ -38,6 +38,15 @@ import EditBannerList from '../pages/modules/banner/EditBannerList.jsx';
 import SendNotification from '../pages/modules/notification/SendNotification.jsx';
 
 
+import BranchList from "../pages/modules/branch/BranchList.jsx";
+import EditBranchInfo from "../pages/modules/branch/EditBranchInfo.jsx";
+import ViewBranchInfo from "../pages/modules/branch/ViewBranchInfo.jsx";
+import AvailableProductDetails from "../pages/modules/branch/AvailableProductDetails.jsx";
+import AvailableDeliveryBoy from "../pages/modules/branch/AvailableDeliveryBoy.jsx";
+import AddBranch from "../pages/modules/branch/AddBranch.jsx";
+import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
+import AdminProfile from "../pages/modules/adminprofile/AdminProfile.jsx";
+import EditAboutUs from "../pages/settings/EditAboutUs.jsx";
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -94,6 +103,7 @@ const PublicRoute = () => {
             </Layout>
           }
         />
+    
    <Route
           path="/customers/viewInfo"
           element={
@@ -102,6 +112,63 @@ const PublicRoute = () => {
             </Layout>
           }
         />
+
+
+        {/* Branch  */}
+    <Route
+      path="/branch"
+      element={
+        <Layout>
+            <BranchList/>
+        </Layout>
+      }
+    />
+
+<Route
+      path="/branch/addbranch"
+      element={
+        <Layout>
+            <AddBranch/>
+        </Layout>
+      }
+    />
+
+    <Route
+      path="/branch/viewbranchinfo"
+      element={
+        <Layout>
+          <ViewBranchInfo/>
+        </Layout>
+      }
+    />
+
+    <Route
+      path="/branch/viewbranchinfo/avaiableproductdetails"
+      element={
+        <Layout>
+          <AvailableProductDetails/>
+        </Layout>
+      }
+    />
+
+    <Route
+      path="/branch/viewbranchinfo/avaiabledeliverydetails"
+      element={
+        <Layout>
+          <AvailableDeliveryBoy/>
+        </Layout>
+      }
+    />
+
+    <Route
+      path="/branch/editbranchinfo"
+      element={
+        <Layout>
+          <EditBranchInfo/>
+        </Layout>
+      }
+    />
+
    <Route
           path="/deliveryBoy"
           element={
@@ -173,6 +240,36 @@ const PublicRoute = () => {
           }
         />
          
+        {/* Settings  */}
+          <Route 
+          path="/payment/viewpayments"
+          element={
+            <Layout>
+                <ViewPayment/>
+            </Layout>
+          }
+          />
+
+        <Route 
+          path="/settings/editaboutus"
+          element={
+            <Layout>
+                <EditAboutUs/>
+            </Layout>
+          }
+          />
+
+          {/* Admin Profile  */}
+          <Route
+            path="/adminprofile"
+            element={
+              <Layout>
+                <AdminProfile/>
+              </Layout>
+            }
+          />
+
+
       </Route>
     </Routes>
   )
