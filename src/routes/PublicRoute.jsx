@@ -45,7 +45,7 @@ import AvailableDeliveryBoy from "../pages/modules/branch/AvailableDeliveryBoy.j
 import AddBranch from "../pages/modules/branch/AddBranch.jsx";
 import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 import AdminProfile from "../pages/modules/adminprofile/AdminProfile.jsx";
-import EditAboutUs from "../pages/settings/EditAboutUs.jsx";
+import EditAboutUs from "../pages/modules/setting/EditAboutUs.jsx";
 // setting
 import AppSetting from "../pages/modules/setting/AppSetting.jsx";
 import Pravicy_policy from "../pages/modules/setting/Privacy_policy.jsx";
