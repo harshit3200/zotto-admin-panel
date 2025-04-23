@@ -40,9 +40,9 @@ export default function Login() {
          <Link to='/forgetpassword'>  <button className="text-sm text-rose-400">Forget your password ?</button></Link> 
           </div>
 
-          <button className="bg-rose-400 text-white p-3 rounded-xl w-32 shadow-md hover:bg-pink-600 focus:outline-none focus:ring-0 border-0">
+         <Link to='/dashboard'> <button className="bg-rose-400 text-white p-3 rounded-xl w-32 shadow-md hover:bg-pink-600 focus:outline-none focus:ring-0 border-0">
             Login
-          </button>
+          </button></Link>
         </div>
       </div>
     </div>

@@ -15,6 +15,7 @@ import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
 import ForgetPassword from "../pages/auth/ForgetPassword.jsx";
 import OtpVerification from "../pages/auth/OtpVerification.jsx";
 import ResetPassword from "../pages/auth/ResetPassword.jsx";
+import Dashboard from "../pages/modules/dashboard/Dashboard.jsx";
 
 
 const PublicRoute = () => {
@@ -117,6 +118,14 @@ const PublicRoute = () => {
           element={
             <Layout>
              <ViewDelInfo />
+            </Layout>
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <Layout>
+             <Dashboard/>
             </Layout>
           }
         />
