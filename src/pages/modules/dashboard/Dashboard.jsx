@@ -8,6 +8,7 @@ const colorMap = {
     bg: 'bg-red-100',
     border: 'border-red-500',
     pillText: 'text-red-600',
+    radius : 'rounded-full',
   },
   green: {
     text: 'text-green-500',
