@@ -18,11 +18,11 @@ export default function ForgetPassword() {
           <h1 className="text-3xl lg:text-4xl font-bold mb-10 lg:mb-10">
             Forget Password
           </h1>
-          <p className="text-lg lg:text-xl text-gray-600 mb-2 font-semibold  lg:mb-1">
+          <p className="text-lg lg:text-xl text-gray-700 mb-2 font-semibold  lg:mb-1">
             {" "}
             No worries! Enter your email address and
           </p>
-          <p className="text-lg lg:text-xl font-semibold   text-gray-600 mb-5 lg:mb-8">
+          <p className="text-lg lg:text-xl font-semibold   text-gray-700 mb-5 lg:mb-8">
             we will send you a code to reset password
           </p>
 
