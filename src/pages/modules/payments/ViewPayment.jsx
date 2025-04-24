@@ -17,7 +17,7 @@ const productRows = [
 const ViewPayment = () => {
   return (
     <div className="p-4 grid gap-6 sm:p-6 space-y-6 bg-[#FFFFFF]">
-      <Navigator to="/payment" title="View Payment" />
+      <Navigator to="/payments" title="View Payment" />
 
       {/* Delivery Info */}
       <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-y-3 gap-x-6">
