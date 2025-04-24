@@ -4,25 +4,65 @@ import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
 
 const AboutUs = () => {
-  const [editorContent, setEditorContent] = useState("  Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea quo facilis numquam aliquid eaque nesciunt id dolor qui itaque sed. Odit ut non eaque necessitatibus, saepe voluptatem doloribus alias vitae qui id numquam, cupiditate facilis omnis! Ducimus corporis eum sunt dignissimos quos, alias optio exercitationem tempore aliquam soluta minus repellendus consequatur quidem corrupti vel vero a earum assumenda. Rem eos saepe quo qui soluta pariatur cupiditate doloremque, vero, ex facere tempora obcaecati. Nostrum fugiat incidunt, odit aspernatur quae doloremque quidem deleniti optio eius voluptatum illo dolores enim neque voluptates laborum aliquam debitis deserunt nam voluptate quisquam adipisci placeat error iste.");
+  const { fetchAboutUs, updateAboutUs, aboutUs, loading } = useAboutUs();
+  const [editorContent, setEditorContent] = useState("");
+  const [imageFile, setImageFile] = useState(null);
+  const [preview, setPreview] = useState("");
+  const [isUpdating, setIsUpdating] = useState(false);  
   const editorRef = useRef(null);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    fetchAboutUs();
+  }, []);
+
+  useEffect(() => {
+    if (aboutUs?.content) {
+      setEditorContent(aboutUs.content);
+    }
+  }, [aboutUs]);
+
   const joditConfig = {
-    readonly: false, // Always allow editing
+    readonly: false,
     height: "500px",
     color: "#000000",
-    toolbar: true, // You can add more configuration options here
+    toolbar: true,
   };
 
-  const handleUpdate = () => {
-    // Here, you would typically handle saving or submitting the content.
-    console.log("Updated content:", editorContent);
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setImageFile(file); // Store the file object
+      setPreview(URL.createObjectURL(file)); // Create preview URL
+    }
+  };
+
+  const handleUpdate = async () => {
+    if (!editorContent.trim()) {
+      alert("Content cannot be empty");
+      return;
+    }
+    setIsUpdating(true);
+    try {
+      const formData = new FormData();
+      formData.append("content", editorContent);
+      if (imageFile) {
+        formData.append("image", imageFile);
+      }
+      await updateAboutUs(formData);
+      navigate('/app-setting')
+    } catch (error) {
+      console.error("Update failed:", error);
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   const handleCancel = () => {
-   navigate('/app-setting')
+    navigate('/app-setting')
   };
+
+  if (loading && !aboutUs) return <div>Loading...</div>;
 
   return (
     <div className=" mx-auto px-4">
@@ -34,7 +74,7 @@ const AboutUs = () => {
         <div className="flex items-center mb-5">
           <div className="ps-0">
             <b className="text-black font-semibold text-xl">
-            About Us
+              About Us
             </b>
           </div>
         </div>
@@ -55,24 +95,39 @@ const AboutUs = () => {
             <h2 className="font-medium text-lg capitalize">Image(Optional)</h2>
             <div className="relative w-full">
               <input
-              type="file"
+                type="file"
                 id="image"
+                name="image"
+                accept="image/*"
+                onChange={handleImageUpload}
                 className="px-4 py-5 border border-gray-400 rounded-sm w-[75vw]"
               />
             </div>
+
+             {/* Preview */}
+             {preview && (
+              <div className="flex items-center mt-4">
+                <img
+                  src={preview}
+                  alt="Preview"
+                  className="w-16 h-16 object-cover rounded-md"
+                />
+              </div>
+            )}
           </div>
         </div>
-      {/* Buttons section */}
-      <div className="w-full flex justify-start mt-4 space-x-2">
-        <div className="space-x-2">
-          <button
-            onClick={handleUpdate}
-            className="bg-[#FF6584] text-white rounded-md px-14 text-md tracking-wide py-3"
-          >
-            Update
-          </button>
+        {/* Buttons section */}
+        <div className="w-full flex justify-start mt-4 space-x-2">
+          <div className="space-x-2">
+            <button
+              onClick={handleUpdate}
+              disabled={isUpdating}
+              className="bg-[#FF6584] text-white rounded-md px-14 text-md tracking-wide py-3"
+            >
+              {isUpdating ? "Updating..." : "Update"}
+            </button>
+          </div>
         </div>
-      </div>
       </div>
 
     </div>

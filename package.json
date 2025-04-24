@@ -16,6 +16,8 @@
     "@mui/material": "^6.4.7",
     "@tailwindcss/vite": "^4.1.4",
     "axios": "^1.8.2",
+    "dompurify": "^3.2.5",
+    "internmap": "^2.0.3",
     "jodit-react": "^5.2.19",
     "lucide-react": "^0.501.0",
     "react": "^18.3.1",

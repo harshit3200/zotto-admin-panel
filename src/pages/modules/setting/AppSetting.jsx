@@ -1,9 +1,22 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LeftArrow from "../../../assets/LeftArrow.svg"; // Import your LeftArrow image
+import useTermsCondition from '../../../hooks/setting/termsCondition/useTermsCondition';
+import usePrivacyPolicy from '../../../hooks/setting/privacyPolicy/usePrivacyPolicy';
+import useAboutUs from '../../../hooks/setting/aboutUs/useAboutUs';
+import SanitizedHTML from '../../../utils/SanitizedHTML';
 
 const AppSetting = () => {
+  const { terms, loading, fetchTermsConditions, } = useTermsCondition();
+  const { policy, fetchPrivacyPolicy } = usePrivacyPolicy();
+  const { fetchAboutUs, aboutUs } = useAboutUs();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchTermsConditions();
+    fetchPrivacyPolicy();
+    fetchAboutUs();
+  }, []);
 
   const goToEditTerm = () => {
     navigate('/app-setting/editTerm');
@@ -11,9 +24,9 @@ const AppSetting = () => {
   const goToEditAboutUs = () => {
     navigate('/app-setting/AboutUs');
   };
-  const goToEditRefer = () => {
-    navigate('/app-setting/ReferAndEarn');
-  };
+  // const goToEditRefer = () => {
+  //   navigate('/app-setting/ReferAndEarn');
+  // };
 
   const goToEditPrivacy = () => {
     navigate('/app-setting/editPrivacy');
@@ -68,10 +81,7 @@ const AppSetting = () => {
             <div className="mt-2 text-base leading-6 break-words mx-8">
               <ul className='flex flex-col gap-2 list-disc'>
                 <li className='text-md'>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus, autem tempore ab fuga quibusdam pariatur corrupti corporis ipsum quasi tenetur quidem ut aliquid assumenda unde rem, dicta ea natus. Ducimus deleniti et expedita aliquam molestiae blanditiis tempore dolor, laudantium enim nam vel excepturi numquam consequatur quos ipsam culpa mollitia sequi! Quam quo recusandae, eius alias eos deleniti libero iusto! Eveniet deserunt voluptas ut, temporibus libero laudantium, fugit ad in id nam tenetur, vitae repudiandae voluptatem nulla? Non sapiente quidem, et doloremque autem iste impedit explicabo repudiandae nisi quam dignissimos fugit. Asperiores vero ab doloribus fuga nemo! Fugiat in dolorem sed?
-                </li>
-                <li className='text-md'>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quibusdam cupiditate voluptatum exercitationem cumque sapiente labore obcaecati alias, et maiores voluptatem enim facilis sequi perspiciatis deserunt itaque dolores eos fuga accusamus aspernatur voluptatibus rem. Dolore obcaecati assumenda, maxime, expedita dolores fugit qui ratione aliquam debitis fuga, enim culpa. Magnam at quaerat sint natus porro labore reiciendis non neque nisi quod, dolorem harum veritatis aspernatur, officia perspiciatis. A quis tenetur, dignissimos sed, est distinctio, earum laborum dolorum quibusdam vitae quia atque nihil.
+                  <SanitizedHTML html={terms?.content || ''} />
                 </li>
               </ul>
             </div>
@@ -104,10 +114,7 @@ const AppSetting = () => {
             <div className="mt-2 text-base leading-6 break-words mx-8">
               <ul className='flex flex-col gap-2 list-disc'>
                 <li className='text-md'>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus, autem tempore ab fuga quibusdam pariatur corrupti corporis ipsum quasi tenetur quidem ut aliquid assumenda unde rem, dicta ea natus. Ducimus deleniti et expedita aliquam molestiae blanditiis tempore dolor, laudantium enim nam vel excepturi numquam consequatur quos ipsam culpa mollitia sequi! Quam quo recusandae, eius alias eos deleniti libero iusto! Eveniet deserunt voluptas ut, temporibus libero laudantium, fugit ad in id nam tenetur, vitae repudiandae voluptatem nulla? Non sapiente quidem, et doloremque autem iste impedit explicabo repudiandae nisi quam dignissimos fugit. Asperiores vero ab doloribus fuga nemo! Fugiat in dolorem sed?
-                </li>
-                <li className='text-md'>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quibusdam cupiditate voluptatum exercitationem cumque sapiente labore obcaecati alias, et maiores voluptatem enim facilis sequi perspiciatis deserunt itaque dolores eos fuga accusamus aspernatur voluptatibus rem. Dolore obcaecati assumenda, maxime, expedita dolores fugit qui ratione aliquam debitis fuga, enim culpa. Magnam at quaerat sint natus porro labore reiciendis non neque nisi quod, dolorem harum veritatis aspernatur, officia perspiciatis. A quis tenetur, dignissimos sed, est distinctio, earum laborum dolorum quibusdam vitae quia atque nihil.
+                  <SanitizedHTML html={policy?.content || ''} />
                 </li>
               </ul>
             </div>
@@ -140,10 +147,7 @@ const AppSetting = () => {
             <div className="mt-2 text-base leading-6 break-words mx-8">
               <ul className='flex flex-col gap-2 list-disc'>
                 <li className='text-md'>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus, autem tempore ab fuga quibusdam pariatur corrupti corporis ipsum quasi tenetur quidem ut aliquid assumenda unde rem, dicta ea natus. Ducimus deleniti et expedita aliquam molestiae blanditiis tempore dolor, laudantium enim nam vel excepturi numquam consequatur quos ipsam culpa mollitia sequi! Quam quo recusandae, eius alias eos deleniti libero iusto! Eveniet deserunt voluptas ut, temporibus libero laudantium, fugit ad in id nam tenetur, vitae repudiandae voluptatem nulla? Non sapiente quidem, et doloremque autem iste impedit explicabo repudiandae nisi quam dignissimos fugit. Asperiores vero ab doloribus fuga nemo! Fugiat in dolorem sed?
-                </li>
-                <li className='text-md'>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quibusdam cupiditate voluptatum exercitationem cumque sapiente labore obcaecati alias, et maiores voluptatem enim facilis sequi perspiciatis deserunt itaque dolores eos fuga accusamus aspernatur voluptatibus rem. Dolore obcaecati assumenda, maxime, expedita dolores fugit qui ratione aliquam debitis fuga, enim culpa. Magnam at quaerat sint natus porro labore reiciendis non neque nisi quod, dolorem harum veritatis aspernatur, officia perspiciatis. A quis tenetur, dignissimos sed, est distinctio, earum laborum dolorum quibusdam vitae quia atque nihil.
+                  <SanitizedHTML html={aboutUs?.content || ''} />
                 </li>
               </ul>
             </div>
@@ -160,7 +164,7 @@ const AppSetting = () => {
             </div>
           </div>
         </div>
-   
+
 
       </div></>
   );
