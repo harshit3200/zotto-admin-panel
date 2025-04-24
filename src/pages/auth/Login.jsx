@@ -9,7 +9,7 @@ export default function Login() {
     <div className="min-h-screen w-full flex items-center justify-center bg-white">
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
-        <div className="w-full lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
+        <div className="w-full lg:w-1/2 bg-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
           <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-6 lg:mb-20 lg:mt-42 lg:ml-32" />
           <img src={pana} alt="Illustration" className="block sm:block lg:mb-30 lg:ml-20 " />
         </div>

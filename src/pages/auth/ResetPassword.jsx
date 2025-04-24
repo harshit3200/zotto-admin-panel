@@ -9,9 +9,9 @@ export default function ResetPassword() {
     <div className="min-h-screen w-full flex items-center justify-center bg-white">
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
-        <div className="w-full lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
-          <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-6 lg:mb-26" />
-          <img src={cuate} alt="Image" className="w-4/5 max-w-md mb-35 hidden lg:block" />
+        <div className="w-full lg:w-1/2 bg-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
+          <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-10 lg:mb-19 lg:ml-30 lg:mt-33" />
+          <img src={cuate} alt="Image" className="w-3/4 max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-30 lg:ml-32" />
         </div>
 
         {/* Right Side - Form */}
@@ -31,7 +31,7 @@ export default function ResetPassword() {
             <input
               type="password"
               placeholder="Confirm Password"
-              className="w-[90%] p-3 mb-5 lg:mb-9 border border-rose-400 rounded-full focus:outline-none text-center"
+              className="w-[90%] p-3 mb-5 lg:mb-10 border border-rose-400 rounded-full focus:outline-none text-center"
             />
           
 
