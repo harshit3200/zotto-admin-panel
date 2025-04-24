@@ -11,7 +11,7 @@ export default function Login() {
         {/* Left Side - Illustration and Logo */}
         <div className="w-full lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
           <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-6 lg:mb-26" />
-          <img src={pana} alt="Illustration" className="hidden" />
+          <img src={pana} alt="Illustration" className="block sm:block" />
         </div>
 
         {/* Right Side - Form */}
