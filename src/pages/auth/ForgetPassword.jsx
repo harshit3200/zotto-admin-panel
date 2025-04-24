@@ -8,7 +8,7 @@ export default function ForgetPassword() {
     <div className="min-h-screen w-full flex items-center justify-center bg-white">
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
-        <div className="w-full lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
+        <div className="w-full lg:w-1/2 bg-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
           <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-10 lg:mb-26" />
           <img src={pana2} alt="Image" className="w-3/4 max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-35" />
         </div>
@@ -18,12 +18,12 @@ export default function ForgetPassword() {
           <h1 className="text-3xl lg:text-4xl font-bold mb-10 lg:mb-10">
             Forget Password
           </h1>
-          <p className="text-lg lg:text-xl text-gray-600 mb-2 font-semibold  lg:mb-1">
+          <p className="text-lg lg:text-xl text-gray-700 mb-2 font-semibold  lg:mb-1">
             {" "}
-            No worries! Enter your email address below
+            No worries! Enter your email address and
           </p>
-          <p className="text-lg lg:text-xl font-semibold   text-gray-600 mb-5 lg:mb-8">
-            and you're all set to go!
+          <p className="text-lg lg:text-xl font-semibold   text-gray-700 mb-5 lg:mb-8">
+            we will send you a code to reset password
           </p>
 
           <label className="block text-sm text-gray-500 mb-7 font-semibold" htmlFor="email">
