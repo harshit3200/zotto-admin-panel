@@ -10,7 +10,7 @@ import ViewInfo from "../pages/modules/customer/ViewInfo.jsx";
 import DeliveryBoy from "../pages/modules/DeliveryBoy/DeliveryBoy.jsx";
 import AddDelBoy from "../pages/modules/DeliveryBoy/AddDelBoy.jsx";
 import EditDelBoy from "../pages/modules/DeliveryBoy/EditDelBoy.jsx";
-import Payments from "../pages/modules/DeliveryBoy/Payments.jsx";
+import Payments from "../pages/modules/payments/Payments.jsx";
 import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
 import ForgetPassword from "../pages/auth/ForgetPassword.jsx";
 import OtpVerification from "../pages/auth/OtpVerification.jsx";
