@@ -35,15 +35,17 @@ const colorMap = {
 
 
 export default function Dashboard() {
-  const { fetchBranchDetails ,branchDetails} = useDashboard();
-  const { fetchDeliveryboyDetails ,deliveryboyDetails} = useDashboard();
-  const { fetchCustomerCount ,customerDetails} = useDashboard();
-  const { fetchOrderCount ,orderDetails} = useDashboard();
-  const { fetchBranchOverview ,branchOverviewDetails} = useDashboard();
-  const { fetchDeliveryReports ,deliveryReportDetails} = useDashboard();
-  const {  fetchIncomeReports, incomeReportDetails} = useDashboard();
-  const {  fetchBranchNames, branchNameDetails} = useDashboard();
-  const {  fetchYearList, yearListDetails} = useDashboard();
+  const { 
+    fetchBranchDetails ,branchDetails ,
+    fetchDeliveryboyDetails ,deliveryboyDetails,
+    fetchCustomerCount ,customerDetails,
+    fetchOrderCount ,orderDetails,
+    fetchBranchOverview ,branchOverviewDetails,
+    fetchDeliveryReports ,deliveryReportDetails,
+    fetchIncomeReports, incomeReportDetails,
+    fetchBranchNames, branchNameDetails,
+    fetchYearList, yearListDetails,
+  } = useDashboard();
 
   useEffect(() => {
     fetchBranchDetails();
@@ -59,10 +61,9 @@ export default function Dashboard() {
     fetchYearList();
     console.log(yearListDetails.years);
     
-    
-    
   }, []);
-  const [isOpen, setIsOpen] = useState(false);
+
+      const [isOpen, setIsOpen] = useState(false);
       const [selectedBranch, setSelectedBranch] = useState('Select Branch');
       const branches = branchNameDetails;
   
@@ -70,6 +71,15 @@ export default function Dashboard() {
         setSelectedBranch(branch);
         setIsOpen(false); // close accordion after selection
       };
+
+      const [isDateOpen,setIsDateOpen ]= useState(false);
+      const[selectedDate, setSelectedDate]=useState('Date')
+      const years = yearListDetails.years;
+
+      const handleYear = (year)=> {
+        setSelectedDate(year);
+        setIsDateOpen(false)
+      }
 
   const data = [
     { label: "Total Customer", total: customerDetails, change: "59.3%", month: "35,000", color: "blue" },
@@ -106,7 +116,30 @@ export default function Dashboard() {
       <div className="bg-white rounded-xl p-4 shadow">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
           <h3 className="text-lg font-semibold">Branch Overview</h3>
-          <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
+          <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 flex">
+                  <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+                    <button
+                      onClick={() => setIsDateOpen(!isDateOpen)}
+                       className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+                    >
+                      {selectedDate}
+                      <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+                    </button>
+          
+                    {isDateOpen && (
+                      <div className="absolute left-0 top-full max-h-40 overflow-x-hidden z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-43">
+                        {years.map((year) => (
+                          <p
+                            key={year}
+                            className="hover:text-blue-600 cursor-pointer"
+                            onClick={() => handleYear(year)}
+                          >
+                            {year}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
                     <button
                       onClick={() => setIsOpen(!isOpen)}
@@ -130,7 +163,7 @@ export default function Dashboard() {
                       </div>
                     )}
                   </div>
-                </div>
+          </div>
         </div>
         <div className="flex items-center justify-content mb-4">
         <div className="flex items-center space-x-3">
