@@ -9,7 +9,12 @@ export const customersAtom = atom({
 });
 
 export const customerDetailsAtom = atom({
-    key: "customerDetail",
+    key: "customerDetailAtom",
     default: null,
+    effects_UNSTABLE: [persistAtom],
+})
+export const customerGenderAtom = atom({
+    key: "customerGenderAtom",
+    default: [],
     effects_UNSTABLE: [persistAtom],
 })

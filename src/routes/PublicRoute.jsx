@@ -107,7 +107,7 @@ const PublicRoute = () => {
             }
           />
           <Route
-            path="/customers/editCustomerInfo"
+            path="/customers/editCustomerInfo/:id"
             element={
               <Layout>
                 <EditCustomerInfo />
@@ -116,7 +116,7 @@ const PublicRoute = () => {
           />
 
           <Route
-            path="/customers/viewInfo"
+            path="/customers/viewInfo/:id"
             element={
               <Layout>
                 <ViewInfo />
