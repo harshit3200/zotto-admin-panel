@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import RichTextEditor from "../../components/RichTextEditor";
+import RichTextEditor from "../../../components/RichTextEditor";
 
 const EditAboutUs = () => {
   const [content, setContent] = useState("");

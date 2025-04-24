@@ -37,7 +37,7 @@ const AdminProfile = () => {
 
   return (
     <div className="grid gap-6 p-6 bg-[#FFFFFF]">
-      <Navigator to="/" title="Admin Profile" />
+      <Navigator to="/dashboard" title="Admin Profile" />
 
       <div className="w-full grid gap-6 p-6">
         {/* Profile Image */}
