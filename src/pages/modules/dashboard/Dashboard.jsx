@@ -1,6 +1,10 @@
-import React from "react";
+import React,{useState} from "react";
 import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { FiArrowUpRight } from "react-icons/fi";
+import { IoIosArrowDown } from "react-icons/io";
+import { MdOutlineKeyboardArrowUp } from "react-icons/md";
+import { useEffect } from "react";
+import useDashboard from "../../../hooks/dashboard/useDashboard";
 
 const colorMap = {
   red: {
@@ -27,59 +31,61 @@ const colorMap = {
     border: 'border-yellow-500',
     pillText: 'text-yellow-600',
   },
-  // Add more if needed
 };
 
-const data = [
-  { label: "Total Customer", total: "4,42,236", change: "59.3%", month: "35,000", color: "blue" },
-  { label: "Total Delivery Boy", total: "78,250", change: "70.5%", month: "8,900", color: "green" },
-  { label: "Total Order", total: "8,50,078", change: "27.4%", month: "2,40,395", color: "red" },
-  { label: "Total Branch", total: "18,800", change: "27.4%", month: "1,943", color: "yellow" },
-];
-
-const barData = [
-  { month: "Jan", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Feb", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Mar", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Apr", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "May", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Jun", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Jul", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Aug", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Sep", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Oct", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Nov", customers: 1005, delivery: 200, orders: 5000 },
-  { month: "Dec", customers: 1005, delivery: 200, orders: 5000 },
-];
-
-const deliveryReportData = [
-  { name: 'Mon', value: 1200 },
-  { name: 'Tue', value: 2100 },
-  { name: 'Wed', value: 800 },
-  { name: 'Thu', value: 1600 },
-  { name: 'Fri', value: 900 },
-  { name: 'Sat', value: 1700 },
-  { name: 'Sun', value: 1300 },
-];
-
-const incomeData = [
-  { name: 'Mon', income: 1750 },
-  { name: 'Tue', income: 2600 },
-  { name: 'Wed', income: 1300 },
-  { name: 'Thu', income: 1800 },
-  { name: 'Fri', income: 1950 },
-  { name: 'Sat', income: 1500 },
-  { name: 'Sun', income: 1200 },
-];
 
 export default function Dashboard() {
+  const { fetchBranchDetails ,branchDetails} = useDashboard();
+  const { fetchDeliveryboyDetails ,deliveryboyDetails} = useDashboard();
+  const { fetchCustomerCount ,customerDetails} = useDashboard();
+  const { fetchOrderCount ,orderDetails} = useDashboard();
+  const { fetchBranchOverview ,branchOverviewDetails} = useDashboard();
+  const { fetchDeliveryReports ,deliveryReportDetails} = useDashboard();
+  const {  fetchIncomeReports, incomeReportDetails} = useDashboard();
+  const {  fetchBranchNames, branchNameDetails} = useDashboard();
+  const {  fetchYearList, yearListDetails} = useDashboard();
+
+  useEffect(() => {
+    fetchBranchDetails();
+    fetchDeliveryboyDetails();
+    fetchCustomerCount();
+    fetchOrderCount();
+
+    fetchBranchOverview();
+    fetchDeliveryReports();
+    fetchIncomeReports(); 
+    
+    fetchBranchNames();
+    fetchYearList();
+    console.log(yearListDetails.years);
+    
+    
+    
+  }, []);
+  const [isOpen, setIsOpen] = useState(false);
+      const [selectedBranch, setSelectedBranch] = useState('Select Branch');
+      const branches = branchNameDetails;
+  
+      const handleSelect = (branch) => {
+        setSelectedBranch(branch);
+        setIsOpen(false); // close accordion after selection
+      };
+
+  const data = [
+    { label: "Total Customer", total: customerDetails, change: "59.3%", month: "35,000", color: "blue" },
+    { label: "Total Delivery Boy", total: deliveryboyDetails, change: "70.5%", month: "8,900", color: "green" },
+    { label: "Total Order", total: orderDetails, change: "27.4%", month: "2,40,395", color: "red" },
+    { label: "Total Branch", total:branchDetails, change: "27.4%", month: "1,943", color: "yellow" },
+  ];
+  
+
   return (
-    <div className="p-4 space-y-6">
+    <div className="p-2 space-y-6 scrollbar-hidden">
       {/* Header Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-  {data.map(({ label, total, change, month, color }, i) => {
-    const styles = colorMap[color] || {};
-    return (
+    {data.map(({ label, total, change, month, color }, i) => {
+      const styles = colorMap[color] || {};
+      return (
       <div key={i} className="bg-white rounded-xl shadow p-5 border border-gray-100">
         <div className="text-gray-600 text-lg mb-2">{label}</div>
         <div className="flex items-center gap-3">
@@ -100,14 +106,31 @@ export default function Dashboard() {
       <div className="bg-white rounded-xl p-4 shadow">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
           <h3 className="text-lg font-semibold">Branch Overview</h3>
-          <div className="flex gap-2 mt-2 md:mt-0">
-            <select className="border rounded px-2 py-1 text-sm">
-              <option>2025</option>
-            </select>
-            <select className="border rounded px-2 py-1 text-sm">
-              <option>Supply Wing</option>
-            </select>
-          </div>
+          <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
+                  <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+                    <button
+                      onClick={() => setIsOpen(!isOpen)}
+                       className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+                    >
+                      {selectedBranch}
+                      <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+                    </button>
+          
+                    {isOpen && (
+                      <div className="absolute left-0 top-full z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-43">
+                        {branches.map((branch) => (
+                          <p
+                            key={branch}
+                            className="hover:text-blue-600 cursor-pointer"
+                            onClick={() => handleSelect(branch)}
+                          >
+                            {branch}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
         </div>
         <div className="flex items-center justify-content mb-4">
         <div className="flex items-center space-x-3">
@@ -124,12 +147,12 @@ export default function Dashboard() {
     </div>
     </div>
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={barData}>
-            <XAxis dataKey="month" />
+          <BarChart data={branchOverviewDetails}>
+            <XAxis dataKey="month"/>
             <Tooltip />
-            <Bar dataKey="customers" fill="#3B82F6" name="Total Customer" />
-            <Bar dataKey="delivery" fill="#10B981" name="Total Delivery Boy" />
-            <Bar dataKey="orders" fill="#EF4444" name="Total Order" />
+            <Bar dataKey="totalCustomer" fill="#3B82F6" name="Total Customer" />
+            <Bar dataKey="totalDelivery" fill="#10B981" name="Total Delivery Boy" />
+            <Bar dataKey="totalOrder" fill="#EF4444" name="Total Order" />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -149,11 +172,11 @@ export default function Dashboard() {
               </select>
             </div>
           </div>
-          <ResponsiveContainer width="100%" height={200}>
-            <AreaChart data={deliveryReportData}>
-              <XAxis dataKey="name" />
+          <ResponsiveContainer width="100%" height={250}>
+            <AreaChart data={deliveryReportDetails}>
+              <XAxis dataKey="month" />
               <Tooltip />
-              <Area type="monotone" dataKey="value" stroke="#3B82F6" fill="#DBEAFE" />
+              <Area type="monotone" dataKey="totalDelivery" stroke="#3B82F6" fill="#DBEAFE" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -164,15 +187,15 @@ export default function Dashboard() {
             <div>
               <h3 className="text-lg font-semibold">Income Overview</h3>
               <p className="text-sm text-gray-500">This Week Statistics</p>
-              <p className="text-xl font-bold mt-1">₹9,370</p>
+              <p className="text-xl font-bold mt-1">{incomeReportDetails.totalIncome}</p>
             </div>
             <select className="border rounded px-2 py-1 text-sm">
               <option>Supply Wing</option>
             </select>
           </div>
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={incomeData}>
-              <XAxis dataKey="name" />
+            <BarChart data={incomeReportDetails.incomeData}>
+              <XAxis dataKey="day" />
               <Tooltip />
               <Bar dataKey="income" fill="#8B5CF6" />
             </BarChart>
