@@ -20,10 +20,10 @@ export default function ForgetPassword() {
           </h1>
           <p className="text-lg lg:text-xl text-gray-600 mb-2 font-semibold  lg:mb-1">
             {" "}
-            No worries! Enter your email address below
+            No worries! Enter your email address and
           </p>
           <p className="text-lg lg:text-xl font-semibold   text-gray-600 mb-5 lg:mb-8">
-            and you're all set to go!
+            we will send you a code to reset password
           </p>
 
           <label className="block text-sm text-gray-500 mb-7 font-semibold" htmlFor="email">
