@@ -10,8 +10,8 @@ export default function ResetPassword() {
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
         <div className="w-full lg:w-1/2 bg-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
-          <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-10 lg:mb-19 lg:ml-30 lg:mt-33" />
-          <img src={cuate} alt="Image" className="w-3/4 max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-30 lg:ml-32" />
+          <img src={logo} alt="Logo" className="w-30 lg:w-37 mb-10 lg:mb-19 lg:ml-30 lg:mt-33" />
+          <img src={cuate} alt="Image" className="w-3/4  size-100 max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-30 lg:ml-32" />
         </div>
 
         {/* Right Side - Form */}

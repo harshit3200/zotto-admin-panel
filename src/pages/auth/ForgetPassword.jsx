@@ -9,7 +9,7 @@ export default function ForgetPassword() {
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
         <div className="w-full lg:w-1/2 bg-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
-          <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-10 lg:mb-26" />
+          <img src={logo} alt="Logo" className="w-40 lg:w-38 mb-10 lg:mb-26" />
           <img src={pana2} alt="Image" className="w-3/4 max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-35" />
         </div>
 
