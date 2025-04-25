@@ -41,6 +41,15 @@ export default function Dashboard() {
   const [isDateOpen, setIsDateOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState("Date")
 
+  const [isDeliveryDateOpen, setIsDeliveryDateOpen] = useState(false);
+  const [selectedDeliveryDate, setSelectedDeliveryDate] = useState("Date")
+
+  const [isDeliveryBranchOpen, setIsDeliveryBranchOpen] = useState(false);
+  const [selectedDeliveryBranch, setSelectedDeliveryBranch] = useState("Select Branch")
+
+  const [incomeBranchOpen, setIsIncomeBranchOpen] = useState(false);
+  const [selectedIncomeBranch, setSelectedIncomeBranch] = useState("Select Branch")
+
   const {
     fetchBranchDetails, branchDetails,
     fetchDeliveryboyDetails, deliveryboyDetails,
@@ -60,18 +69,25 @@ export default function Dashboard() {
     fetchOrderCount();
 
     fetchBranchOverview(selectedBranch, selectedDate);
-    fetchDeliveryReports();
-    fetchIncomeReports();
+    fetchDeliveryReports(selectedDeliveryDate,selectedDeliveryBranch);
+    fetchIncomeReports(selectedIncomeBranch);
 
     fetchBranchNames();
     fetchYearList();
+    
 
-  }, [selectedBranch, selectedDate]);
+  }, [
+    selectedBranch, selectedDate,
+    selectedDeliveryDate,selectedDeliveryBranch,
+    selectedIncomeBranch
+  ]);
 
-  const branches = branchNameDetails;
+  const branches = branchNameDetails.map((branchName)=>{
+    return branchName.branchName;
+  });
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
-    setIsOpen(false); // close accordion after selection
+    setIsOpen(false); 
   };
 
   const years = yearListDetails?.years;
@@ -80,11 +96,46 @@ export default function Dashboard() {
     setIsDateOpen(false)
   }
 
+  const handleDeliveryYear = (year) => {
+    setSelectedDeliveryDate(year);
+    setIsDeliveryDateOpen(false)
+  }
+
+  const handleDeliveryBranch = (branch) => {
+    setSelectedDeliveryBranch(branch);
+    setIsDeliveryBranchOpen(false)
+  }
+
+  const handleIncomeBranch = (branch) => {
+    setSelectedIncomeBranch(branch);
+    setIsIncomeBranchOpen(false)
+  }
+
   const data = [
-    { label: "Total Customer", total: customerDetails, change: "59.3%", month: "35,000", color: "blue" },
-    { label: "Total Delivery Boy", total: deliveryboyDetails, change: "70.5%", month: "8,900", color: "green" },
-    { label: "Total Order", total: orderDetails, change: "27.4%", month: "2,40,395", color: "red" },
-    { label: "Total Branch", total: branchDetails, change: "27.4%", month: "1,943", color: "yellow" },
+    { label: "Total Customer", 
+      total: customerDetails.totalCustomers,
+      change: customerDetails.changePercent,
+      month: customerDetails.thisMonth, 
+      color: "blue" 
+    },
+    { label: "Total Delivery Boy",
+      total: deliveryboyDetails.totalDeliveryBoys, 
+      change: deliveryboyDetails.changePercent, 
+      month: deliveryboyDetails.thisMonth, 
+      color: "green" 
+    },
+    { label: "Total Order", 
+      total: orderDetails.totalOrders, 
+      change: orderDetails.changePercent, 
+      month: orderDetails.thisMonth, 
+      color: "red" 
+    },
+    { label: "Total Branch", 
+      total: branchDetails.totalBranches, 
+      change: branchDetails.changePercent, 
+      month: branchDetails.thisMonth, 
+      color: "yellow" 
+    },
   ];
 
   return (
@@ -109,13 +160,12 @@ export default function Dashboard() {
         })}
       </div>
 
-
       {/* Branch Overview */}
       <div className="bg-white rounded-xl p-4 shadow">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
           <h3 className="text-lg font-semibold">Branch Overview</h3>
-          <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 flex">
-            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+          <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 flex ">
+            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-23">
               <button
                 onClick={() => setIsDateOpen(!isDateOpen)}
                 className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
@@ -125,7 +175,7 @@ export default function Dashboard() {
               </button>
 
               {isDateOpen && (
-                <div className="absolute left-0 top-full max-h-40 overflow-x-hidden z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-43">
+                <div className="absolute left-0 top-full max-h-40 overflow-x-hidden z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-20">
                   {years.map((year) => (
                     <p
                       key={year}
@@ -165,7 +215,6 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center justify-content mb-4">
           <div className="flex items-center space-x-3">
-            <div className="w-6 h-6  bg-blue-500 rounded-sm"></div>
             <span className="text-lg font-medium text-gray-900">Total Customer</span>
           </div>
           <div className="flex items-center space-x-3">
@@ -195,15 +244,55 @@ export default function Dashboard() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
             <h3 className="text-lg font-semibold">Delivery Report</h3>
             <div className="flex gap-2 mt-2 md:mt-0">
-              <select className="border rounded px-2 py-1 text-sm">
-                <option>2025</option>
-              </select>
-              <select className="border rounded px-2 py-1 text-sm">
-                <option>Supply Wing</option>
-              </select>
+            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-23">
+              <button
+                onClick={() => setIsDeliveryDateOpen(!isDeliveryDateOpen)}
+                className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+              >
+                {selectedDeliveryDate}
+                <span className="text-lg">{isDeliveryDateOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+              </button>
+
+              {isDeliveryDateOpen && (
+                <div className="absolute left-0 top-full max-h-40 overflow-x-hidden z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-20">
+                  {years.map((year) => (
+                    <p
+                      key={year}
+                      className="hover:text-blue-600 cursor-pointer"
+                      onClick={() => handleDeliveryYear(year)}
+                    >
+                      {year}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+              <button
+                onClick={() => setIsDeliveryBranchOpen(!isDeliveryBranchOpen)}
+                className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+              >
+                {selectedDeliveryBranch}
+                <span className="text-lg">{isDeliveryBranchOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+              </button>
+
+              {isDeliveryBranchOpen && (
+                <div className="absolute left-0 top-full z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-43">
+                  {branches.map((branch) => (
+                    <p
+                      key={branch}
+                      className="hover:text-blue-600 cursor-pointer"
+                      onClick={() => handleDeliveryBranch(branch)}
+                    >
+                      {branch}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
             </div>
           </div>
-          <ResponsiveContainer width="100%" height={250}>
+          <ResponsiveContainer width="100%" height={224}>
             <AreaChart data={deliveryReportDetails}>
               <XAxis dataKey="month" />
               <Tooltip />
@@ -214,15 +303,37 @@ export default function Dashboard() {
 
         {/* Income Overview */}
         <div className="bg-white rounded-xl p-4 shadow">
-          <div className="flex justify-between items-start md:items-center mb-4">
+          <div className="flex justify-between items-start mb-4">
             <div>
               <h3 className="text-lg font-semibold">Income Overview</h3>
               <p className="text-sm text-gray-500">This Week Statistics</p>
               <p className="text-xl font-bold mt-1">{incomeReportDetails?.totalIncome}</p>
             </div>
-            <select className="border rounded px-2 py-1 text-sm">
-              <option>Supply Wing</option>
-            </select>
+            <div>
+            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+              <button
+                onClick={() => setIsIncomeBranchOpen(!incomeBranchOpen)}
+                className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+              >
+                {selectedIncomeBranch}
+                <span className="text-lg">{incomeBranchOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+              </button>
+
+              {incomeBranchOpen && (
+                <div className="absolute left-0 top-full z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-43">
+                  {branches.map((branch) => (
+                    <p
+                      key={branch}
+                      className="hover:text-blue-600 cursor-pointer"
+                      onClick={() => handleIncomeBranch(branch)}
+                    >
+                      {branch}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
+            </div>
           </div>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={incomeReportDetails?.incomeData}>
