@@ -72,12 +72,9 @@ export default function Dashboard() {
     fetchDeliveryReports(selectedDeliveryDate,selectedDeliveryBranch);
     fetchIncomeReports(selectedIncomeBranch);
 
-    console.log(branchNameDetails);
-
     fetchBranchNames();
     fetchYearList();
     
-
   }, [
     selectedBranch, selectedDate,
     selectedDeliveryDate,selectedDeliveryBranch,
