@@ -273,7 +273,7 @@ const PublicRoute = () => {
             }
           />
           <Route
-            path="/order/viewOrder"
+            path="/order/viewOrder/:orderId"
             element={
               <Layout>
                 <ViewOrderDetails />

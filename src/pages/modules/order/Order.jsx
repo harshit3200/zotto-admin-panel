@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 import { LuArrowUpDown } from "react-icons/lu";
-import eye from "../../../assets/eye.svg";
-import { Link } from "react-router-dom";
+import { VscEye } from "react-icons/vsc";
+import { useNavigate } from "react-router-dom";
 import useOrder from "../../../hooks/order/useOrder";
 import Pagination from "../../../components/Pagination";
 
 const Order = () => {
   const { fetchOrders, orders } = useOrder();
+  const navigate = useNavigate();
   const [rows, setRows] = useState([
     {
       id: 1,
@@ -77,9 +78,6 @@ const Order = () => {
   const filteredRows = rows.filter((row) =>
     row.OrderId.toLowerCase().includes(search.toLowerCase())
   );
-
-  
-  
 
   const onPageChange = (data) => {
     setPage(data);
@@ -170,7 +168,7 @@ const Order = () => {
                   } text-gray-500 font-semibold h-[80px]`}
                 >
                   <td className="py-4 px-2 max-md:text-xs break-words">
-                  {(page - 1) * limit + index + 1}
+                    {(page - 1) * limit + index + 1}
                   </td>
                   <td className="py-4 px-2 text-start break-words w-[10vw] max-md:text-xs">
                     {new Date(row.orderDate).toISOString().split("T")[0]}
@@ -193,13 +191,14 @@ const Order = () => {
                   </td>
                   <td className="py-4 px-2 pt-5">
                     <div className="flex gap-2 justify-center flex-wrap items-center">
-                      <Link to="/order/viewOrder">
-                        <img
-                          src={eye}
-                          alt="view"
-                          className="w-5 h-5 cursor-pointer"
-                        />
-                      </Link>
+                      <button
+                        onClick={() => {
+                          navigate(`/order/viewOrder/${row.orderId}`);
+                        }}
+                        className="text-red-500 cursor-pointer hover:text-red-700"
+                      >
+                        <VscEye />
+                      </button>
                     </div>
                   </td>
                 </tr>
