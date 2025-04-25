@@ -8,13 +8,8 @@ import * as Yup from 'yup';
 const SendNotification = () => {
     const [isOpen, setIsOpen] = useState(false);
     const { addNotification,loading,usersType,fetchUsersType } = UseNotification();
-    const [previewUrls, setPreviewUrls] = useState({
-        image: null,
-      });
-      const fileInputRef = useRef(null);
-    /* const [selectedBranch, setSelectedBranch] = useState(''); */
-
-    // const navigate = useNavigate();
+    const [previewUrls, setPreviewUrls] = useState({  image: null  });
+    const fileInputRef = useRef(null);
 
     useEffect(() => {
         fetchUsersType();

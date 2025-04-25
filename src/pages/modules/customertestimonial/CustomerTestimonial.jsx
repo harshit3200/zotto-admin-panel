@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 import { FaPlus } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 // import CustomerOrderInfo from "./CustomerOrderInfo";
-import { LuArrowUpDown } from "react-icons/lu";
-import { VscEye } from "react-icons/vsc";
+import { VscEye } from "react-icons/vsc"
+import UseTestimonial from "../../../hooks/testimonial/useTestimonial";
 
 const customersData = [
   {
@@ -53,9 +53,15 @@ const customersData = [
 const CustomerTestimonial = () => {
   const [customers, setCustomers] = useState(customersData);
   const [searchQuery, setSearchQuery] = useState("");
+  const { fetchTestimonial, testimonial } = UseTestimonial();
 const navigate= useNavigate()
   // const [ViewCustomerOrder, setViewCustomerOrder] = useState(null);
   const [blockedUsers, setBlockedUsers] = useState({});
+
+  useEffect(() => {
+    fetchTestimonial();
+  },[]);
+  console.log(testimonial);
 
   const blockUserHandler = (id) => {
     setBlockedUsers((prev) => ({
@@ -64,10 +70,11 @@ const navigate= useNavigate()
     }));
   };
 
-  const filteredCustomers = customers.filter((customer) =>
+  const filteredCustomers = testimonial?.filter((customer) =>
     customer.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  console.log(blockedUsers);
+
+  console.log();
 const goEdit=()=>{
 navigate("/edit-customer-testimonial");
 }
@@ -113,23 +120,23 @@ const goAdd=()=>{
               </tr>
             </thead>
             <tbody>
-              {filteredCustomers.map((customer, index) => (
+              {filteredCustomers?.map((customer, index) => (
                 <tr
-                  key={customer.id}
+                  key={customer?._id}
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] "
                 >
                   <td className="p-4 text-center">{index + 1}</td>
                   <td className="p-4">
                     <img
-                      src={customer.image}
-                      alt={customer.name}
+                      src={customer?.image[0]}
+                      alt={customer?.name}
                       className="w-15 h-15 rounded-full mx-auto"
                     />
                   </td>
-                  <td className="p-4 text-center">{customer.name}</td>
+                  <td className="p-4 text-center">{customer?.name}</td>
 
                   <td className="p-4 text-center text-wrap w-[50%]">
-                    {customer.feedback}
+                    {customer?.feedback}
                   </td>
                   <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
                     <button
