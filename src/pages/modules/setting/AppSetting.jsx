@@ -59,7 +59,7 @@ const AppSetting = () => {
         <PagePath text="App Setting" />
       </div>
 
-      <div className="bg-white py-4 flex flex-col gap-4">
+      <div className="bg-white my-3 py-4 flex flex-col gap-4">
         {/* Price */}
         <div className="flex gap-4  bg-white px-4 my-2 mx-2 rounded-md ">
           <div className="page-content">

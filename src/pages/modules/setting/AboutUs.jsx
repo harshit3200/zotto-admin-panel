@@ -1,16 +1,18 @@
 import { useState, useRef, useEffect } from "react";
 import JoditEditor from "jodit-react";
-import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
 import useAboutUs from "../../../hooks/setting/aboutUs/useAboutUs";
+import PagePath from "../../../components/PagePath";
 
 const AboutUs = () => {
   const { fetchAboutUs, updateAboutUs, aboutUs, loading } = useAboutUs();
   const [editorContent, setEditorContent] = useState("");
-  const [imageFile, setImageFile] = useState(null);
-  const [preview, setPreview] = useState("");
-  const [isUpdating, setIsUpdating] = useState(false);  
+  const [imageFiles, setImageFiles] = useState([]);
+  const [existingImages, setExistingImages] = useState([]);
+  const [imagesToDelete, setImagesToDelete] = useState([]);
+  const [isUpdating, setIsUpdating] = useState(false);
   const editorRef = useRef(null);
+  const fileInputRef = useRef(null);
   const navigate = useNavigate();
   console.log("aboutUs", aboutUs)
 
@@ -21,9 +23,7 @@ const AboutUs = () => {
   useEffect(() => {
     if (aboutUs) {
       setEditorContent(aboutUs?.description || "");
-      if (aboutUs?.images?.length > 0) {
-        setPreview(aboutUs.images[0]);
-      }
+      setExistingImages(aboutUs?.images || []);
     }
   }, [aboutUs]);
 
@@ -35,11 +35,23 @@ const AboutUs = () => {
   };
 
   const handleImageUpload = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      setImageFile(file); 
-      setPreview(URL.createObjectURL(file));
+    const files = Array.from(event.target.files);
+    if (files.length > 0) {
+      setImageFiles(prev => [...prev, ...files]);
     }
+  };
+
+  const handleDeleteExistingImage = (imageUrl) => {
+    setImagesToDelete([...imagesToDelete, imageUrl]);
+    setExistingImages(existingImages.filter(img => img !== imageUrl));
+  };
+
+  const handleDeleteNewImage = (index) => {
+    setImageFiles(imageFiles.filter((_, i) => i !== index));
+  };
+
+  const triggerFileInput = () => {
+    fileInputRef.current.click();
   };
 
   const handleUpdate = async () => {
@@ -51,9 +63,19 @@ const AboutUs = () => {
     try {
       const formData = new FormData();
       formData.append("description", editorContent);
-      if (imageFile) {
-        formData.append("image", imageFile);
-      }
+
+      imageFiles.forEach((file, index) => {
+        formData.append(`image`, file);
+      });
+      // Append images to delete
+      imagesToDelete.forEach((imageUrl, index) => {
+        formData.append(`imagesToDelete[${index}]`, imageUrl);
+      });
+
+      // Append existing images that we're keeping
+      existingImages.forEach((imageUrl, index) => {
+        formData.append(`existingImages[${index}]`, imageUrl);
+      });
       await updateAboutUs(formData);
       navigate('/app-setting')
     } catch (error) {
@@ -63,19 +85,12 @@ const AboutUs = () => {
     }
   };
 
-  const handleCancel = () => {
-    navigate('/app-setting')
-  };
-
   if (loading && !aboutUs) return <div>Loading...</div>;
 
   return (
-    <div className=" mx-auto px-4">
-      <div onClick={handleCancel} className="flex gap-4 items-center bg-white py-4 px-4 my-2">
-        <img src={LeftArrow} alt="Back" className="w-9 h-9 cursor-pointer" />
-        <h1 className="text-2xl font-semibold my-4">Edit About Us</h1>
-      </div>
-      <div className="bg-white rounded-lg shadow-sm p-6 min-h-[70vh]">
+    <div className="">
+      <PagePath text="Edit About Us" path="/app-setting" />
+      <div className="bg-white rounded-lg shadow-sm p-6 min-h-[70vh] mt-4">
         <div className="flex items-center mb-5">
           <div className="ps-0">
             <b className="text-black font-semibold text-xl">
@@ -98,29 +113,78 @@ const AboutUs = () => {
         <div className="flex flex-wrap items-center justify-between my-4">
           <div className="flex flex-col gap-2">
             <h2 className="font-medium text-lg capitalize">Image(Optional)</h2>
-            <div className="relative w-full">
+
+            {/* Existing Images */}
+            {existingImages.length > 0 && (
+              <div className="mb-4">
+                <h3 className="text-sm text-gray-600 mb-2">Current Images:</h3>
+                <div className="flex flex-wrap gap-4">
+                  {existingImages.map((imageUrl, index) => (
+                    <div key={`existing-${index}`} className="relative group">
+                      <img
+                        src={imageUrl}
+                        alt={`Existing ${index}`}
+                        className="w-32 h-32 object-cover rounded-md border"
+                      />
+                      <button
+                        onClick={() => handleDeleteExistingImage(imageUrl)}
+                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Delete image"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div>
+              <h3 className="text-sm text-gray-600 mb-2">Add New Images:</h3>
               <input
                 type="file"
                 id="image"
                 name="image"
                 accept="image/*"
                 onChange={handleImageUpload}
-                className="px-4 py-5 border border-gray-400 rounded-sm w-[75vw]"
+                className="hidden"
+                ref={fileInputRef}
+                multiple
               />
+              <button
+                onClick={triggerFileInput}
+                className="px-4 py-2 bg-blue-500 text-white rounded-md mb-4"
+              >
+                Select Images
+              </button>
+
+              {imageFiles.length > 0 && (
+                <div className="mt-4">
+                  <h4 className="text-sm text-gray-600 mb-2">New Images to Upload:</h4>
+                  <div className="flex flex-wrap gap-4">
+                    {imageFiles.map((file, index) => (
+                      <div key={`new-${index}`} className="relative group">
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={`New upload ${index}`}
+                          className="w-32 h-32 object-cover rounded-md border"
+                        />
+                        <button
+                          onClick={() => handleDeleteNewImage(index)}
+                          className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                          title="Remove image"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-             {/* Preview */}
-             {preview && (
-              <div className="flex items-center mt-4">
-                <img
-                  src={preview}
-                  alt="Preview"
-                  className="w-16 h-16 object-cover rounded-md"
-                />
-              </div>
-            )}
           </div>
         </div>
+
         {/* Buttons section */}
         <div className="w-full flex justify-start mt-4 space-x-2">
           <div className="space-x-2">
