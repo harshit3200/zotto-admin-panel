@@ -1,4 +1,5 @@
 import Navigator from "../../../components/Navigator";
+import PagePath from "../../../components/PagePath";
 import Table from "../../../components/Table";
 
 const productColumns = [
@@ -16,8 +17,11 @@ const productRows = [
 
 const ViewPayment = () => {
   return (
-    <div className="p-4 grid gap-6 sm:p-6 space-y-6 bg-[#FFFFFF]">
-      <Navigator to="/payment" title="View Payment" />
+    <div className="">
+    <PagePath text="View Payment" path="/payments" />
+    <div className="p-4 grid gap-6 sm:p-6 space-y-6 bg-[#FFFFFF] mt-4">
+      
+      {/* <Navigator to="/payments" title="View Payment" /> */}
 
       {/* Delivery Info */}
       <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-y-3 gap-x-6">
@@ -84,6 +88,7 @@ const ViewPayment = () => {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

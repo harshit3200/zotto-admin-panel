@@ -55,7 +55,7 @@ const Header = () => {
   return (
     <div className="bg-white  p-4 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
       {/* Left Section - Search Bar */}
-      <div className="relative w-96 ">
+      <div className="relative lg:w-96 w-[50%]">
         <div className="relative">
           <input
             type="text"
