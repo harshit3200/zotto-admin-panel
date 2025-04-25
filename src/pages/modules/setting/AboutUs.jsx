@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import JoditEditor from "jodit-react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
+import useAboutUs from "../../../hooks/setting/aboutUs/useAboutUs";
 
 const AboutUs = () => {
   const { fetchAboutUs, updateAboutUs, aboutUs, loading } = useAboutUs();
@@ -11,14 +12,18 @@ const AboutUs = () => {
   const [isUpdating, setIsUpdating] = useState(false);  
   const editorRef = useRef(null);
   const navigate = useNavigate();
+  console.log("aboutUs", aboutUs)
 
   useEffect(() => {
     fetchAboutUs();
   }, []);
 
   useEffect(() => {
-    if (aboutUs?.content) {
-      setEditorContent(aboutUs.content);
+    if (aboutUs) {
+      setEditorContent(aboutUs?.description || "");
+      if (aboutUs?.images?.length > 0) {
+        setPreview(aboutUs.images[0]);
+      }
     }
   }, [aboutUs]);
 
@@ -32,8 +37,8 @@ const AboutUs = () => {
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setImageFile(file); // Store the file object
-      setPreview(URL.createObjectURL(file)); // Create preview URL
+      setImageFile(file); 
+      setPreview(URL.createObjectURL(file));
     }
   };
 
@@ -45,7 +50,7 @@ const AboutUs = () => {
     setIsUpdating(true);
     try {
       const formData = new FormData();
-      formData.append("content", editorContent);
+      formData.append("description", editorContent);
       if (imageFile) {
         formData.append("image", imageFile);
       }

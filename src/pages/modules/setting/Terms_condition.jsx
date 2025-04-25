@@ -10,14 +10,15 @@ const TermsCondition = () => {
   const [isUpdating, setIsUpdating] = useState(false);
   const editorRef = useRef(null);
   const navigate = useNavigate();
+  console.log(terms)
 
   useEffect(() => {
     fetchTermsConditions();
   }, []);
 
   useEffect(() => {
-    if (terms?.content) {
-      setEditorContent(terms.content);
+    if (terms?.description) {
+      setEditorContent(terms?.description);
     }
   }, [terms]);
 
@@ -35,12 +36,10 @@ const TermsCondition = () => {
     }
     setIsUpdating(true);
     try {
-      await fetchUpdateTerms({ content: editorContent });
-      // Optionally show success message
-      alert("Terms updated successfully");
+      await fetchUpdateTerms({ description: editorContent });
+      navigate('/app-setting')
     } catch (error) {
       console.error("Update failed:", error);
-      alert("Failed to update terms");
     } finally {
       setIsUpdating(false);
     }
@@ -69,7 +68,7 @@ const TermsCondition = () => {
           </div>
         </div>
         <div id="base_content">
-          <div id="content-container" className="w-full">
+          <div id="description-container" className="w-full">
             {/* Always show Jodit Editor */}
             <JoditEditor
               ref={editorRef}

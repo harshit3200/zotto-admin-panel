@@ -1,22 +1,48 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LeftArrow from "../../../assets/LeftArrow.svg"; // Import your LeftArrow image
 import useTermsCondition from '../../../hooks/setting/termsCondition/useTermsCondition';
 import usePrivacyPolicy from '../../../hooks/setting/privacyPolicy/usePrivacyPolicy';
 import useAboutUs from '../../../hooks/setting/aboutUs/useAboutUs';
 import SanitizedHTML from '../../../utils/SanitizedHTML';
+import useEmergencyFees from '../../../hooks/setting/emergencyFees/useEmergencyFees';
 
 const AppSetting = () => {
   const { terms, loading, fetchTermsConditions, } = useTermsCondition();
   const { policy, fetchPrivacyPolicy } = usePrivacyPolicy();
   const { fetchAboutUs, aboutUs } = useAboutUs();
+  const { fetchUpdateEmergencyFees, emergencyFees, fetchEmergencyFees } = useEmergencyFees();
+  const [feeAmount, setFeeAmount] = useState('');
+  const [isEditing, setIsEditing] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     fetchTermsConditions();
     fetchPrivacyPolicy();
     fetchAboutUs();
+    fetchEmergencyFees();
   }, []);
+
+  useEffect(() => {
+    if (emergencyFees?.feeAmount) {
+      setFeeAmount(emergencyFees.feeAmount.toString());
+    }
+  }, [emergencyFees]);
+
+  const handleSaveFees = async () => {
+    try {
+      await fetchUpdateEmergencyFees({ feeAmount: parseFloat(feeAmount) });
+      setIsEditing(false);
+      fetchEmergencyFees(); // Refresh the fees data
+    } catch (error) {
+      console.error('Error updating emergency fees:', error);
+    }
+  };
+
+  console.log('terms', terms);
+  console.log('policy', policy);
+  console.log('aboutUs', aboutUs);
+  console.log('emergencyFees', emergencyFees);
 
   const goToEditTerm = () => {
     navigate('/app-setting/editTerm');
@@ -24,9 +50,6 @@ const AppSetting = () => {
   const goToEditAboutUs = () => {
     navigate('/app-setting/AboutUs');
   };
-  // const goToEditRefer = () => {
-  //   navigate('/app-setting/ReferAndEarn');
-  // };
 
   const goToEditPrivacy = () => {
     navigate('/app-setting/editPrivacy');
@@ -51,7 +74,7 @@ const AppSetting = () => {
 
             {/* Terms and Conditions Content */}
             <div className=" break-words flex items-center rounded-md justify-between md:px-6 px-5 md:w-[75vw] max-md:gap-36 border border-gray-300">
-              <p className=" text-lg">$10</p>
+              {/* <p className=" text-lg">₹{emergencyFees?.feeAmount}</p>
               <div className=" my-2">
                 <div className="space-x-2 flex justify-center items-center">
                   <button
@@ -60,9 +83,47 @@ const AppSetting = () => {
                     Save
                   </button>
                 </div>
+              </div> */}
+               {isEditing ? (
+                <input
+                  type="number"
+                  value={feeAmount}
+                  onChange={(e) => setFeeAmount(e.target.value)}
+                  className="text-lg border rounded px-2 py-1 w-32"
+                  placeholder="Enter amount"
+                />
+              ) : (
+                <p className="text-lg">₹{emergencyFees?.feeAmount}</p>
+              )}
+                <div className="my-2">
+                <div className="space-x-2 flex justify-center items-center">
+                  {isEditing ? (
+                    <>
+                      <button
+                        onClick={handleSaveFees}
+                        // className="border-2 border-gray-300 mt-2 rounded-md font-[500] px-10 py-2 bg-green-500 text-white"
+                        className=" border-2 border-gray-300 mt-2 rounded-md font-[500] px-20 py-2 bg-[#FF6584] text-white"
+                      >
+                        Save
+                      </button>
+                      <button
+                        onClick={() => setIsEditing(false)}
+                        className="border-2 border-[#FF6584] mt-2 rounded-md font-[500] px-10 py-2 bg-white text-[#FF6584]"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setIsEditing(true)}
+                      className="border-2 border-gray-300 mt-2 rounded-md font-[500] px-20 py-2 bg-[#FF6584] text-white"
+                    >
+                      Edit
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -81,7 +142,7 @@ const AppSetting = () => {
             <div className="mt-2 text-base leading-6 break-words mx-8">
               <ul className='flex flex-col gap-2 list-disc'>
                 <li className='text-md'>
-                  <SanitizedHTML html={terms?.content || ''} />
+                  <SanitizedHTML html={terms?.description || ''} />
                 </li>
               </ul>
             </div>
@@ -114,7 +175,7 @@ const AppSetting = () => {
             <div className="mt-2 text-base leading-6 break-words mx-8">
               <ul className='flex flex-col gap-2 list-disc'>
                 <li className='text-md'>
-                  <SanitizedHTML html={policy?.content || ''} />
+                  <SanitizedHTML html={policy?.description || ''} />
                 </li>
               </ul>
             </div>
@@ -147,7 +208,7 @@ const AppSetting = () => {
             <div className="mt-2 text-base leading-6 break-words mx-8">
               <ul className='flex flex-col gap-2 list-disc'>
                 <li className='text-md'>
-                  <SanitizedHTML html={aboutUs?.content || ''} />
+                  <SanitizedHTML html={aboutUs?.description || ''} />
                 </li>
               </ul>
             </div>

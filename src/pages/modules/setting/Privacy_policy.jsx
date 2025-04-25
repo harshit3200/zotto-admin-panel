@@ -16,8 +16,8 @@ const Privacy = () => {
   }, []);
 
   useEffect(() => {
-    if (policy?.content) {
-      setEditorContent(policy.content);
+    if (policy?.description) {
+      setEditorContent(policy?.description);
     }
   }, [policy]);
 
@@ -35,7 +35,8 @@ const Privacy = () => {
     }
     setIsUpdating(true);
     try {
-      await updatePrivacyPolicy({ content: editorContent });
+      await updatePrivacyPolicy({ description: editorContent });
+      navigate('/app-setting')
     } catch (error) {
       console.error("Update failed:", error);
     } finally {
