@@ -29,7 +29,6 @@ const useDashboard = () => {
     const [branchNameDetails, setBranchNameDetails ] = useRecoilState(branchesAtom);
     const [yearListDetails, setYearListDetails ] = useRecoilState(yearListAtom);
     
-
     const fetchBranchDetails = async () => {
       setLoading(true);
       try {
@@ -47,7 +46,6 @@ const useDashboard = () => {
         setLoading(false);
       }
     };
-
 
     const fetchDeliveryboyDetails = async () => {
         setLoading(true);
@@ -103,22 +101,24 @@ const useDashboard = () => {
         }
       };
 
-    const fetchBranchOverview = async () => {
+    const fetchBranchOverview = async (selectedBranch, selectedDate) => {
+        const year = selectedDate;
+        const branch = selectedBranch;
         setLoading(true);
-        try {
-          const res = await fetchData({
-            method: "GET",
-            url: `${conf.apiBaseUrl}dashboard/getBranchOverview`,
-          });
-    
-          if (res) {
-            setBranchOverviewDetails(res?.report);
+          try {
+            const res = await fetchData({
+              method: "GET",
+              url: `${conf.apiBaseUrl}dashboard/getBranchOverview?year=${year}&branch=${branch} Pub`,
+            });
+      
+            if (res) {
+              setBranchOverviewDetails(res?.report);
+              setLoading(false);
+            }
+          } catch (error) {
+            console.error("Error fetching query details:", error);
             setLoading(false);
           }
-        } catch (error) {
-          console.error("Error fetching query details:", error);
-          setLoading(false);
-        }
       };
 
     const fetchDeliveryReports = async () => {
