@@ -76,10 +76,10 @@ const navigate= useNavigate()
 
   console.log();
 const goEdit=()=>{
-navigate("/edit-customer-testimonial");
+navigate("/customer-testimonial/edit");
 }
 const goAdd=()=>{
-    navigate("/add-customer-testimonial");
+    navigate("/customer-testimonial/add");
 }
 
   return (
