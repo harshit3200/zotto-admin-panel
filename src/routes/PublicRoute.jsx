@@ -45,14 +45,11 @@ import AvailableDeliveryBoy from "../pages/modules/branch/AvailableDeliveryBoy.j
 import AddBranch from "../pages/modules/branch/AddBranch.jsx";
 import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 import AdminProfile from "../pages/modules/adminprofile/AdminProfile.jsx";
-import EditAboutUs from "../pages/modules/setting/EditAboutUs.jsx";
 // setting
 import AppSetting from "../pages/modules/setting/AppSetting.jsx";
 import Pravicy_policy from "../pages/modules/setting/Privacy_policy.jsx";
 import Terms_condition from "../pages/modules/setting/Terms_condition.jsx";
 import AboutUs from "../pages/modules/setting/AboutUs.jsx";
-import ReferAndEarnEdit from "../pages/modules/setting/ReferAndEarnEdit.jsx";
-
 // CustomerTestimonial
 import CustomerTestimonial from "../pages/modules/customertestimonial/CustomerTestimonial.jsx";
 import AddCustomerTestimonial from '../pages/modules/customertestimonial/AddCustomerTestimonial.jsx';
@@ -61,8 +58,7 @@ const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
   return (
-    <Routes>
-      
+    <Routes>      
       <Route
         path="/"
         element={
@@ -72,28 +68,21 @@ const PublicRoute = () => {
       <Route
         path="/forgetpassword"
         element={
-
           <ForgetPassword />
-
         }
       />
       <Route
         path="/otpverification"
         element={
-
           <OtpVerification />
-
         }
       />
       <Route
         path="/resetpassword"
         element={
-
           <ResetPassword />
-
         }
       />
-
 
         <Route path="/" element={<Login />} />
         <Route>
@@ -123,7 +112,6 @@ const PublicRoute = () => {
               </Layout>
             }
           />
-
 
           {/* Branch  */}
           <Route
@@ -325,7 +313,6 @@ const PublicRoute = () => {
           {/* send notification route */}
           <Route path="/sendNotification" element={<Layout><SendNotification /></Layout>} />
 
-
           <Route
             path="/dashboard"
             element={
@@ -345,15 +332,6 @@ const PublicRoute = () => {
             }
           />
 
-          <Route
-            path="/settings/editaboutus"
-            element={
-              <Layout>
-                <EditAboutUs />
-              </Layout>
-            }
-          />
-
           {/* Admin Profile  */}
           <Route
             path="/adminprofile"
@@ -369,7 +347,6 @@ const PublicRoute = () => {
           <Route path="/customer-testimonial/add" element={<Layout><AddCustomerTestimonial /></Layout>} />
           {/* <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} /> */}
           <Route path="/customer-testimonial/edit/:id" element={<Layout><EditCustomerTestimonial /></Layout>} />
-
 
         </Route>
     </Routes>
