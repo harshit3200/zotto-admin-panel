@@ -174,7 +174,7 @@ const Payments = () => {
                     <td className="py-3 px-4 text-center font-[500]">{item.delBoy}</td>
                     <td className="py-3 px-4 text-center font-[500]">{item.status}</td>
                     <td className="py-3 px-4 text-center font-[500] flex items-center justify-center"> 
-                      <Link to='/payment/viewpayments'>
+                      <Link to='/payments/viewpayments'>
                         <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
                       </Link>
                        

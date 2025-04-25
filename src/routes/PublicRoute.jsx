@@ -335,7 +335,7 @@ const PublicRoute = () => {
 
           {/* Settings  */}
           <Route
-            path="/payment/viewpayments"
+            path="/payments/viewpayments"
             element={
               <Layout>
                 <ViewPayment />
@@ -363,9 +363,9 @@ const PublicRoute = () => {
           />
 
           <Route path="/customer-testimonial" element={<Layout><CustomerTestimonial /></Layout>} />
-          <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} />
+          {/* <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} /> */}
           <Route path="/customer-testimonial/add" element={<Layout><AddCustomerTestimonial /></Layout>} />
-          <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} />
+          {/* <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} /> */}
           <Route path="/customer-testimonial/edit" element={<Layout><EditCustomerTestimonial /></Layout>} />
 
 
