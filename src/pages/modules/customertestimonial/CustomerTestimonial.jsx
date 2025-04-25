@@ -1,16 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
-import { FaPlus } from "react-icons/fa";
+import { FaEdit, FaPlus } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 // import CustomerOrderInfo from "./CustomerOrderInfo";
 import { VscEye } from "react-icons/vsc"
 import UseTestimonial from "../../../hooks/testimonial/useTestimonial";
+import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 
 
 const CustomerTestimonial = () => {
 
   const [searchQuery, setSearchQuery] = useState("");
-  const { fetchTestimonial, testimonial } = UseTestimonial();
+  const { fetchTestimonial, testimonial, deleteTestimonial } = UseTestimonial();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
 const navigate= useNavigate()
   // const [ViewCustomerOrder, setViewCustomerOrder] = useState(null);
   const [blockedUsers, setBlockedUsers] = useState({});
@@ -20,18 +23,27 @@ const navigate= useNavigate()
   },[]);
   console.log(testimonial);
 
-  const blockUserHandler = (id) => {
-    setBlockedUsers((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+  const confirmDelete = async () => {
+    if (selectedCustomer) {
+      console.log("selectedCustomer", selectedCustomer);
+      try {
+        await deleteTestimonial(selectedCustomer._id);
+        fetchTestimonial();
+      } catch (error) {
+        console.error("Error deleting customer:", error);
+      }
+      setShowDeleteDialog(false);
+    }
   };
 
   const filteredCustomers = testimonial?.filter((customer) =>
     customer.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  console.log();
+  const handleDeleteClick = (customer) => {
+    setSelectedCustomer(customer);
+    setShowDeleteDialog(true);
+  }
 const goEdit=()=>{
 navigate("/customer-testimonial/edit");
 }
@@ -41,6 +53,14 @@ const goAdd=()=>{
 
   return (
     <div className="w-[100%]">
+      <ConfirmationDialog
+        isOpen={showDeleteDialog}
+        onClose={() => setShowDeleteDialog(false)}
+        onConfirm={confirmDelete}
+        title={`Are you sure you want to delete ${selectedCustomer?.fullName}?`}
+        confirmText="Delete"
+      />
+
       <div className="flex lg:flex lg:flex-row flex-col justify-between p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
         <h2 className="text-xl font-semibold ">Customer Testimonial</h2>
         <div className="flex justify-between items-center my-4">
@@ -66,7 +86,7 @@ const goAdd=()=>{
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
-          <table className="w-full min-h-screen rounded-md overflow-hidden">
+          <table className="w-full  rounded-md overflow-hidden">
             <thead className="bg-[#D9D9D9] ">
               <tr>
                 <th className="p-4">SL.No</th>
@@ -97,12 +117,14 @@ const goAdd=()=>{
                   </td>
                   <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
                     <button
-                      onClick={goEdit}
+                      onClick={() => {
+                        navigate(`/customer-testimonial/edit/${customer._id}`)
+                      }}
                       className="text-red-500 cursor-pointer hover:text-red-700"
                     >
-                      <VscEye />
+                       <FaEdit />
                     </button>
-                    <button className="text-red-500 cursor-pointer hover:text-red-700">
+                    <button className="text-red-500 cursor-pointer hover:text-red-700" onClick={() => handleDeleteClick(customer)}>
                       <FiTrash2 size={18} />
                     </button>
                   </td>
