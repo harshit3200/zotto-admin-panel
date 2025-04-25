@@ -39,10 +39,10 @@ const CustomerList = () => {
     setPage(data);
     fetchCustomers(data, limit, search);
   };
-  const onItemsPerPageChange = (data) => {
-    setLimit(data);
-    fetchCustomers(data, page, search);
-  };
+  // const onItemsPerPageChange = (data) => {
+  //   setLimit(data);
+  //   fetchCustomers(data, page, search);
+  // };
   const handleSearch = (e) => {
     const newSearch = e.target.value;
     setSearch(newSearch);
