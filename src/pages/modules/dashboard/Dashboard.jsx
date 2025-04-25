@@ -72,6 +72,8 @@ export default function Dashboard() {
     fetchDeliveryReports(selectedDeliveryDate,selectedDeliveryBranch);
     fetchIncomeReports(selectedIncomeBranch);
 
+    console.log(branchNameDetails);
+
     fetchBranchNames();
     fetchYearList();
     
@@ -82,9 +84,9 @@ export default function Dashboard() {
     selectedIncomeBranch
   ]);
 
-  const branches = branchNameDetails.map((branchName)=>{
-    return branchName.branchName;
-  });
+  const branches = branchDetails 
+  ? branchNameDetails.map((branchName) => branchName.branchName) 
+  : [];
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
     setIsOpen(false); 
@@ -188,13 +190,13 @@ export default function Dashboard() {
                 </div>
               )}
             </div>
-            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+            <div className="w-full bg-white relative min-w-43">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+                className="w-full pl-2 border py-2 text-left font-semibold text-gray-800 flex justify-between items-center min-w-43 overflow-x-hidden border rounded-md border-zinc-200"
               >
                 {selectedBranch}
-                <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+                <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-5" />) : (<IoIosArrowDown />)}</span>
               </button>
 
               {isOpen && (
@@ -267,13 +269,13 @@ export default function Dashboard() {
                 </div>
               )}
             </div>
-            <div className="border w-full rounded-md border-zinc-200 bg-white relative min-w-43">
+            <div className="w-full bg-white relative min-w-43">
               <button
                 onClick={() => setIsDeliveryBranchOpen(!isDeliveryBranchOpen)}
-                className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+                className="w-full pl-2 border py-2 text-left font-semibold text-gray-800 flex justify-between items-center min-w-43 overflow-x-hidden border rounded-md border-zinc-200"
               >
                 {selectedDeliveryBranch}
-                <span className="text-lg">{isDeliveryBranchOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+                <span className="text-lg">{isDeliveryBranchOpen ? (<MdOutlineKeyboardArrowUp className="size-5" />) : (<IoIosArrowDown />)}</span>
               </button>
 
               {isDeliveryBranchOpen && (
