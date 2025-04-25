@@ -3,6 +3,7 @@ import JoditEditor from "jodit-react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
 import useTermsCondition from "../../../hooks/setting/termsCondition/useTermsCondition";
+import PagePath from "../../../components/PagePath";
 
 const TermsCondition = () => {
   const { terms, loading, fetchTermsConditions, fetchUpdateTerms, } = useTermsCondition();
@@ -10,14 +11,15 @@ const TermsCondition = () => {
   const [isUpdating, setIsUpdating] = useState(false);
   const editorRef = useRef(null);
   const navigate = useNavigate();
+  console.log(terms)
 
   useEffect(() => {
     fetchTermsConditions();
   }, []);
 
   useEffect(() => {
-    if (terms?.content) {
-      setEditorContent(terms.content);
+    if (terms?.description) {
+      setEditorContent(terms?.description);
     }
   }, [terms]);
 
@@ -35,12 +37,10 @@ const TermsCondition = () => {
     }
     setIsUpdating(true);
     try {
-      await fetchUpdateTerms({ content: editorContent });
-      // Optionally show success message
-      alert("Terms updated successfully");
+      await fetchUpdateTerms({ description: editorContent });
+      navigate('/app-setting')
     } catch (error) {
       console.error("Update failed:", error);
-      alert("Failed to update terms");
     } finally {
       setIsUpdating(false);
     }
@@ -55,12 +55,10 @@ const TermsCondition = () => {
   }
 
   return (
-    <div className="mx-auto px-4">
-      <div onClick={handleCancel} className="flex gap-4 items-center bg-white py-4 px-4 my-2">
-        <img src={LeftArrow} alt="Back" className="w-9 h-9 cursor-pointer" />
-        <h1 className="text-2xl font-semibold my-4">Edit Term & Condition</h1>
-      </div>
-      <div className="bg-white rounded-lg shadow-sm p-6 min-h-[70vh]">
+    <div className="">
+    {/* <div className="mx-auto px-4"> */}
+      <PagePath text="Edit Term & Condition" path="/app-setting" />
+      <div className="bg-white rounded-lg shadow-sm p-6 min-h-[70vh] mt-4">
         <div className="flex items-center mb-5">
           <div className="ps-0">
             <b className="text-black font-semibold text-xl">
@@ -69,7 +67,7 @@ const TermsCondition = () => {
           </div>
         </div>
         <div id="base_content">
-          <div id="content-container" className="w-full">
+          <div id="description-container" className="w-full">
             {/* Always show Jodit Editor */}
             <JoditEditor
               ref={editorRef}
