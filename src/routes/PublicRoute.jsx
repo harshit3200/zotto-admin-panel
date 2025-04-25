@@ -51,8 +51,6 @@ import AppSetting from "../pages/modules/setting/AppSetting.jsx";
 import Pravicy_policy from "../pages/modules/setting/Privacy_policy.jsx";
 import Terms_condition from "../pages/modules/setting/Terms_condition.jsx";
 import AboutUs from "../pages/modules/setting/AboutUs.jsx";
-import ReferAndEarnEdit from "../pages/modules/setting/ReferAndEarnEdit.jsx";
-
 // CustomerTestimonial
 import CustomerTestimonial from "../pages/modules/customertestimonial/CustomerTestimonial.jsx";
 import AddCustomerTestimonial from '../pages/modules/customertestimonial/AddCustomerTestimonial.jsx';
@@ -366,7 +364,9 @@ const PublicRoute = () => {
 
           <Route path="/customer-testimonial" element={<Layout><CustomerTestimonial /></Layout>} />
           <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} />
+          <Route path="/customer-testimonial/add" element={<Layout><AddCustomerTestimonial /></Layout>} />
           <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} />
+          <Route path="/customer-testimonial/edit" element={<Layout><EditCustomerTestimonial /></Layout>} />
 
 
         </Route>

@@ -6,6 +6,7 @@ import usePrivacyPolicy from '../../../hooks/setting/privacyPolicy/usePrivacyPol
 import useAboutUs from '../../../hooks/setting/aboutUs/useAboutUs';
 import SanitizedHTML from '../../../utils/SanitizedHTML';
 import useEmergencyFees from '../../../hooks/setting/emergencyFees/useEmergencyFees';
+import PagePath from '../../../components/PagePath';
 
 const AppSetting = () => {
   const { terms, loading, fetchTermsConditions, } = useTermsCondition();
@@ -33,16 +34,11 @@ const AppSetting = () => {
     try {
       await fetchUpdateEmergencyFees({ feeAmount: parseFloat(feeAmount) });
       setIsEditing(false);
-      fetchEmergencyFees(); // Refresh the fees data
+      fetchEmergencyFees();
     } catch (error) {
       console.error('Error updating emergency fees:', error);
     }
   };
-
-  console.log('terms', terms);
-  console.log('policy', policy);
-  console.log('aboutUs', aboutUs);
-  console.log('emergencyFees', emergencyFees);
 
   const goToEditTerm = () => {
     navigate('/app-setting/editTerm');
@@ -56,11 +52,14 @@ const AppSetting = () => {
   };
 
   return (
-    <><div className="flex gap-4 items-center bg-white py-4 px-4 my-2">
-      <h1 className="text-3xl font-semibold my-4">Setting</h1>
-    </div>
-      <div className="bg-white py-4 flex flex-col gap-4">
+    <>
+      {/* <div className="flex gap-4 items-center bg-white py-4 px-4 my-2"> */}
+      <div className="w-full">
+        {/* <h1 className="text-3xl font-semibold my-4">Setting</h1> */}
+        <PagePath text="App Setting" />
+      </div>
 
+      <div className="bg-white py-4 flex flex-col gap-4">
         {/* Price */}
         <div className="flex gap-4  bg-white px-4 my-2 mx-2 rounded-md ">
           <div className="page-content">
@@ -84,7 +83,7 @@ const AppSetting = () => {
                   </button>
                 </div>
               </div> */}
-               {isEditing ? (
+              {isEditing ? (
                 <input
                   type="number"
                   value={feeAmount}
@@ -95,7 +94,7 @@ const AppSetting = () => {
               ) : (
                 <p className="text-lg">₹{emergencyFees?.feeAmount}</p>
               )}
-                <div className="my-2">
+              <div className="my-2">
                 <div className="space-x-2 flex justify-center items-center">
                   {isEditing ? (
                     <>
@@ -225,9 +224,8 @@ const AppSetting = () => {
             </div>
           </div>
         </div>
-
-
-      </div></>
+      </div>
+    </>
   );
 };
 
