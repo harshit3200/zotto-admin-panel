@@ -5,10 +5,12 @@ import { LuArrowUpDown } from "react-icons/lu";
 import { VscEye } from "react-icons/vsc";
 import { useNavigate } from "react-router-dom";
 import useOrder from "../../../hooks/order/useOrder";
+import useDashboard from "../../../hooks/dashboard/useDashboard";
 import Pagination from "../../../components/Pagination";
 
 const Order = () => {
   const { fetchOrders, orders } = useOrder();
+  const { fetchBranchNames, branchNameDetails, } = useDashboard();
   const navigate = useNavigate();
   const [rows, setRows] = useState([
     {
@@ -51,17 +53,13 @@ const Order = () => {
   const [blockedUsers, setBlockedUsers] = useState({});
   const [isOpen, setIsOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState("Select Branch");
-  const branches = [
-    "Supply Wing1 ",
-    "Supply Wing2",
-    "Supply Wing3",
-    "Supply Wing4",
-  ];
+ 
 
   useEffect(() => {
+    fetchBranchNames();
     fetchOrders(limit, page, search);
   }, []);
-  console.log("orders", orders);
+  
 
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
@@ -87,6 +85,7 @@ const Order = () => {
     setLimit(data);
     fetchOrders(data, page, search);
   };
+  const branches = branchNameDetails?.branches || [];
 
   return (
     <div className="p-2 relative">
@@ -105,7 +104,7 @@ const Order = () => {
           </div>
         </div>
       </div>
-      <div className="bg-white my-3 p-4 gap-4 text-gray-600 font-semibold p-5">
+      <div className="bg-white my-3  gap-4 text-gray-600 font-semibold p-5">
         {/* <h1 className="ml-1">Select Branch</h1> */}
         <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
           <button
@@ -124,13 +123,13 @@ const Order = () => {
 
           {isOpen && (
             <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-              {branches.map((branch) => (
+              {branches?.map((branch) => (
                 <p
-                  key={branch}
-                  className="hover:text-blue-600 cursor-pointer"
-                  onClick={() => handleSelect(branch)}
-                >
-                  {branch}
+                key={branch._id}
+                className="hover:text-blue-600 cursor-pointer"
+                onClick={() => handleSelect(branch.branchName)}
+              >
+                {branch.branchName}
                 </p>
               ))}
             </div>

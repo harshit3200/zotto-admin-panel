@@ -24,7 +24,7 @@ const useCustomer = () => {
       const params = new URLSearchParams({
         limit: limit,
         page: page,
-        searchTitle: search,
+        search: search,
       });
       const res = await fetchData({
         method: "GET",
