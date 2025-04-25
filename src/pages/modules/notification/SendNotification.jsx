@@ -14,7 +14,7 @@ const SendNotification = () => {
     const handleSelect = (branch) => {
         setSelectedBranch(branch);
         setIsOpen(false); // close accordion after selection
-      };
+    };
 
     // const navigate = useNavigate();
     const [currentIndex, setCurrentIndex] = useState(0); // Track current Notification index
@@ -67,15 +67,12 @@ const SendNotification = () => {
         alert("Notification submitted successfully!");
     };
 
-    
-
-
     return (
-        <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
+        <div className="container mx-auto flex flex-col gap-4 py-4">
             <div className="heading flex gap-4 items-center bg-white py-4 px-4">
                 <h1 className="text-3xl my-4 font-[500]">Send Notification</h1>
             </div>
-            <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
+            <div className="Body bg-white min-h-[40vh] w-full rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
                 {/* First row */}
                 <div className="flex flex-wrap items-center justify-between gap-11 px-6">
                     <div className="flex flex-col gap-2 w-full">
@@ -84,10 +81,10 @@ const SendNotification = () => {
                             <input
                                 type="text"
                                 id="NotificationTitle"
-                                className="px-4 py-5 border border-gray-400 rounded-sm w-[70vw] placeholder-gray-300 w-full"
+                                className="px-4 py-5 border border-gray-400 rounded-sm  placeholder-gray-300 w-full"
                                 placeholder="Enter Notification Title"
-                                // value={Notifications[currentIndex].NotificationTitle}
-                                // onChange={(e) => handleChange("NotificationTitle", e.target.value)}
+                            // value={Notifications[currentIndex].NotificationTitle}
+                            // onChange={(e) => handleChange("NotificationTitle", e.target.value)}
                             />
                             {errors.NotificationTitle && (
                                 <span className="text-red-500 text-sm">{errors.NotificationTitle}</span>
@@ -103,10 +100,10 @@ const SendNotification = () => {
                         <div className="relative w-full">
                             <textarea
                                 id="NotificationMessage"
-                                className="px-4 py-5 w-full border border-gray-400 rounded-sm w-[70vw] placeholder-gray-300 h-[20vh]"
+                                className="px-4 py-5 w-full border border-gray-400 rounded-sm  placeholder-gray-300 h-[20vh]"
                                 placeholder="Enter Notification Message"
-                                // value={Notifications[currentIndex].NotificationMessage}
-                                // onChange={(e) => handleChange("NotificationMessage", e.target.value)}
+                            // value={Notifications[currentIndex].NotificationMessage}
+                            // onChange={(e) => handleChange("NotificationMessage", e.target.value)}
                             />
                             {errors.NotificationMessage && (
                                 <span className="text-red-500 text-sm">{errors.NotificationMessage}</span>
@@ -124,7 +121,8 @@ const SendNotification = () => {
                             <input
                                 type="file"
                                 id="Image/Video"
-                                className="px-4 py-5 w-full border border-gray-400 rounded-sm placeholder-gray-300"
+                                className="file:bg-gray-300 file:text-black file:px-4 file:py-2 file:border file:border-black
+             px-4 py-5 w-full border border-gray-400 rounded-sm  text-gray-400"
                                 placeholder="Enter Image/Video"
                                 onChange={handleFileChange}
                             />
@@ -142,7 +140,7 @@ const SendNotification = () => {
                             className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
                         >
                             {selectedBranch}
-                            <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6"/>) : (<IoIosArrowDown />)}</span>
+                            <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
                         </button>
 
                         {isOpen && (
@@ -159,7 +157,7 @@ const SendNotification = () => {
                             </div>
                         )}
                     </div>
-                </div>             
+                </div>
 
                 {/* Submit Button */}
                 <div className="flex gap-24 my-2 items-center mx-6">
@@ -167,7 +165,7 @@ const SendNotification = () => {
                         className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg"
                         onClick={handleSubmit}
                     >
-                        Send 
+                        Send
                     </button>
                 </div>
             </div>

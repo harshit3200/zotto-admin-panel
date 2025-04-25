@@ -26,20 +26,20 @@ const Order = () => {
     // const [isOpen, setIsOpen] = useState(false);
 
     const [isOpen, setIsOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState('Select Branch');
+    const [selectedBranch, setSelectedBranch] = useState('Supply Wing');
 
-  const branches = ['Supply Wing1 ', 'Supply Wing2', 'Supply Wing3', 'Supply Wing4'];
+    const branches = ['Supply Wing1 ', 'Supply Wing2', 'Supply Wing3', 'Supply Wing4'];
 
-  const handleSelect = (branch) => {
-    setSelectedBranch(branch);
-    setIsOpen(false); // close accordion after selection
-  };
+    const handleSelect = (branch) => {
+        setSelectedBranch(branch);
+        setIsOpen(false); // close accordion after selection
+    };
 
     const blockUserHandler = (id) => {
-      setBlockedUsers((prev) => ({
-        ...prev,
-        [id]: !prev[id],
-      }));
+        setBlockedUsers((prev) => ({
+            ...prev,
+            [id]: !prev[id],
+        }));
     };
 
 
@@ -59,43 +59,44 @@ const Order = () => {
             <div className="flex items-center px-5 py-4">
                 <h1 className="text-2xl font-[500] mr-20">Order</h1>
                 <div className="flex justify-between items-center ">
-                <div className="flex gap-2 items-center ">
-                    <label>Search:</label>
-                    <input
-                    type="text"
-                    // placeholder="Search products..."
-                    className="border p-2 rounded-lg h-8"
-                    // value={searchQuery}
-                    // onChange={(e) => setSearchQuery(e.target.value)}
-                    />
+                    <div className="flex gap-2 items-center ">
+                        <label>Search:</label>
+                        <input
+                            type="text"
+                            // placeholder="Search products..."
+                            className="border p-2 rounded-lg h-8"
+                        // value={searchQuery}
+                        // onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
                 </div>
-        </div>
             </div>
-            <div className="bg-white my-3 p-4 gap-4 text-gray-600 font-semibold p-5">
-                {/* <h1 className="ml-1">Select Branch</h1> */}
+            <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
+                <h1 className="ml-1 text-xl font-bold ">Select Branch</h1>
                 <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
                         className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
                     >
                         {selectedBranch}
-                        <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown  />)}</span>
+                        <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
                     </button>
 
-                {isOpen && (
-                    <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-                    {branches.map((branch) => (
-                        <p
-                        key={branch}
-                        className="hover:text-blue-600 cursor-pointer"
-                        onClick={() => handleSelect(branch)}
-                        >
-                        {branch}
-                        </p>
-                    ))}
-                    </div>
-                )}
+                    {isOpen && (
+                        <div className="px-4 py-2 border-t text-gray-700 space-y-2 ">
+                            {branches.map((branch) => (
+                                <p
+                                    key={branch}
+                                    className="hover:text-blue-600 cursor-pointer"
+                                    onClick={() => handleSelect(branch)}
+                                >
+                                    {branch}
+                                </p>
+                            ))}
+                        </div>
+                    )}
                 </div>
+
             </div>
 
             <div className="bg-white p-5">
@@ -105,10 +106,10 @@ const Order = () => {
                             <tr className="bg-[#FF6584] text-xl text-white text-center">
                                 <th className="h-[80px] p-2 text-lg">Sr. No.</th>
                                 <th className="p-2 text-lg "><span className="flex items-center gap-2">Date <LuArrowUpDown /></span></th>
-                                <th className="p-2 break-words text-lg "><span className="flex  justify-center items-center gap-2">Order ID<LuArrowUpDown/></span></th>
+                                <th className="p-2 break-words text-lg "><span className="flex  justify-center items-center gap-2">Order ID<LuArrowUpDown /></span></th>
                                 <th className="p-2 break-words text-lg">Order Status</th>
                                 <th className="p-2 break-words text-lg">Action</th>
-                                
+
                             </tr>
                         </thead>
                         <tbody className="text-center">
@@ -118,22 +119,21 @@ const Order = () => {
                                     <td className="py-4 px-2 text-start break-words w-[10vw] max-md:text-xs">{row.Date}</td>
                                     <td className="py-4 px-2 max-md:text-xs break-words">{row.OrderId}</td>
                                     <td
-                                        className={`py-4 px-2 max-md:text-xs break-words font-medium ${
-                                            row.Status === 'Delivered'
-                                            ? 'text-green-600'
-                                            : row.Status === 'In Process'
-                                            ? 'text-yellow-500'
-                                            : row.Status === 'Cancelled'
-                                            ? 'text-red-600'
-                                            : 'text-black' // default for "In Process" or others
-                                        }`}
-                                        >
+                                        className={`py-4 px-2 max-md:text-xs break-words font-medium ${row.Status === 'Delivered'
+                                                ? 'text-green-600'
+                                                : row.Status === 'In Process'
+                                                    ? 'text-yellow-500'
+                                                    : row.Status === 'Cancelled'
+                                                        ? 'text-red-600'
+                                                        : 'text-black' // default for "In Process" or others
+                                            }`}
+                                    >
                                         {row.Status}
-                                        </td>                                                               
+                                    </td>
                                     <td className="py-4 px-2 pt-5">
                                         <div className="flex gap-2 justify-center flex-wrap items-center">
                                             <Link to='/order/viewOrder'>
-                                            <img src={eye} alt="view" className="w-5 h-5 cursor-pointer" />                                            
+                                                <img src={eye} alt="view" className="w-5 h-5 cursor-pointer" />
                                             </Link>
                                         </div>
                                     </td>
@@ -152,7 +152,7 @@ const Order = () => {
                                 <button className="cursor-pointer text-[#c02727] bg-[#ffffff] border-2 border-[#c02727] px-8 py-2 rounded-md font-[500] text-sm" onClick={() => setOverlay(!overlay)}>
                                     Cancel
                                 </button>
-                                <button onClick={() =>{blockUserHandler(overlay); setOverlay(!overlay)}}
+                                <button onClick={() => { blockUserHandler(overlay); setOverlay(!overlay) }}
                                     className="cursor-pointer bg-[#c02727] text-[#ffffff] px-11 py-2 rounded-md font-[500] text-sm">
                                     {blockedUsers[overlay] ? "Unblock" : "Block"}
                                 </button>

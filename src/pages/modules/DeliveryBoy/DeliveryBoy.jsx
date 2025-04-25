@@ -10,11 +10,11 @@ import { FaPlus } from "react-icons/fa";
 
 const DelBoyList = () => {
   const [rows, setRows] = useState([
-    { id: 1, name: "Jane Cooper", phoneNo: "+919876543210", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/women/1.jpg" },
-    { id: 2, name: "Devon Lane", phoneNo: "+919876543210", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/men/1.jpg" },
-    { id: 3, name: "Jenny Wilson", phoneNo: "+919876543210", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/women/2.jpg" },
-    { id: 4, name: "Savannah Nguyen", phoneNo: "+919876543210", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/women/3.jpg" },
-    { id: 5, name: "Jacob Jones", phoneNo: "+919876543210", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/men/2.jpg" },
+    { id: 1, name: "Jane Cooper", phoneNo: "+919876543210", email: "jane@gmai.com", image: "https://randomuser.me/api/portraits/women/1.jpg" },
+    { id: 2, name: "Devon Lane", phoneNo: "+919876543210", email: "Devon@gmai.com", image: "https://randomuser.me/api/portraits/men/1.jpg" },
+    { id: 3, name: "Jenny Wilson", phoneNo: "+919876543210", email: "Jenny@gmai.com", image: "https://randomuser.me/api/portraits/women/2.jpg" },
+    { id: 4, name: "Savannah Nguyen", phoneNo: "+919876543210", email: "Savanah@gmai.com", image: "https://randomuser.me/api/portraits/women/3.jpg" },
+    { id: 5, name: "Jacob Jones", phoneNo: "+919876543210", email: "Jacob@gmai.com", image: "https://randomuser.me/api/portraits/men/2.jpg" },
   ]);
   const navigate =useNavigate()
   const [page, setPage] = useState(1);
@@ -32,7 +32,7 @@ const DelBoyList = () => {
 
 
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState('Select Wing');
+  const [selectedBranch, setSelectedBranch] = useState('Supply Wing');
   const branches = ['Supply Wing1 ', 'Supply Wing2', 'Supply Wing3', 'Supply Wing4'];
 
   const handleSelect = (branch) => {
@@ -69,7 +69,7 @@ const DelBoyList = () => {
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        <h1 className="ml-1">Select Branch</h1>
+        <h1 className="ml-1 text-xl font-bold">Select Branch</h1>
         <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -80,7 +80,7 @@ const DelBoyList = () => {
           </button>
 
           {isOpen && (
-            <div className="px-4 py-2 border-t text-gray-700 space-y-2 absolute bg-white rounded-md shadow-lg z-10 w-44 right-10">
+            <div className="px-4 py-2 border-t text-gray-700 space-y-2 ">
               {branches.map((branch) => (
                 <p
                   key={branch}
@@ -93,6 +93,7 @@ const DelBoyList = () => {
             </div>
           )}
         </div>
+      
       </div>
         <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
           <table className="w-full min-h-screen rounded-md overflow-hidden">
@@ -100,8 +101,8 @@ const DelBoyList = () => {
               <tr>
                 <th className="p-4">SR.No</th>
                 <th className="p-4 w-[20%]">Full Name</th>
-                <th className="p-4">PhoneNumber</th>
-                <th className="p-4">Full Address</th>
+                <th className="p-4">Email Address</th>
+                <th className="p-4">Phone Number</th>
                 <th className="p-4">Action</th>
               </tr>
             </thead>
@@ -120,8 +121,8 @@ const DelBoyList = () => {
                       <span className="flex items-center">{customer.name}</span>
                     </div>
                   </td>
-                  <td className="p-4 text-center">{customer.phoneNo}</td>
-                  <td className="p-4 truncate max-w-xs text-center">{customer.address}</td>
+                  <td className="p-4 text-center">{customer.email}</td>
+                  <td className="p-4 truncate max-w-xs text-center">{customer.phoneNo}</td>
                   <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
                     <button  onClick={()=>{navigate('/deliveryBoy/viewDelInfo')}} className="text-red-500 cursor-pointer hover:text-red-700">
                       <VscEye />

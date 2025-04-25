@@ -30,7 +30,7 @@ const EditAboutUs = () => {
         </label>
 
         <div className="flex gap-2 items-center border border-[#EEEEEE] p-4 w-full">
-          <label className="bg-[#EEEEEE] border text-[#262626] px-5 py-1 cursor-pointer rounded-sm">
+          <label className="bg-black border text-[#262626] px-5 py-1 cursor-pointer rounded-sm">
             Choose File
             <input type="file" multiple className="hidden" onChange={handleFileChange} />
           </label>

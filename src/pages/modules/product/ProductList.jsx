@@ -44,7 +44,7 @@ const ProductList = () => {
   return (
     <div className="w-[100%]">
       <div className="flex lg:flex justify-between lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Customer List</h2>
+        <h2 className="text-xl font-semibold ">Product List</h2>
         <div className="flex justify-between items-center my-4">
           <div className="flex gap-2 items-center"><label>Search:</label>
             <input
@@ -66,7 +66,7 @@ const ProductList = () => {
       </div>
       <div className="bg-white my-3 p-4 gap-4 text-gray-600 font-semibold p-5">
         {/* <h1 className="ml-1">Select Branch</h1> */}
-        <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
+        {/* <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
@@ -88,7 +88,7 @@ const ProductList = () => {
               ))}
             </div>
           )}
-        </div>
+        </div> */}
       </div>
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
