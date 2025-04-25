@@ -48,7 +48,7 @@ useEffect(() => {
 
   return (
     <aside
-      className={`h-full transition-all duration-300 shadow-xl ${
+      className={`h-full transition-all duration-300 shadow-xl bg-[#ffffff] ${
         isCollapsed ? "w-18" : "w-[250px]"
       } text-white flex flex-col`}
     >
@@ -76,10 +76,10 @@ useEffect(() => {
       </div>
 
       {/* Sidebar Menu */}
-      <section className="shadow-md space-y-1 bg-[#FFFFFF] px-3.5 pt-3 text-[16px] flex-grow ">
+      <section className="shadow-md space-y-1 bg-[#FFFFFF]  px-3.5 pt-3 text-[16px] flex-grow ">
         {[
           {
-            icon: <MdOutlineDashboard size={20} />,
+            icon: <MdOutlineDashboard size={20}  />,
             label: "DashBoard",
             path: "/dashboard",
           },
@@ -139,7 +139,7 @@ useEffect(() => {
             <div
               key={index}
               onClick={() => item.path && handleNavigation(item.path)}
-              className={`flex items-center gap-3 text-sm rounded-lg px-2 p-1.5 cursor-pointer transition-all duration-300 ${
+              className={`flex  items-center gap-3 text-sm rounded-lg px-2 p-1.5 cursor-pointer transition-all duration-300 ${
                 isActive
                   ? "text-white bg-[#FF6584] shadow-md"
                   : "text-[#FF6584] "
@@ -148,14 +148,16 @@ useEffect(() => {
               <div className="w-6 h-6 flex   justify-center items-center ">
                 {item.icon}
               </div>
-              {!isCollapsed && <h1>{item.label}</h1>}
+              {!isCollapsed && <h1 className="font-medium text-[14px] tracking-normal">
+                {item.label}</h1>}
             </div>
           );
         })}
+        </section>
         {/* Logout Button (Moved Up) */}
         <div
           onClick={() => handleLogout()}
-          className={`flex items-center gap-3 text-sm rounded-lg px-2  p-1.5 cursor-pointer transition-all duration-300 mt-auto ${
+          className={`flex items-center gap-3 bg-[#ffffff] shadow-right-sm  text-sm rounded-lg px-2 mx-3  p-1.5 mb-2  cursor-pointer transition-all duration-300 mt-auto ${
             isCollapsed ? "justify-center px-0" : "justify-start"
           } hover:text-white hover:bg-[#ff6584] text-[#FF6584] px-3 `}
         >
@@ -164,7 +166,7 @@ useEffect(() => {
           </div>
           {!isCollapsed && <h1>Logout</h1>}
         </div>
-      </section>
+      
     </aside>
   );
 };
