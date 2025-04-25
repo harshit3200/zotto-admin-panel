@@ -31,7 +31,7 @@ import ViewOrderDetails from "../pages/modules/order/ViewOrderDetails.jsx";
 
 // banner import
 import Banner from "../pages/modules/banner/Banner.jsx";
-import AddBanner from "../pages/modules/banner/AddBanner.jsx";
+import AddBanner from "../pages/modules/banner/AddBannerList.jsx";
 import EditBannerList from "../pages/modules/banner/EditBannerList.jsx";
 
 // send notification import
