@@ -1,7 +1,6 @@
-import React, { useState, useEffect, use } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import React, { useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
-import NextProfile from "../../../assets/NextProfile.svg";
 import useCustomer from "../../../hooks/customer/useCustomer";
 import profileImg from "../../../assets/profileImg.png";
 
@@ -14,7 +13,7 @@ const ViewInfo = () => {
   useEffect(() => {
     fetchCustomerDetails(id);
   }, [id]);
-  console.log("customerDetails", customerDetails);
+
   const customer = customerDetails?.customerDetails;
   const previousOrders = customerDetails?.previousOrderDetails || [];
 

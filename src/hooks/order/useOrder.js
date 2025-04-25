@@ -51,10 +51,14 @@ const useOrder = () => {
         setLoading(false);
         }
     };
+    const resetOrder = () => {
+      setOrderDetails(null)
+    }
 
     return{
         fetchOrders,
         fetchOrderDetails,
+        resetOrder,
         orders,
         orderDetails,
         loading,
