@@ -17,9 +17,6 @@ const EditCustomerTestimonial = () => {
     setCustomer({ ...customer, [name]: value });
   };
 
-  const handleImageChange = (e) => {
-    setCustomer({ ...customer, image: e.target.files[0] });
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();

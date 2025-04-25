@@ -6,52 +6,9 @@ import { useNavigate } from "react-router-dom";
 import { VscEye } from "react-icons/vsc"
 import UseTestimonial from "../../../hooks/testimonial/useTestimonial";
 
-const customersData = [
-  {
-    id: 1,
-    name: "Jane Cooper",
-    feedback:
-      "Whisper Sanitary Pads provide exceptional comfort and reliable protection, ensuring you feel fresh and secure all day long.",
-
-    image: "https://randomuser.me/api/portraits/women/1.jpg",
-  },
-  {
-    id: 2,
-    name: "Devon Lane",
-    feedback:
-      "Whisper Sanitary Pads provide exceptional comfort and reliable protection, ensuring you feel fresh and secure all day long.",
-
-    mpin: "4517",
-    image: "https://randomuser.me/api/portraits/men/1.jpg",
-  },
-  {
-    id: 3,
-    name: "Jenny Wilson",
-    feedback:
-      "Whisper Sanitary Pads provide exceptional comfort and reliable protection, ensuring you feel fresh and secure all day long.",
-
-    image: "https://randomuser.me/api/portraits/women/2.jpg",
-  },
-  {
-    id: 4,
-    name: "Savannah Nguyen",
-    feedback:
-      "Whisper Sanitary Pads provide exceptional comfort and reliable protection, ensuring you feel fresh and secure all day long.",
-
-    image: "https://randomuser.me/api/portraits/women/3.jpg",
-  },
-  {
-    id: 5,
-    name: "Jacob Jones",
-    feedback:
-      "Whisper Sanitary Pads provide exceptional comfort and reliable protection, ensuring you feel fresh and secure all day long.",
-
-    image: "https://randomuser.me/api/portraits/men/2.jpg",
-  },
-];
 
 const CustomerTestimonial = () => {
-  const [customers, setCustomers] = useState(customersData);
+
   const [searchQuery, setSearchQuery] = useState("");
   const { fetchTestimonial, testimonial } = UseTestimonial();
 const navigate= useNavigate()
@@ -156,7 +113,7 @@ const goAdd=()=>{
         </div>
 
         {/* Pagination */}
-        <div className="flex justify-between items-center mt-4">
+        {/* <div className="flex justify-between items-center mt-4">
           <span>
             Showing {filteredCustomers.length} of {customersData.length} Entries
           </span>
@@ -169,7 +126,7 @@ const goAdd=()=>{
               Next
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

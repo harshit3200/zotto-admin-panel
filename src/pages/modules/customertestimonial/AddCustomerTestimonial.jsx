@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { IoArrowBackCircleOutline } from "react-icons/io5";
 import useTestimonial from "../../../hooks/testimonial/useTestimonial";
 import { useFormik } from "formik";
@@ -9,10 +9,12 @@ import { IoIosArrowDown } from "react-icons/io";
 
 
 const AddCustomerTestimonial = () => {
-  const { addTestimonial, status, testimonialStatus } = useTestimonial();
+  const { addTestimonial, status, testimonialStatus, loading } = useTestimonial();
   const [isOpen, setIsOpen] = useState(false);
   const [previewUrls, setPreviewUrls] = useState({  image: null  });
+  const [selectedFile,  setSelectedFile] = useState("");
   const fileInputRef = useRef(null);
+  const navigate = useNavigate()
 
   useEffect(() => {
     testimonialStatus();
@@ -20,25 +22,21 @@ const AddCustomerTestimonial = () => {
   },[])
 
   console.log(status);
-  const formHandleSubmit = async() => {
+
+  const formHandleSubmit = async(values) => {
     console.log("formsubmitting");
-    /* const data = {
-            image : formik?.values?.notificationImage,
-            notificationTitle : formik?.values?.notificationTitle,
-            notificationMessage : formik?.values?.notificationMessage,
-            usersType : formik?.values?.userType 
-    }
-      console.log(data);
-      try{
-         await addNotification(data);
+    try{
+    const formData = new FormData();
+    formData.append("name", values.name);
+    formData.append("subtitle", values.subtitle);
+    formData.append("status", values.status);
+    formData.append("feedback", values.feedback);
+    formData.append("image", selectedFile);
+    await addTestimonial(formData);
       }catch (error) {
         console.log("Error submitting form:", error);
       }
-        setPreviewUrls({image: null});
-        formik.resetForm();
-        if (fileInputRef.current) {
-            fileInputRef.current.value = null;
-        } */
+      navigate("/customer-testimonial"); 
 };
 
    const formik = useFormik({
@@ -65,19 +63,25 @@ const AddCustomerTestimonial = () => {
       });
   
       const handleFileChange = (e) => {
-        console.log(e.target.files[0]);
-        const file = e.target.files[0];
-        if(file){
-          formik.setFieldValue("image",file);
-          console.log(formik.values.image)
-        }
+          console.log(e.target.files[0]);
+          const file = e.target.files[0];
+          if(file){
+            formik.setFieldValue("image",file);
+            console.log(formik.values.image)
+            setSelectedFile(file);
+          }
         // Create preview URL
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setPreviewUrls(prev => ({ ...prev, ["image"]: reader.result }));
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            setPreviewUrls(prev => ({ ...prev, ["image"]: reader.result }));
+          };
+          reader.readAsDataURL(file);
+          console.log(previewUrls);
       };
-      reader.readAsDataURL(file);
-      console.log(previewUrls);
+
+      const handleSelect = (state) => {
+        formik.setFieldValue("status",state);
+        setIsOpen(!isOpen);
       }
 
   return (
@@ -152,7 +156,7 @@ const AddCustomerTestimonial = () => {
                 id="subtitle"
                 className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                 placeholder="Enter Sub-title"
-                {...formik.getFieldProps('substitle')}
+                {...formik.getFieldProps('subtitle')}
               />
               {formik.touched.subtitle && formik.errors.subtitle && (
                   <span className="text-red-400 text-sm">{formik?.errors?.subtitle}</span>
@@ -215,8 +219,9 @@ const AddCustomerTestimonial = () => {
         <div className="flex gap-24 my-2 items-center mx-6">
             <button className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg"
               type="submit"
+              disabled= {loading}
             >
-              Add
+              {loading ? "Loading..." : "Add"}
             </button>
         </div>
       </form>
