@@ -23,10 +23,10 @@ const SendNotification = () => {
     const formHandleSubmit = async() => {
         console.log("formsubmitting");
         const data = {
-                image : formik.values.notificationImage,
-                notificationTitle : formik.values.notificationTitle,
-                notificationMessage : formik.values.notificationMessage,
-                usersType : formik.values.userType 
+                image : formik?.values?.notificationImage,
+                notificationTitle : formik?.values?.notificationTitle,
+                notificationMessage : formik?.values?.notificationMessage,
+                usersType : formik?.values?.userType 
         }
           console.log(data);
           try{
@@ -34,6 +34,11 @@ const SendNotification = () => {
           }catch (error) {
             console.log("Error submitting form:", error);
           }
+            formik.values.notificationTitle = "";
+            formik.values.notificationMessage = "";
+            formik.values.notificationImage = "";
+            formik.values.userType = "select"
+        
 
     };
 
@@ -96,7 +101,7 @@ const SendNotification = () => {
                                 {...formik.getFieldProps('notificationTitle')}
                             />
                             {formik.touched.notificationTitle && formik.errors.notificationTitle && (
-                                <span className="text-red-500 text-sm">{formik.errors.notificationTitle}</span>
+                                <span className="text-red-500 text-sm">{formik?.errors?.notificationTitle}</span>
                             )}
                         </div>
                     </div>
@@ -114,7 +119,7 @@ const SendNotification = () => {
                                 {...formik.getFieldProps('notificationMessage')}
                             />
                             {formik.touched.notificationMessage && formik.errors.notificationMessage && (
-                                <span className="text-red-500 text-sm">{formik.errors.notificationMessage}</span>
+                                <span className="text-red-500 text-sm">{formik?.errors?.notificationMessage}</span>
                             )}
                         </div>
                     </div>
@@ -160,7 +165,7 @@ const SendNotification = () => {
 
                         {isOpen && (
                             <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-                                {usersType.map((user) => (
+                                {usersType?.map((user) => (
                                     <p
                                         key={user}
                                         className="hover:text-blue-600 cursor-pointer"
@@ -174,7 +179,7 @@ const SendNotification = () => {
                         
                     </div>
                     {formik.touched.userType && formik.errors.userType && (
-                        <span className="text-red-400 text-sm">{formik.errors.userType}</span>
+                        <span className="text-red-400 text-sm">{formik?.errors.userType}</span>
                      )}
                 </div>             
 
@@ -183,8 +188,9 @@ const SendNotification = () => {
                     <button
                         className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg"
                         type="submit"
+                        disabled={loading}
                     >
-                        Send 
+                        {loading ? "...Loading" : "Send"}
                     </button>
                 </div>
                 </form>
