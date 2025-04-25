@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import UseNotification from "../../../hooks/notification/UseNotification";
@@ -11,6 +11,7 @@ const SendNotification = () => {
     const [previewUrls, setPreviewUrls] = useState({
         image: null,
       });
+      const fileInputRef = useRef(null);
     /* const [selectedBranch, setSelectedBranch] = useState(''); */
 
     // const navigate = useNavigate();
@@ -34,12 +35,11 @@ const SendNotification = () => {
           }catch (error) {
             console.log("Error submitting form:", error);
           }
-            formik.values.notificationTitle = "";
-            formik.values.notificationMessage = "";
-            formik.values.notificationImage = "";
-            formik.values.userType = "select"
-        
-
+            setPreviewUrls({image: null});
+            formik.resetForm();
+            if (fileInputRef.current) {
+                fileInputRef.current.value = null;
+            }
     };
 
     const formik = useFormik({
@@ -60,7 +60,7 @@ const SendNotification = () => {
             
           }),
         onSubmit: formHandleSubmit
-    })
+    });
 
     const handleSelect = (userType) => {
         formik.setFieldValue("userType",userType);
@@ -134,6 +134,7 @@ const SendNotification = () => {
                             <input
                                 type="file"
                                 id="notificationImage"
+                                ref={fileInputRef}
                                 className="px-4 py-5 w-full border border-gray-400 rounded-sm placeholder-gray-300"
                                 placeholder="Enter Image/Video"
                                 onChange={handleFileChange}
