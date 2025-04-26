@@ -78,7 +78,7 @@ const goAdd=()=>{
 
         <button
           onClick={goAdd}
-          className="bg-[#FF6584] text-white px-4 py-2 rounded flex items-center gap-2  my-4 lg:my-0"
+          className="bg-[#FF6584] text-white px-8 py-2 rounded flex items-center gap-2  my-4 lg:my-0"
         >
           <FaPlus /> Add
         </button>
@@ -135,9 +135,9 @@ const goAdd=()=>{
         </div>
 
         {/* Pagination */}
-        {/* <div className="flex justify-between items-center mt-4">
+        <div className="flex justify-between items-center mt-4">
           <span>
-            Showing {filteredCustomers.length} of {customersData.length} Entries
+            Showing {filteredCustomers.length} of {testimonial.length} Entries
           </span>
           <div className="flex gap-2">
             <button className="border px-3 py-1 rounded bg-[#FF6584] text-white hover:bg-red-600">
@@ -148,7 +148,7 @@ const goAdd=()=>{
               Next
             </button>
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );

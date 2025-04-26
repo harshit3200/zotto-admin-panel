@@ -203,7 +203,7 @@ const handleSelect = (state) => {
                                     {status?.map((state) => (
                                         <p
                                             key={state}
-                                            className="hover:text-blue-600 cursor-pointer"
+                                            className="hover:text-[#ff6584] cursor-pointer"
                                             onClick={() => handleSelect(state)}
                                         >
                                             {state}
