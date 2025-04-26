@@ -10,7 +10,7 @@ import ViewInfo from "../pages/modules/customer/ViewInfo.jsx";
 import DeliveryBoy from "../pages/modules/DeliveryBoy/DeliveryBoy.jsx";
 import AddDelBoy from "../pages/modules/DeliveryBoy/AddDelBoy.jsx";
 import EditDelBoy from "../pages/modules/DeliveryBoy/EditDelBoy.jsx";
-import Payments from "../pages/modules/DeliveryBoy/Payments.jsx";
+import Payments from "../pages/modules/payments/Payments.jsx";
 import ViewDelInfo from "../pages/modules/DeliveryBoy/ViewDelInfo.jsx";
 import ForgetPassword from "../pages/auth/ForgetPassword.jsx";
 import OtpVerification from "../pages/auth/OtpVerification.jsx";
@@ -45,7 +45,7 @@ import AvailableDeliveryBoy from "../pages/modules/branch/AvailableDeliveryBoy.j
 import AddBranch from "../pages/modules/branch/AddBranch.jsx";
 import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 import AdminProfile from "../pages/modules/adminprofile/AdminProfile.jsx";
-import EditAboutUs from "../pages/settings/EditAboutUs.jsx";
+import EditAboutUs from "../pages/modules/setting/EditAboutUs.jsx";
 // setting
 import AppSetting from "../pages/modules/setting/AppSetting.jsx";
 import Pravicy_policy from "../pages/modules/setting/Privacy_policy.jsx";
@@ -107,7 +107,7 @@ const PublicRoute = () => {
             }
           />
           <Route
-            path="/customers/editCustomerInfo"
+            path="/customers/editCustomerInfo/:id"
             element={
               <Layout>
                 <EditCustomerInfo />
@@ -116,7 +116,7 @@ const PublicRoute = () => {
           />
 
           <Route
-            path="/customers/viewInfo"
+            path="/customers/viewInfo/:id"
             element={
               <Layout>
                 <ViewInfo />

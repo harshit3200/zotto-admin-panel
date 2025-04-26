@@ -4,27 +4,28 @@ import { toast } from "react-toastify";
 import useFetch from "../useFetch";
 import conf from "../../config/index";
 import {
-    deliveryboyListAtom
+  deliveryboyListAtom
 } from "../../state/deliveryBoy/deliveryBoy";
 
 const useDeliveryBoy = () => {
   const [fetchData] = useFetch();
-  const [suppliers, setSuppliers] = useRecoilState(supplierListAtom);
-  const [supplierDetails, setSupplierDetails] =
-    useRecoilState(deliveryboyListAtom);
+  const [deliveryBoys, setdeliveryBoys] = useRecoilState(deliveryboyListAtom);
+  const [deliveryBoyDetails, setdeliveryBoyDetails] = useRecoilState(deliveryboyListAtom);
   const [loading, setLoading] = useState(false);
 
 
-const fetchDeliveryBoyList = async (limit, page, startDate, endDate) => {
+  const fetchDeliveryBoyList = async () => {
     setLoading(true);
     try {
       const res = await fetchData({
         method: "GET",
-        url: `${conf.apiBaseUrl}supplier/supplier-list?${params}`,
+        url: `${conf.apiBaseUrl}deliveryBoy/getAllDeliveryBoys`,
+        
       });
       if (res) {
-        setSuppliers(res);
+        setdeliveryBoys(res);
         setLoading(false);
+        
       }
     } catch (error) {
       toast.error("An error occurred while fetching the suppliers.");
@@ -32,9 +33,12 @@ const fetchDeliveryBoyList = async (limit, page, startDate, endDate) => {
       setLoading(false);
     }
   };
+  
 
   return {
-    fetchDeliveryBoyList
+    fetchDeliveryBoyList,
+    deliveryBoys
+    
   };
 };
 

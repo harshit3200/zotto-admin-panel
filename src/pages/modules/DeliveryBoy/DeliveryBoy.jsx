@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
@@ -6,9 +6,12 @@ import { FiTrash2 } from "react-icons/fi";
 import { VscEye, } from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa";
+import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
 
 
 const DelBoyList = () => {
+
+  const { fetchDeliveryBoyList, deliveryBoys } = useDeliveryBoy()
   const [rows, setRows] = useState([
     { id: 1, name: "Jane Cooper", phoneNo: "+919876543210", email: "jane@gmai.com", image: "https://randomuser.me/api/portraits/women/1.jpg" },
     { id: 2, name: "Devon Lane", phoneNo: "+919876543210", email: "Devon@gmai.com", image: "https://randomuser.me/api/portraits/men/1.jpg" },
@@ -16,7 +19,7 @@ const DelBoyList = () => {
     { id: 4, name: "Savannah Nguyen", phoneNo: "+919876543210", email: "Savanah@gmai.com", image: "https://randomuser.me/api/portraits/women/3.jpg" },
     { id: 5, name: "Jacob Jones", phoneNo: "+919876543210", email: "Jacob@gmai.com", image: "https://randomuser.me/api/portraits/men/2.jpg" },
   ]);
-  const navigate =useNavigate()
+  const navigate = useNavigate()
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -42,6 +45,12 @@ const DelBoyList = () => {
   const goToAdd = () => {
     navigate('/deliveryBoy/addDelBoy')
   }
+  useEffect(() => {
+    fetchDeliveryBoyList();
+  }, []);
+
+  console.log("deliveryboys", deliveryBoys)
+
 
   return (
     <div className="w-[100%]">
@@ -68,33 +77,33 @@ const DelBoyList = () => {
       </div>
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-      <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        <h1 className="ml-1 text-xl font-bold">Select Branch</h1>
-        <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
-          >
-            {selectedBranch}
-            <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
-          </button>
+        <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
+          <h1 className="ml-1 text-xl font-bold">Select Branch</h1>
+          <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
+            >
+              {selectedBranch}
+              <span className="text-lg">{isOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+            </button>
 
-          {isOpen && (
-            <div className="px-4 py-2 border-t text-gray-700 space-y-2 ">
-              {branches.map((branch) => (
-                <p
-                  key={branch}
-                  className="hover:text-blue-600 cursor-pointer"
-                  onClick={() => handleSelect(branch)}
-                >
-                  {branch}
-                </p>
-              ))}
-            </div>
-          )}
+            {isOpen && (
+              <div className="px-4 py-2 border-t text-gray-700 space-y-2 ">
+                {branches.map((branch) => (
+                  <p
+                    key={branch}
+                    className="hover:text-blue-600 cursor-pointer"
+                    onClick={() => handleSelect(branch)}
+                  >
+                    {branch}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
+
         </div>
-      
-      </div>
         <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
           <table className="w-full min-h-screen rounded-md overflow-hidden">
             <thead className="bg-[#FF6584] text-white">
@@ -107,36 +116,37 @@ const DelBoyList = () => {
               </tr>
             </thead>
             <tbody >
-
-              {paginatedRows.map((customer, index) => (
-                <tr className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
-                  <td className="p-4 text-center">0{index + 1}</td>
-                  <td className="py-4">
-                    <div className="flex justify-center items-center gap-4 ">
-                      <img
-                        src={customer.image}
-                        alt={customer.name}
-                        className="w-16 h-16 rounded-full"
-                      />
-                      <span className="flex items-center">{customer.name}</span>
-                    </div>
-                  </td>
-                  <td className="p-4 text-center">{customer.email}</td>
-                  <td className="p-4 truncate max-w-xs text-center">{customer.phoneNo}</td>
-                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
-                    <button  onClick={()=>{navigate('/deliveryBoy/viewDelInfo')}} className="text-red-500 cursor-pointer hover:text-red-700">
-                      <VscEye />
-                    </button>
-                    <button onClick={()=>{navigate('/deliveryBoy/editDelBoy')}} className="text-red-500 cursor-pointer hover:text-red-700">
-                      <FaEdit />
-                    </button>
-                    <button className="text-red-500 cursor-pointer hover:text-red-700">
-                      <FiTrash2 size={18} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+              
+                {deliveryBoys?.deliveryBoys?.map((deliveryBoy, index) => (
+                  <tr key={deliveryBoy._id}
+                    className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
+                    <td className="p-4 text-center">0{index + 1}</td>
+                    <td className="py-4">
+                      <div className="flex justify-center items-center gap-4 ">
+                        <img
+                          src={deliveryBoy.image}
+                          alt={deliveryBoy.fullName}
+                          className="w-16 h-16 rounded-full"
+                        />
+                        <span className="flex items-center">{deliveryBoy.fullName}</span>
+                      </div>
+                    </td>
+                    <td className="p-4 text-center">{deliveryBoy.email}</td>
+                    <td className="p-4 truncate max-w-xs text-center">{deliveryBoy.phoneNumber}</td>
+                    <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
+                      <button onClick={() => { navigate('/deliveryBoy/viewDelInfo') }} className="text-red-500 cursor-pointer hover:text-red-700">
+                        <VscEye />
+                      </button>
+                      <button onClick={() => { navigate('/deliveryBoy/editDelBoy') }} className="text-red-500 cursor-pointer hover:text-red-700">
+                        <FaEdit />
+                      </button>
+                      <button className="text-red-500 cursor-pointer hover:text-red-700">
+                        <FiTrash2 size={18} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
           </table>
         </div>
 

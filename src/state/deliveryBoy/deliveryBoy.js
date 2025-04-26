@@ -8,3 +8,9 @@ export const deliveryboyListAtom = atom({
   default: [],
   effects_UNSTABLE: [persistAtom],
 });
+
+export const deliveryboyDetailsAtom = atom({
+  key: "deliveryboyDetails",
+  default: null,
+  effects_UNSTABLE: [persistAtom],
+});

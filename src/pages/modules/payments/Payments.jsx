@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 import { VscEye } from "react-icons/vsc";
+import { Link } from "react-router-dom";
 
 const Payments = () => {
   const navigate=useNavigate()
@@ -165,7 +166,10 @@ const Payments = () => {
                     <td className="py-3 px-4 text-center font-[500]">{item.delBoy}</td>
                     <td className="py-3 px-4 text-center font-[500]">{item.status}</td>
                     <td className="py-3 px-4 text-center font-[500] flex items-center justify-center"> 
+                      <Link to='/payment/viewpayments'>
                         <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
+                      </Link>
+                       
                     </td>
                   </tr>
                 ))}

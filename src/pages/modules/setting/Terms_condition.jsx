@@ -2,27 +2,57 @@ import { useState, useRef, useEffect } from "react";
 import JoditEditor from "jodit-react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
+import useTermsCondition from "../../../hooks/setting/termsCondition/useTermsCondition";
 
-const Privacy = () => {
-  const [editorContent, setEditorContent] = useState("  Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea quo facilis numquam aliquid eaque nesciunt id dolor qui itaque sed. Odit ut non eaque necessitatibus, saepe voluptatem doloribus alias vitae qui id numquam, cupiditate facilis omnis! Ducimus corporis eum sunt dignissimos quos, alias optio exercitationem tempore aliquam soluta minus repellendus consequatur quidem corrupti vel vero a earum assumenda. Rem eos saepe quo qui soluta pariatur cupiditate doloremque, vero, ex facere tempora obcaecati. Nostrum fugiat incidunt, odit aspernatur quae doloremque quidem deleniti optio eius voluptatum illo dolores enim neque voluptates laborum aliquam debitis deserunt nam voluptate quisquam adipisci placeat error iste.");
+const TermsCondition = () => {
+  const { terms, loading, fetchTermsConditions, fetchUpdateTerms, } = useTermsCondition();
+  const [editorContent, setEditorContent] = useState("");
+  const [isUpdating, setIsUpdating] = useState(false);
   const editorRef = useRef(null);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    fetchTermsConditions();
+  }, []);
+
+  useEffect(() => {
+    if (terms?.content) {
+      setEditorContent(terms.content);
+    }
+  }, [terms]);
+
   const joditConfig = {
-    readonly: false, // Always allow editing
+    readonly: false, 
     height: "500px",
     color: "#000000",
-    toolbar: true, // You can add more configuration options here
+    toolbar: true, 
   };
 
-  const handleUpdate = () => {
-    // Here, you would typically handle saving or submitting the content.
-    console.log("Updated content:", editorContent);
+  const handleUpdate = async () => {
+    if (!editorContent.trim()) {
+      alert("Content cannot be empty");
+      return;
+    }
+    setIsUpdating(true);
+    try {
+      await fetchUpdateTerms({ content: editorContent });
+      // Optionally show success message
+      alert("Terms updated successfully");
+    } catch (error) {
+      console.error("Update failed:", error);
+      alert("Failed to update terms");
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   const handleCancel = () => {
-   navigate('/app-setting')
+    navigate('/app-setting')
   };
+
+  if (loading && !terms) {
+    return <div className="mx-auto px-4">Loading...</div>;
+  }
 
   return (
     <div className="mx-auto px-4">
@@ -54,9 +84,10 @@ const Privacy = () => {
         <div className="space-x-2">
           <button
             onClick={handleUpdate}
+            disabled={isUpdating}
             className="bg-red-700 text-white rounded-md px-14 text-md tracking-wide py-3"
           >
-            Update
+            {isUpdating ? "Updating..." : "Update"}
           </button>
         </div>
       </div>
@@ -66,4 +97,4 @@ const Privacy = () => {
   );
 };
 
-export default Privacy;
+export default TermsCondition;
