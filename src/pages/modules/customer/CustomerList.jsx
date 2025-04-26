@@ -30,7 +30,7 @@ const CustomerList = () => {
     fetchBranchNames();
     fetchCustomers(limit, page, search);
   }, [limit, page, search]);
-
+console.log("branchNameDetails", branchNameDetails);
   const onPageChange = (data) => {
     setPage(data);
     fetchCustomers(limit, data, search);
