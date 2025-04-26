@@ -108,7 +108,7 @@ const useDashboard = () => {
           try {
             const res = await fetchData({
               method: "GET",
-              url: `${conf.apiBaseUrl}dashboard/getBranchOverview?year=${year}&branch=${branch} Pub`,
+              url: `${conf.apiBaseUrl}dashboard/getBranchOverview?year=${year}&branch=${branch}`,
             });
       
             if (res) {
@@ -128,7 +128,7 @@ const useDashboard = () => {
         try {
           const res = await fetchData({
             method: "GET",
-            url: `${conf.apiBaseUrl}dashboard/getDeliveryReport?branch=${branch} Pub&year=${year}`,
+            url: `${conf.apiBaseUrl}dashboard/getDeliveryReport?branch=${branch}&year=${year}`,
           });
     
           if (res) {
@@ -147,7 +147,7 @@ const useDashboard = () => {
         try {
           const res = await fetchData({
             method: "GET",
-            url: `${conf.apiBaseUrl}dashboard/getIncomeOverview?branch=${branch} Pub`,
+            url: `${conf.apiBaseUrl}dashboard/getIncomeOverview?branch=${branch}`,
           });
     
           if (res) {
