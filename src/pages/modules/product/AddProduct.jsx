@@ -1,16 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
-// import dropDown from "../../../assets/dropDown.svg";
 import useProduct from "../../../hooks/product/useProduct";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
 const AddProduct = () => {
-  // const [currentIndex, setCurrentIndex] = useState(0); // Track current Product index
-
   const formik = useFormik({
     initialValues: {
       brand: "",
@@ -50,45 +47,10 @@ const AddProduct = () => {
     },
   });
 
-  // // Sample Product data
-  // const [Products, setProducts] = useState([
-  //   {
-  //     ProductName: "",
-  //     ProductCategory: "",
-  //     ProductDescription: "",
-  //     Price: "",
-  //   },
-  // ]);
-
-  // const handleChange = (field, value) => {
-  //   setProducts((prevProducts) =>
-  //     prevProducts.map((Product, index) =>
-  //       index === currentIndex ? { ...Product, [field]: value } : Product
-  //     )
-  //   );
-  // };
-
-  // const handleSubmit = () => {
-  //   const Product = Products[currentIndex]; // Get the current Product to validate
-  //   if (
-  //     !Product.ProductName ||
-  //     !Product.ProductCategory ||
-  //     !Product.ProductDescription ||
-  //     !Product.Price ||
-  //     !Product.Discount
-  //   ) {
-  //     alert("Please fill all required fields");
-  //     return;
-  //   }
-  //   // Proceed with the form submission logic
-  //   alert("Product submitted successfully!");
-  // };
-
   // select brand
   const [isBrandOpen, setIsBrandOpen] = useState(false);
   const [isSizeOpen, setIsSizeOpen] = useState(false);
-  // const [selectedBrand, setSelectedBrand] = useState("Select ");
-  // const [selectedSize, setSelectedSize] = useState("Select");
+
   const { fetchAllBrands, brands, fetchAllSizes, sizes, createProduct } =
     useProduct();
 
@@ -96,21 +58,6 @@ const AddProduct = () => {
     fetchAllBrands();
     fetchAllSizes();
   }, []);
-
-  // console.log("brands:", brands);
-  // console.log("sizes:", sizes);
-  // const brand = ["brand1 ", "brand2", "brand3", "brand4"];
-  // const sizes = ["Small", "Medium", "Large", "X-Large"];
-
-  // const handleSelectBrand = (brand) => {
-  //   setSelectedBrand(brand);
-  //   setIsBrandOpen(false);
-  // };
-
-  // const handleSelectSize = (size) => {
-  //   setSelectedSize(size);
-  //   setIsSizeOpen(false);
-  // };
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
@@ -196,9 +143,7 @@ const AddProduct = () => {
               </div>
             </div>
           </div>
-
           {/* Second row */}
-
           <div className="flex flex-wrap items-center justify-between px-6">
             <div className="flex flex-col gap-2 w-full">
               <h2 className="font-medium text-lg capitalize">
@@ -253,7 +198,6 @@ const AddProduct = () => {
               )}
             </div>
           </div>
-
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
             <div className="flex flex-col gap-2 w-full">
               <h2 className="font-medium text-lg capitalize">Price</h2>
@@ -295,12 +239,13 @@ const AddProduct = () => {
                 onChange={(event) => {
                   formik.setFieldValue("image", event.currentTarget.files[0]);
                 }}
-                className="border p-2"
+                className="px-4 py-5 placeholder-gray-600 border border-gray-400 rounded-sm w-full"
               />
               {formik.errors.image && (
                 <p className="text-red-500 text-sm">{formik.errors.image}</p>
               )}
             </div>
+            <p className="text-[#FF6584]">+ Add more Images</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
             <div className="flex flex-col gap-2 w-full">
@@ -319,7 +264,6 @@ const AddProduct = () => {
               </div>
             </div>
           </div>
-
           {/* Buttons Here */}
           <div className="flex gap-24 my-2 items-center w-full mx-6">
             <button

@@ -19,6 +19,7 @@ export const useProduct = () => {
   const [sizes, setSizes] = useRecoilState(sizesAtom);
   const [productById, setProductById] = useRecoilState(getProductByIdAtom);
 
+  // All Products
   const fetchAllProducts = async (limit, page, search) => {
     setLoading(true);
     try {
@@ -41,6 +42,7 @@ export const useProduct = () => {
     }
   };
 
+  // Brands
   const fetchAllBrands = async () => {
     setLoading(true);
     try {
@@ -58,6 +60,7 @@ export const useProduct = () => {
     }
   };
 
+  // Sizes
   const fetchAllSizes = async () => {
     setLoading(true);
     try {
@@ -75,6 +78,7 @@ export const useProduct = () => {
     }
   };
 
+  // Create Product
   const createProduct = async (data) => {
     setLoading(true);
     try {
@@ -94,22 +98,30 @@ export const useProduct = () => {
     }
   };
 
-  // const getProductById = async (id) => {
-  //   setLoading(true);
-  //   try {
-  //     const res = await fetchData({
-  //       method:"GET",
-  //       url:`${conf.apiBaseUrl}products/getProductById/${id}`
-  //     });
-  //     if(res)
-
-  //   }
-  // }
+  // Product By ID
+  const getProductById = async (id) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}products/getProductById/${id}`,
+      });
+      if (res) {
+        setProductById(res?.product);
+      }
+    } catch (error) {
+      console.error("Error fetching product by ID:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return {
     fetchAllProducts,
     fetchAllBrands,
     fetchAllSizes,
+    getProductById,
+    productById,
     createProduct,
     sizes,
     brands,

@@ -4,10 +4,11 @@ import { IoIosArrowDown } from "react-icons/io";
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
-import productImg from "../../../assets/product.png";
 import { FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom";
+
 import useProduct from "../../../hooks/product/useProduct";
+import PagePath2 from "../../../components/PagePath2";
 
 const ProductList = () => {
   const [rows, setRows] = useState([
@@ -51,7 +52,7 @@ const ProductList = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [rowsPerPage, setRowsPerPage] = useState(10);
-
+  const [searchTerm, setSearchTerm] = useState("");
   const { fetchAllProducts, allProducts } = useProduct();
 
   useEffect(() => {
@@ -73,28 +74,21 @@ const ProductList = () => {
     if (newPage > 0 && newPage <= totalPages) setPage(newPage);
   };
 
+  const handleSearchTerm = (e) => {
+    setSearchTerm(e.target.value);
+    // optionally: do filtering or API calls here
+  };
+
   return (
     <div className="w-[100%]">
-      <div className="flex lg:flex justify-between lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Product List</h2>
-        <div className="flex justify-between items-center my-4">
-          <div className="flex gap-2 items-center">
-            <label>Search:</label>
-            <input
-              type="text"
-              placeholder=""
-              className="border p-2 rounded"
-              // value={searchTerm}
-              // onChange={handleSearchTerm}
-            />
-          </div>
-        </div>
-        <Link to="/products/addProduct">
-          <button className="bg-[#FF6584] text-white px-4 py-2 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-red-600 my-4 lg:my-0">
-            <FaPlus /> Add
-          </button>
-        </Link>
-      </div>
+      <PagePath2
+        title="Product List"
+        showSearch={true}
+        searchTerm={searchTerm}
+        handleSearchTerm={handleSearchTerm}
+        addButtonLink="/products/addProduct"
+        addButtonText="Add "
+      />
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
@@ -109,8 +103,11 @@ const ProductList = () => {
               </tr>
             </thead>
             <tbody>
-              {allProducts.products.map((product, index) => (
-                <tr className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
+              {allProducts?.products?.map((product, index) => (
+                <tr
+                  className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
+                  key={product.id}
+                >
                   <td className="p-4 text-center">0{index + 1}</td>
                   <td className="py-4">
                     <div className="flex justify-center items-center gap-4 ">
@@ -140,7 +137,7 @@ const ProductList = () => {
                         Assign to Branch
                       </p>
                     </Link>
-                    <Link to="/products/viewProduct">
+                    <Link to={`/products/viewProduct/${product.id}`}>
                       <button className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         <VscEye />
                       </button>

@@ -15,11 +15,11 @@ const useTermsCondition = () => {
         try {
             const res = await fetchData({
                 method: "GET",
-                url: `${conf.apiBaseUrl}termsAndConditions/get`,
+                url: `${conf.apiBaseUrl}settings/getTerms`,
             });
 
             if (res) {
-                setTerms(res?.termsAndConditions);
+                setTerms(res?.data);
             }
         } catch (error) {
             console.error("Error fetching terms and conditions:", error);
@@ -33,17 +33,14 @@ const useTermsCondition = () => {
         try {
             const res = await fetchData({
                 method: "PUT",
-                url: `${conf.apiBaseUrl}termsAndConditions/edit`,
-                data: {
-                    title: data.title,
-                    content: data.content,
-                },
+                url: `${conf.apiBaseUrl}settings/updateTerms`,
+                data
             });
 
             if (res) {
                 toast.success(res?.message);
-                setTerms(res?.updatedtermsAndConditions);
-                return { success: true, data: res?.updatedtermsAndConditions };
+                setTerms(res?.updated);
+                return { success: true, data: res?.updated };
             }
         } catch (error) {
             console.error("Error updating terms and conditions:", error);
