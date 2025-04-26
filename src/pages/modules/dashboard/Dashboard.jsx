@@ -69,7 +69,6 @@ export default function Dashboard() {
   }, [selectedBranch, selectedDate]);
 
   const handleSelect = (branch) => {
-    console.log("Selected Branch:", branch);
     setSelectedBranch(branch);
     setIsOpen(false); // close accordion after selection
   };
