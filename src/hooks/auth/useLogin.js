@@ -37,11 +37,11 @@ const useLogin = () => {
         setLoading(false);
         toast.success(res?.msg);
         setAdminResponse(res);
-        sessionStorage.setItem("email", res?.admin?.email);
+        sessionStorage.setItem("email", res?.email);
         sessionStorage.setItem("token", res?.token);
-        sessionStorage.setItem("superAdminId", res?.admin?.id);
-        sessionStorage.setItem("superAdminName", res?.admin?.fullName);
-        sessionStorage.setItem("superAdminProfile", res?.admin?.image);
+        sessionStorage.setItem("superAdminId", res?.id);
+        sessionStorage.setItem("superAdminName", res?.fullName);
+        sessionStorage.setItem("superAdminProfile", res?.image);
         setUserInfo({
           isAuthenticated: true,
         });
@@ -59,8 +59,9 @@ const useLogin = () => {
     setAdminResponse(null);
   };
 
-  const forgotPassword = async (data) => {
+  const forgotPassword = async (email) => {
     setLoading(true);
+    const data = { email };
     try {
       const url = new URL(`${conf.apiBaseUrl}superAdmin/forgot-password`);
       const res = await fetchData({
@@ -78,12 +79,14 @@ const useLogin = () => {
       }
     } catch (error) {
       console.error("Error fetching forgot password:", error);
+      toast.error("Enter Registered Email.");
       setLoading(false);
       return false;
     }
   };
 
-  const verifyOtp = async (data) => {
+  const verifyOtp = async (email, otp) => {
+    const data = { email, otp };
     setLoading(true);
     try {
       const url = new URL(`${conf.apiBaseUrl}superAdmin/verify-otp`);
@@ -101,15 +104,16 @@ const useLogin = () => {
     } catch (error) {
       console.error("Error fetching Verify Otp:", error);
       toast.error(
-        error.response?.data?.error || "An unexpected error occurred."
+        error.response?.data?.message || "An unexpected error occurred."
       );
       setLoading(false);
       return false;
     }
   };
 
-  const confirmPassword = async (data) => {
+  const confirmPassword = async (email, newPassword, confirmNewPassword) => {
     setLoading(true);
+    const data = { email, newPassword, confirmNewPassword };
     try {
       const url = new URL(`${conf.apiBaseUrl}superAdmin/reset-password`);
       const res = await fetchData({
@@ -133,6 +137,21 @@ const useLogin = () => {
       return false;
     }
   };
+
+  const logout = async () => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "POST",
+        url: `${conf.apiBaseUrl}superAdmin/logout`,
+      });
+      if (res) {
+        setLoading(false);
+      }
+    } catch (error) {
+      console.log("Error for logout", error);
+    }
+  };
   return {
     resetAdmin,
     adminLogin,
@@ -144,6 +163,7 @@ const useLogin = () => {
     otpRes,
     confirmPassword,
     confirmPass,
+    logout,
   };
 };
 

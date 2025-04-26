@@ -26,6 +26,7 @@ export default function Login() {
       console.log("Submitting with values:", values);
       const sanitizedEmail = validator.trim(values.email);
       const sanitizedPassword = validator.trim(values.password);
+      console.log("Email:" + sanitizedEmail + "Password:" + sanitizedPassword);
       const isSuccess = await adminLogin(sanitizedEmail, sanitizedPassword);
       console.log("isSuccess", isSuccess);
       if (isSuccess) {
@@ -156,7 +157,6 @@ export default function Login() {
                 </div>
               ) : null}
             </div>
-
             <div className="w-[90%] flex justify-end mb-6">
               <Link to="/forgetpassword">
                 {" "}
@@ -164,18 +164,14 @@ export default function Login() {
                   Forget your password ?
                 </button>
               </Link>
-            </div>
-
-            <Link to="/dashboard">
-              {" "}
-              <button
-                type="submit"
-                className="bg-rose-400 text-white p-3 rounded-xl w-32 shadow-md hover:bg-pink-600 focus:outline-none focus:ring-0 border-0"
-                disabled={loading}
-              >
-                {loading ? "Loading..." : "Login"}
-              </button>
-            </Link>
+            </div>{" "}
+            <button
+              type="submit"
+              className="bg-rose-400 text-white p-3 rounded-xl w-32 shadow-md hover:bg-pink-600 focus:outline-none focus:ring-0 border-0"
+              disabled={loading}
+            >
+              {loading ? "Loading..." : "Login"}
+            </button>
           </form>
         </div>
       </div>
