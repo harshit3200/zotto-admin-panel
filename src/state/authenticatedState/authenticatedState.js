@@ -3,9 +3,33 @@ import { recoilPersist } from "recoil-persist";
 const { persistAtom } = recoilPersist();
 
 export const adminAuthState = atom({
-    key: "adminAuthState",
-    default: {
-        isAuthenticated: false,
-    },
-    effects_UNSTABLE: [persistAtom],
+  key: "adminAuthState",
+  default: {
+    isAuthenticated: false,
+  },
+  effects_UNSTABLE: [persistAtom],
+});
+
+export const adminResponseAtom = atom({
+  key: "adminResponse",
+  default: null,
+  effects_UNSTABLE: [persistAtom],
+});
+
+export const adminForgotPasswordAtom = atom({
+  key: "adminForgotPassword",
+  default: null,
+  effects_UNSTABLE: [persistAtom],
+});
+
+export const confirmPasswordAtom = atom({
+  key: "confirmPassword",
+  default: null,
+  effects_UNSTABLE: [persistAtom],
+});
+
+export const otpVerifyAtom = atom({
+  key: "verifyOtp",
+  default: null,
+  effects_UNSTABLE: [persistAtom],
 });
