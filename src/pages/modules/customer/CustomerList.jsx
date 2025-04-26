@@ -116,7 +116,7 @@ const CustomerList = () => {
               {branches?.map((branch) => (
                 <p
                   key={branch._id}
-                  className="hover:text-blue-600 cursor-pointer"
+                  className="hover:text-pink-500 cursor-pointer"
                   onClick={() => handleSelect(branch.branchName)}
                 >
                   {branch.branchName}
@@ -127,20 +127,20 @@ const CustomerList = () => {
         </div>
       </div>
 
-      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full">
+      <div className="bg-white  p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full">
         <div className="w-full max-h-[500px] overflow-auto scrollbar-hide">
           <table className="w-full rounded-md overflow-hidden border border-gray-200">
             <thead className="bg-[#FF6584] text-white">
               <tr>
-                <th className="p-4 text-left">SR.No</th>
+                <th className="p-4 ">SR.No</th>
                 <th className="p-4 text-left w-[20%]">
                   <div className="flex items-center">
                     Full Name <LuArrowUpDown className="ml-2" />
                   </div>
                 </th>
-                <th className="p-4 text-left">Phone Number</th>
-                <th className="p-4 text-left">Full Address</th>
-                <th className="p-4 text-left">Action</th>
+                <th className="p-4 ">Phone Number</th>
+                <th className="p-4 ">Full Address</th>
+                <th className="p-4 ">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -202,9 +202,9 @@ const CustomerList = () => {
           <p className="whitespace-nowrap">
             {customers?.currentPage && customers?.totalCustomers ? (
               <>
-                Showing {(customers.currentPage - 1) * limit + 1} to{" "}
+                Showing {(customers?.currentPage - 1) * limit + 1} to{" "}
                 {Math.min(
-                  customers.currentPage * limit,
+                  customers?.currentPage * limit,
                   customers?.totalCustomers
                 )}{" "}
                 of {customers?.totalCustomers} Entries
