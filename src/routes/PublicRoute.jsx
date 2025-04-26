@@ -102,6 +102,23 @@ const PublicRoute = () => {
           }
         />
 
+          {/* order routes*/}
+          <Route
+            path="/order"
+            element={
+              <Layout>
+                <Order />
+              </Layout>
+            }
+          />
+          <Route
+            path="/order/viewOrder/:orderId"
+            element={
+              <Layout>
+                <ViewOrderDetails />
+              </Layout>
+            }
+          />
         <Route
           path="/branch/addbranch"
           element={
@@ -206,7 +223,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/products/viewProduct"
+          path="/products/viewProduct/:id"
           element={
             <Layout>
               <ViewProductDetails />
@@ -230,6 +247,11 @@ const PublicRoute = () => {
           }
         />
 
+          <Route path="/customer-testimonial" element={<Layout><CustomerTestimonial /></Layout>} />
+          {/* <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} /> */}
+          <Route path="/customer-testimonial/add" element={<Layout><AddCustomerTestimonial /></Layout>} />
+          {/* <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} /> */}
+          <Route path="/customer-testimonial/edit/:id" element={<Layout><EditCustomerTestimonial /></Layout>} />
         {/* order routes*/}
         <Route
           path="/order"

@@ -85,8 +85,8 @@ const Sidebar = () => {
       <section className="shadow-md space-y-1 bg-[#FFFFFF]  px-3.5 pt-3 text-[16px] flex-grow ">
         {[
           {
-            icon: <MdOutlineDashboard size={20} />,
-            label: "DashBoard",
+            icon: <MdOutlineDashboard size={20}  />,
+            label: "Dashboard",
             path: "/dashboard",
           },
           {
