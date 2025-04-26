@@ -56,10 +56,10 @@ const useBanner = () => {
         try {
             const res = await fetchData({
                 method: "GET",
-                url: `${conf.apiBaseUrl}banner/getBannerById/${id}`,
+                url: ` https://womens-care-be.onrender.com/api/banner/getBannerById/${id}`,
             });
             if (res) {
-                setBannerById(res?.data);
+                setBannerById(res?.banner);
                 setLoading(false);
             }
         } catch (error) {

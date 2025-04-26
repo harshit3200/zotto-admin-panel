@@ -299,7 +299,7 @@ const PublicRoute = () => {
             }
           />
           <Route
-            path="/banner/editbannerlist"
+            path="/banner/editbannerlist/:id"
             element={
               <Layout>
                 <EditBannerList />
