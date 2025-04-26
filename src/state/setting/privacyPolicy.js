@@ -5,6 +5,6 @@ const { persistAtom } = recoilPersist();
 
 export const userPolicyAtom = atom({
   key: "userPolicy",
-  default: [],
+  default: null,
   effects_UNSTABLE: [persistAtom],
 });
