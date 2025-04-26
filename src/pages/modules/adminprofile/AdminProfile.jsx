@@ -1,13 +1,19 @@
 import { useRef, useState } from "react";
 import Editicon from "../../../assets/logo.png";
 import Navigator from "../../../components/Navigator";
-
+import useAdminProfile from "../../../hooks/auth/useAdminProfile";
 const AdminProfile = () => {
   const fileInputRef = useRef(null);
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
+  const {
+    fetchAdminProfile,
+    loading,
+    errors,
+    adminProfile,
+    updateAdminProfile,
+  } = useAdminProfile();
   const handleEditClick = () => fileInputRef.current.click();
 
   const handleFileChange = (event) => {
@@ -17,6 +23,8 @@ const AdminProfile = () => {
       // Add image upload or preview logic here
     }
   };
+
+  const id = sessionStorage.getItem.superAdminId;
 
   const openPasswordModal = () => setIsPasswordModalOpen(true);
   const closePasswordModal = () => {

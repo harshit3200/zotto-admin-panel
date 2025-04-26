@@ -15,6 +15,7 @@ const Header = () => {
   const dropdownRef = useRef(null);
   const imageRef = useRef(null);
   const setAdminInfo = useSetRecoilState(adminAuthState);
+  const setUserInfo = useSetRecoilState(adminAuthState);
   // const {resetAdmin} = useLogin()
   // const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
 
@@ -45,12 +46,12 @@ const Header = () => {
     };
   }, [isOpen]);
 
-  //   const handleLogout = () => {
-  //     setAdminInfo({ isAuthenticated: false }); // Update state first
-  //     sessionStorage.clear(); // Clear session storage
-  //     resetAdmin()
-  //     navigate("/"); // Navigate afterward
-  // };
+  const handleLogout = () => {
+    sessionStorage.clear();
+    localStorage.clear();
+    setUserInfo({ isAuthenticated: false });
+    navigate("/");
+  };
 
   return (
     <div className="bg-white  p-4 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
