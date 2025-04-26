@@ -346,7 +346,7 @@ const PublicRoute = () => {
           {/* <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} /> */}
           <Route path="/customer-testimonial/add" element={<Layout><AddCustomerTestimonial /></Layout>} />
           {/* <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} /> */}
-          <Route path="/customer-testimonial/edit" element={<Layout><EditCustomerTestimonial /></Layout>} />
+          <Route path="/customer-testimonial/edit/:id" element={<Layout><EditCustomerTestimonial /></Layout>} />
 
         </Route>
     </Routes>
