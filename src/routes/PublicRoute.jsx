@@ -17,7 +17,6 @@ import OtpVerification from "../pages/auth/OtpVerification.jsx";
 import ResetPassword from "../pages/auth/ResetPassword.jsx";
 import Dashboard from "../pages/modules/dashboard/Dashboard.jsx";
 
-
 // product imports
 import ProductList from "../pages/modules/product/ProductList.jsx";
 import AddProduct from "../pages/modules/product/AddProduct.jsx";
@@ -52,204 +51,56 @@ import Terms_condition from "../pages/modules/setting/Terms_condition.jsx";
 import AboutUs from "../pages/modules/setting/AboutUs.jsx";
 // CustomerTestimonial
 import CustomerTestimonial from "../pages/modules/customertestimonial/CustomerTestimonial.jsx";
-import AddCustomerTestimonial from '../pages/modules/customertestimonial/AddCustomerTestimonial.jsx';
+import AddCustomerTestimonial from "../pages/modules/customertestimonial/AddCustomerTestimonial.jsx";
 import EditCustomerTestimonial from "../pages/modules/customertestimonial/EditCustomerTestimonial.jsx";
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
   return (
-    <Routes>      
-      <Route
-        path="/"
-        element={
-          <Login />
-        }
-      />
-      <Route
-        path="/forgetpassword"
-        element={
-          <ForgetPassword />
-        }
-      />
-      <Route
-        path="/otpverification"
-        element={
-          <OtpVerification />
-        }
-      />
-      <Route
-        path="/resetpassword"
-        element={
-          <ResetPassword />
-        }
-      />
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/forgetpassword" element={<ForgetPassword />} />
+      <Route path="/otpverification" element={<OtpVerification />} />
+      <Route path="/resetpassword" element={<ResetPassword />} />
 
-        <Route path="/" element={<Login />} />
-        <Route>
-          {/* User Management  */}
-          <Route
-            path="/customers"
-            element={
-              <Layout>
-                <Customerlist />
-              </Layout>
-            }
-          />
-          <Route
-            path="/customers/editCustomerInfo/:id"
-            element={
-              <Layout>
-                <EditCustomerInfo />
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/customers/viewInfo/:id"
-            element={
-              <Layout>
-                <ViewInfo />
-              </Layout>
-            }
-          />
-
-          {/* Branch  */}
-          <Route
-            path="/branch"
-            element={
-              <Layout>
-                <BranchList />
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/branch/addbranch"
-            element={
-              <Layout>
-                <AddBranch />
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/branch/viewbranchinfo"
-            element={
-              <Layout>
-                <ViewBranchInfo />
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/branch/viewbranchinfo/avaiableproductdetails"
-            element={
-              <Layout>
-                <AvailableProductDetails />
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/branch/viewbranchinfo/avaiabledeliverydetails"
-            element={
-              <Layout>
-                <AvailableDeliveryBoy />
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/branch/editbranchinfo"
-            element={
-              <Layout>
-                <EditBranchInfo />
-              </Layout>
-            }
-          />
+      {/* <Route element={<ProtectedRoute />} /> */}
+      <Route element={<ProtectedRoute />}>
+        {/* User Management  */}
+        <Route
+          path="/customers"
+          element={
+            <Layout>
+              <Customerlist />
+            </Layout>
+          }
+        />
+        <Route
+          path="/customers/editCustomerInfo/:id"
+          element={
+            <Layout>
+              <EditCustomerInfo />
+            </Layout>
+          }
+        />
 
         <Route
-            path="/deliveryBoy"
-            element={
-              <Layout>
-                <DeliveryBoy />
-              </Layout>
-            }
-          />
-          <Route
-            path="/deliveryBoy/addDelBoy"
-            element={
-              <Layout>
-                <AddDelBoy />
-              </Layout>
-            }
-          />
-          <Route
-            path="/deliveryBoy/editDelBoy"
-            element={
-              <Layout>
-                <EditDelBoy />
-              </Layout>
-            }
-          />
-          <Route
-            path="/payments"
-            element={
-              <Layout>
-                <Payments />
-              </Layout>
-            }
-          />
-          <Route
-            path="/deliveryBoy/viewDelInfo"
-            element={
-              <Layout>
-                <ViewDelInfo />
-              </Layout>
-            }
-          />
+          path="/customers/viewInfo/:id"
+          element={
+            <Layout>
+              <ViewInfo />
+            </Layout>
+          }
+        />
 
-          {/* product routes */}
-          <Route
-            path="/products"
-            element={
-              <Layout>
-                <ProductList />
-              </Layout>
-            }
-          />
-          <Route
-            path="/products/addProduct"
-            element={
-              <Layout>
-                <AddProduct />
-              </Layout>
-            }
-          />
-          <Route
-            path="/products/viewProduct"
-            element={
-              <Layout>
-                <ViewProductDetails />
-              </Layout>
-            }
-          />
-          <Route
-            path="/products/editProduct"
-            element={
-              <Layout>
-                <EditProductDetails />
-              </Layout>
-            }
-          />
-          <Route
-            path="/products/assignBranch"
-            element={
-              <Layout>
-                <AssignProductToBranch />
-              </Layout>
-            }
-          />
+        {/* Branch  */}
+        <Route
+          path="/branch"
+          element={
+            <Layout>
+              <BranchList />
+            </Layout>
+          }
+        />
 
           {/* order routes*/}
           <Route
@@ -268,89 +119,293 @@ const PublicRoute = () => {
               </Layout>
             }
           />
+        <Route
+          path="/branch/addbranch"
+          element={
+            <Layout>
+              <AddBranch />
+            </Layout>
+          }
+        />
 
-          {/* Banner routes */}
-          <Route
-            path="/banner"
-            element={
-              <Layout>
-                <Banner />
-              </Layout>
-            }
-          />
-          <Route
-            path="/banner/aadbannerlist"
-            element={
-              <Layout>
-                <AddBanner />
-              </Layout>
-            }
-          />
-          <Route
-            path="/banner/editbannerlist"
-            element={
-              <Layout>
-                <EditBannerList />
-              </Layout>
-            }
-          />
+        <Route
+          path="/branch/viewbranchinfo"
+          element={
+            <Layout>
+              <ViewBranchInfo />
+            </Layout>
+          }
+        />
 
-          {/* send notification route */}
-          <Route
-            path="/sendNotification"
-            element={
-              <Layout>
-                <SendNotification />
-              </Layout>
-            }
-          />
-          {/* setting routes */}
-          <Route path="/app-setting" element={<Layout><AppSetting /></Layout>} />
-          <Route path="/app-setting/editTerm" element={<Layout><Terms_condition /></Layout>} />
-          <Route path="/app-setting/editPrivacy" element={<Layout><Pravicy_policy /></Layout>} />
-          <Route path="/app-setting/AboutUs" element={<Layout><AboutUs /></Layout>} />
+        <Route
+          path="/branch/viewbranchinfo/avaiableproductdetails"
+          element={
+            <Layout>
+              <AvailableProductDetails />
+            </Layout>
+          }
+        />
 
-          {/* send notification route */}
-          <Route path="/sendNotification" element={<Layout><SendNotification /></Layout>} />
+        <Route
+          path="/branch/viewbranchinfo/avaiabledeliverydetails"
+          element={
+            <Layout>
+              <AvailableDeliveryBoy />
+            </Layout>
+          }
+        />
 
-          <Route
-            path="/dashboard"
-            element={
-              <Layout>
-                <Dashboard />
-              </Layout>
-            }
-          />
+        <Route
+          path="/branch/editbranchinfo"
+          element={
+            <Layout>
+              <EditBranchInfo />
+            </Layout>
+          }
+        />
 
-          {/* Settings  */}
-          <Route
-            path="/payments/viewpayments"
-            element={
-              <Layout>
-                <ViewPayment />
-              </Layout>
-            }
-          />
+        <Route
+          path="/deliveryBoy"
+          element={
+            <Layout>
+              <DeliveryBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/addDelBoy"
+          element={
+            <Layout>
+              <AddDelBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/editDelBoy"
+          element={
+            <Layout>
+              <EditDelBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/payments"
+          element={
+            <Layout>
+              <Payments />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/viewDelInfo"
+          element={
+            <Layout>
+              <ViewDelInfo />
+            </Layout>
+          }
+        />
 
-          {/* Admin Profile  */}
-          <Route
-            path="/adminprofile"
-            element={
-              <Layout>
-                <AdminProfile />
-              </Layout>
-            }
-          />
+        {/* product routes */}
+        <Route
+          path="/products"
+          element={
+            <Layout>
+              <ProductList />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/addProduct"
+          element={
+            <Layout>
+              <AddProduct />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/viewProduct/:id"
+          element={
+            <Layout>
+              <ViewProductDetails />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/editProduct"
+          element={
+            <Layout>
+              <EditProductDetails />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/assignBranch"
+          element={
+            <Layout>
+              <AssignProductToBranch />
+            </Layout>
+          }
+        />
 
           <Route path="/customer-testimonial" element={<Layout><CustomerTestimonial /></Layout>} />
           {/* <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} /> */}
           <Route path="/customer-testimonial/add" element={<Layout><AddCustomerTestimonial /></Layout>} />
           {/* <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} /> */}
-          <Route path="/customer-testimonial/edit" element={<Layout><EditCustomerTestimonial /></Layout>} />
+          <Route path="/customer-testimonial/edit/:id" element={<Layout><EditCustomerTestimonial /></Layout>} />
+        {/* order routes*/}
+        <Route
+          path="/order"
+          element={
+            <Layout>
+              <Order />
+            </Layout>
+          }
+        />
+        <Route
+          path="/order/viewOrder"
+          element={
+            <Layout>
+              <ViewOrderDetails />
+            </Layout>
+          }
+        />
 
-        </Route>
+        {/* Banner routes */}
+        <Route
+          path="/banner"
+          element={
+            <Layout>
+              <Banner />
+            </Layout>
+          }
+        />
+        <Route
+          path="/banner/aadbannerlist"
+          element={
+            <Layout>
+              <AddBanner />
+            </Layout>
+          }
+        />
+        <Route
+          path="/banner/editbannerlist"
+          element={
+            <Layout>
+              <EditBannerList />
+            </Layout>
+          }
+        />
+
+        {/* send notification route */}
+        <Route
+          path="/sendNotification"
+          element={
+            <Layout>
+              <SendNotification />
+            </Layout>
+          }
+        />
+        {/* setting routes */}
+        <Route
+          path="/app-setting"
+          element={
+            <Layout>
+              <AppSetting />
+            </Layout>
+          }
+        />
+        <Route
+          path="/app-setting/editTerm"
+          element={
+            <Layout>
+              <Terms_condition />
+            </Layout>
+          }
+        />
+        <Route
+          path="/app-setting/editPrivacy"
+          element={
+            <Layout>
+              <Pravicy_policy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/app-setting/AboutUs"
+          element={
+            <Layout>
+              <AboutUs />
+            </Layout>
+          }
+        />
+
+        {/* send notification route */}
+        <Route
+          path="/sendNotification"
+          element={
+            <Layout>
+              <SendNotification />
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <Layout>
+              <Dashboard />
+            </Layout>
+          }
+        />
+
+        {/* Settings  */}
+        <Route
+          path="/payments/viewpayments"
+          element={
+            <Layout>
+              <ViewPayment />
+            </Layout>
+          }
+        />
+
+        {/* Admin Profile  */}
+        <Route
+          path="/adminprofile"
+          element={
+            <Layout>
+              <AdminProfile />
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/customer-testimonial"
+          element={
+            <Layout>
+              <CustomerTestimonial />
+            </Layout>
+          }
+        />
+        {/* <Route path="/add-customer-testimonial" element={<Layout><AddCustomerTestimonial /></Layout>} /> */}
+        <Route
+          path="/customer-testimonial/add"
+          element={
+            <Layout>
+              <AddCustomerTestimonial />
+            </Layout>
+          }
+        />
+        {/* <Route path="/edit-customer-testimonial" element={<Layout><EditCustomerTestimonial /></Layout>} /> */}
+        <Route
+          path="/customer-testimonial/edit"
+          element={
+            <Layout>
+              <EditCustomerTestimonial />
+            </Layout>
+          }
+        />
+      </Route>
     </Routes>
-  
   );
 };
 

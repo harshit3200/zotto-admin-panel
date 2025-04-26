@@ -10,35 +10,41 @@ import { RiGalleryLine } from "react-icons/ri";
 import { FaRegComment } from "react-icons/fa6";
 import { IoSettingsOutline, IoLogOut } from "react-icons/io5";
 import { useNavigate, useLocation } from "react-router-dom";
-
+import useLogin from "../../hooks/auth/useLogin";
 import logo from "../../assets/logo.png";
 import { useEffect, useState } from "react";
-
+import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
+import { useSetRecoilState } from "recoil";
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { logout } = useLogin();
   // const setAdminInfo = useSetRecoilState(adminAuthState);
   // const {resetAdmin} = useLogin()
   const [isCollapsed, setIsCollapsed] = useState(window.innerWidth < 768);
-
-const toggleSidebar = () => {
-  setIsCollapsed((prev) => !prev);
-};
-
-useEffect(() => {
-  const handleResize = () => {
-    setIsCollapsed(window.innerWidth < 768);
+  const setUserInfo = useSetRecoilState(adminAuthState);
+  const toggleSidebar = () => {
+    setIsCollapsed((prev) => !prev);
   };
 
-  window.addEventListener("resize", handleResize);
-  return () => window.removeEventListener("resize", handleResize);
-}, []);
+  useEffect(() => {
+    const handleResize = () => {
+      setIsCollapsed(window.innerWidth < 768);
+    };
 
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const handleNavigation = (path) => {
     navigate(path);
   };
-
+  const handleLogout = () => {
+    sessionStorage.clear();
+    localStorage.clear();
+    setUserInfo({ isAuthenticated: false });
+    navigate("/");
+  };
   //   const handleLogout = () => {
   //     setAdminInfo({ isAuthenticated: false }); // Update state first
   //     sessionStorage.clear(); // Clear session storage
@@ -80,7 +86,7 @@ useEffect(() => {
         {[
           {
             icon: <MdOutlineDashboard size={20}  />,
-            label: "DashBoard",
+            label: "Dashboard",
             path: "/dashboard",
           },
           {
@@ -148,25 +154,27 @@ useEffect(() => {
               <div className="w-6 h-6 flex   justify-center items-center ">
                 {item.icon}
               </div>
-              {!isCollapsed && <h1 className="font-medium text-[14px] tracking-normal">
-                {item.label}</h1>}
+              {!isCollapsed && (
+                <h1 className="font-medium text-[14px] tracking-normal">
+                  {item.label}
+                </h1>
+              )}
             </div>
           );
         })}
-        </section>
-        {/* Logout Button (Moved Up) */}
-        <div
-          onClick={() => handleLogout()}
-          className={`flex items-center gap-3 bg-[#ffffff] shadow-right-sm  text-sm rounded-lg px-2 mx-3  p-1.5 mb-2  cursor-pointer transition-all duration-300 mt-auto ${
-            isCollapsed ? "justify-center px-0" : "justify-start"
-          } hover:text-white hover:bg-[#ff6584] text-[#FF6584] px-3 `}
-        >
-          <div className="w-6 h-6 flex justify-center items-center">
-            <IoLogOut size={20} />
-          </div>
-          {!isCollapsed && <h1>Logout</h1>}
+      </section>
+      {/* Logout Button (Moved Up) */}
+      <div
+        onClick={() => handleLogout()}
+        className={`flex items-center gap-3 bg-[#ffffff] shadow-right-sm  text-sm rounded-lg px-2 mx-3  p-1.5 mb-2  cursor-pointer transition-all duration-300 mt-auto ${
+          isCollapsed ? "justify-center px-0" : "justify-start"
+        } hover:text-white hover:bg-[#ff6584] text-[#FF6584] px-3 `}
+      >
+        <div className="w-6 h-6 flex justify-center items-center">
+          <IoLogOut size={20} />
         </div>
-      
+        {!isCollapsed && <h1>Logout</h1>}
+      </div>
     </aside>
   );
 };

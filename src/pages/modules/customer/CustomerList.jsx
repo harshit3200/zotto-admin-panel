@@ -68,8 +68,6 @@ console.log("branchNameDetails", branchNameDetails);
     setIsOpen(false); 
   };
 
-  const branches = branchNameDetails?.branches || [];
-
   return (
     <div className="w-full">
       <ConfirmationDialog
@@ -113,7 +111,7 @@ console.log("branchNameDetails", branchNameDetails);
 
           {isOpen && (
             <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-              {branches?.map((branch) => (
+              {branchNameDetails?.map((branch) => (
                 <p
                   key={branch._id}
                   className="hover:text-pink-500 cursor-pointer"

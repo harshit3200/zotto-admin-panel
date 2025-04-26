@@ -85,7 +85,6 @@ const Order = () => {
     setLimit(data);
     fetchOrders(data, page, search);
   };
-  const branches = branchNameDetails?.branches || [];
 
   return (
     <div className="p-2 relative">
@@ -123,7 +122,7 @@ const Order = () => {
 
           {isOpen && (
             <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-              {branches?.map((branch) => (
+              {branchNameDetails?.map((branch) => (
                 <p
                 key={branch._id}
                 className="hover:text-blue-600 cursor-pointer"
@@ -159,7 +158,7 @@ const Order = () => {
               </tr>
             </thead>
             <tbody className="text-center">
-              {orders?.data.map((row, index) => (
+              {orders?.data?.map((row, index) => (
                 <tr
                   key={index}
                   className={`${
