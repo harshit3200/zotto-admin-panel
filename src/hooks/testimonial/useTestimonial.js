@@ -127,9 +127,13 @@ const UseNotification = () => {
         }
     };
 
+    const resetTestimonial = () => {
+        setTestimonialDetails(null)
+      }
+
   return {
     fetchTestimonial, fetchTestimonialById, addTestimonial, updateTestimonial, testimonialStatus, loading,
-    testimonial, testimonialDetails, status, deleteTestimonial
+    testimonial, testimonialDetails, status, deleteTestimonial, resetTestimonial
   }
 }
 
