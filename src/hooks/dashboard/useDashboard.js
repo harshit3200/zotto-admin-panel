@@ -166,7 +166,7 @@ const useDashboard = () => {
           });
     
           if (res) {
-            setBranchNameDetails(res);
+            setBranchNameDetails(res?.branches);
             setLoading(false);
           }
         } catch (error) {

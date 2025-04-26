@@ -80,7 +80,7 @@ useEffect(() => {
         {[
           {
             icon: <MdOutlineDashboard size={20}  />,
-            label: "DashBoard",
+            label: "Dashboard",
             path: "/dashboard",
           },
           {

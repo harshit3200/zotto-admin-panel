@@ -12,7 +12,7 @@ const colorMap = {
     bg: 'bg-red-100',
     border: 'border-red-500',
     pillText: 'text-red-600',
-    radius : 'rounded-full',
+    radius: 'rounded-full',
   },
   green: {
     text: 'text-green-500',
@@ -50,7 +50,7 @@ export default function Dashboard() {
     fetchDeliveryReports, deliveryReportDetails,
     fetchIncomeReports, incomeReportDetails,
     fetchBranchNames, branchNameDetails,
-    fetchYearList, yearListDetails, 
+    fetchYearList, yearListDetails,
   } = useDashboard();
 
   useEffect(() => {
@@ -68,8 +68,8 @@ export default function Dashboard() {
 
   }, [selectedBranch, selectedDate]);
 
-  const branches = branchNameDetails;
   const handleSelect = (branch) => {
+    console.log("Selected Branch:", branch);
     setSelectedBranch(branch);
     setIsOpen(false); // close accordion after selection
   };
@@ -149,13 +149,13 @@ export default function Dashboard() {
 
               {isOpen && (
                 <div className="absolute left-0 top-full z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2 min-w-43">
-                  {branches.map((branch) => (
+                  {branchNameDetails?.map((branch) => (
                     <p
-                      key={branch}
+                      key={branch?._id}
                       className="hover:text-blue-600 cursor-pointer"
-                      onClick={() => handleSelect(branch)}
+                      onClick={() => handleSelect(branch?.branchName)}
                     >
-                      {branch}
+                      {branch?.branchName}
                     </p>
                   ))}
                 </div>
