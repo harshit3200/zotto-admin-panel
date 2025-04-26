@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
-import dropDown from "../../../assets/dropDown.svg";
 import useCustomer from "../../../hooks/customer/useCustomer";
+import { IoIosArrowDown } from "react-icons/io";
+import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
@@ -17,6 +18,8 @@ const EditCustomerInfo = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     if (id) {
@@ -31,6 +34,19 @@ const EditCustomerInfo = () => {
       setPreviewUrl(customer.image);
     }
   }, [customer]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const formik = useFormik({
     enableReinitialize: true,
@@ -93,14 +109,14 @@ const EditCustomerInfo = () => {
         className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6"
       >
         {/* Image Upload */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full">
           <label htmlFor="image" className="font-medium text-lg capitalize">
             Image (Optional)
           </label>
           <input
             type="file"
             id="image"
-            className="px-4 py-4 border border-gray-200"
+            className="px-4 py-4 border border-gray-200 w-full"
             onChange={handleFileChange}
           />
           {previewUrl && (
@@ -114,9 +130,8 @@ const EditCustomerInfo = () => {
             <p className="text-red-500 text-sm">{formik.errors.image}</p>
           )}
         </div>
-
         {/* Full Name */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full">
           <label htmlFor="fullName" className="font-medium text-lg capitalize">
             Full Name
           </label>
@@ -124,7 +139,7 @@ const EditCustomerInfo = () => {
             type="text"
             id="fullName"
             name="fullName"
-            className="px-4 py-4 border border-gray-200"
+            className="px-4 py-4 border border-gray-200 w-full"
             placeholder="Enter Full Name"
             value={formik.values.fullName}
             onChange={formik.handleChange}
@@ -134,34 +149,46 @@ const EditCustomerInfo = () => {
             <p className="text-red-500 text-sm">{formik.errors.fullName}</p>
           )}
         </div>
-
         {/* Gender Dropdown */}
-        <div className="flex flex-col gap-2">
-          <label htmlFor="gender" className="font-medium text-lg capitalize">
-            Gender
-          </label>
-          <select
+        <div className="flex flex-col gap-2 w-full">
+          <label className="font-medium text-lg capitalize">Gender</label>
+          <div
+            ref={dropdownRef}
+            onClick={() => setIsOpen(!isOpen)}
             id="gender"
-            name="gender"
-            className="px-4 py-4 border border-gray-200"
-            value={formik.values.gender}
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
+            className="w-full px-4 py-4 border border-gray-200 text-left font-semibold text-gray-800 flex justify-between items-center cursor-pointer"
           >
-            <option value="" label="Select Gender" />
-            {customerGender?.genders?.map((gender) => (
-              <option key={gender} value={gender}>
-                {gender}
-              </option>
-            ))}
-          </select>
-          {formik.errors.gender && formik.touched.gender && (
-            <p className="text-red-500 text-sm">{formik.errors.gender}</p>
+            {formik.values.gender || "Select"}
+            <span className="text-lg">
+              {isOpen ? (
+                <MdOutlineKeyboardArrowUp className="size-6" />
+              ) : (
+                <IoIosArrowDown />
+              )}
+            </span>
+          </div>
+          {isOpen && (
+            <div className="px-4 py-2 border-t text-gray-700 space-y-2">
+              {customerGender?.genders?.map((gender) => (
+                <p
+                  key={gender}
+                  className="hover:text-blue-600 cursor-pointer"
+                  onClick={() => {
+                    formik.setFieldValue("gender", gender);
+                    setIsOpen(false);
+                  }}
+                >
+                  {gender}
+                </p>
+              ))}
+            </div>
+          )}
+          {formik.touched.gender && formik.errors.gender && (
+            <span className="text-red-400 text-sm">{formik.errors.gender}</span>
           )}
         </div>
-
         {/* Phone Number */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full">
           <label
             htmlFor="phoneNumber"
             className="font-medium text-lg capitalize"
@@ -172,7 +199,7 @@ const EditCustomerInfo = () => {
             type="text"
             id="phoneNumber"
             name="phoneNumber"
-            className="px-4 py-4 border border-gray-200"
+            className="px-4 py-4 border border-gray-200 w-full"
             placeholder="Enter Phone Number"
             value={formik.values.phoneNumber}
             onChange={formik.handleChange}
@@ -182,9 +209,8 @@ const EditCustomerInfo = () => {
             <p className="text-red-500 text-sm">{formik.errors.phoneNumber}</p>
           )}
         </div>
-
         {/* Address */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full">
           <label htmlFor="address" className="font-medium text-lg capitalize">
             Address
           </label>
@@ -192,7 +218,7 @@ const EditCustomerInfo = () => {
             type="text"
             id="address"
             name="address"
-            className="px-4 py-4 border border-gray-200"
+            className="px-4 py-4 border border-gray-200 w-full"
             placeholder="Enter Address"
             value={formik.values.address}
             onChange={formik.handleChange}
@@ -202,7 +228,6 @@ const EditCustomerInfo = () => {
             <p className="text-red-500 text-sm">{formik.errors.address}</p>
           )}
         </div>
-
         {/* Submit Button */}
         <div className="flex justify-start">
           <button

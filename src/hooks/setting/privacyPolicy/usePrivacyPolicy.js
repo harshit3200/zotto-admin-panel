@@ -15,11 +15,11 @@ const usePrivacyPolicy = () => {
         try {
             const res = await fetchData({
                 method: "GET",
-                url: `${conf.apiBaseUrl}privacyAndPolicy/get`,
+                url: `${conf.apiBaseUrl}settings/getPrivacy`,
             });
 
             if (res) {
-                setPolicy(res?.privacyPolicy);
+                setPolicy(res?.data);
             }
         } catch (error) {
             console.error("Error fetching terms and conditions:", error);
@@ -33,17 +33,14 @@ const usePrivacyPolicy = () => {
         try {
             const res = await fetchData({
                 method: "PUT",
-                url: `${conf.apiBaseUrl}privacyAndPolicy/edit`,
-                data: {
-                    title: data.title,
-                    content: data.content,
-                },
+                url: `${conf.apiBaseUrl}settings/updatePrivacy`,
+                data
             });
 
             if (res) {
                 toast.success(res?.message);
-                setPolicy(res?.updatedPrivacy);
-                return { success: true, data: res?.updatedPrivacy };
+                setPolicy(res?.updated);
+                return { success: true, data: res?.updated };
             }
         } catch (error) {
             console.error("Error updating terms and conditions:", error);

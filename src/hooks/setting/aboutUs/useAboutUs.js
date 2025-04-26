@@ -15,10 +15,10 @@ const useAboutUs = () => {
         try {
             const res = await fetchData({
                 method: "GET",
-                url: `${conf.apiBaseUrl}aboutUs/get`,
+                url: `${conf.apiBaseUrl}settings/getAboutUs`,
             });
             if (res) {
-                setAboutUs(res?.aboutUs);
+                setAboutUs(res?.data);
             }
         } catch (error) {
             console.error("Error fetching terms and conditions:", error);
@@ -32,13 +32,13 @@ const useAboutUs = () => {
         try {
             const res = await fetchData({
                 method: "PUT",
-                url: `${conf.apiBaseUrl}settings/about-us`,
+                url: `${conf.apiBaseUrl}settings/updateAboutUs`,
                 data
             });
             if (res) {
-                setAboutUs(res?.aboutUs);
+                setAboutUs(res?.updated);
                 toast.success(res?.message);
-                return { success: true, data: res?.aboutUs };
+                return { success: true, data: res?.updated };
             }
         } catch (error) {
             console.error("Error fetching terms and conditions:", error);
