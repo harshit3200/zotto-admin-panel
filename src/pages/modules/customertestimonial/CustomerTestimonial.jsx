@@ -2,26 +2,44 @@ import React, { useEffect, useState } from "react";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 import { FaEdit, FaPlus } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-// import CustomerOrderInfo from "./CustomerOrderInfo";
-import { VscEye } from "react-icons/vsc"
 import UseTestimonial from "../../../hooks/testimonial/useTestimonial";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
-
+import PagePath2 from "../../../components/PagePath2";
+import profileImg from "../../../assets/profileImg.png";
+import Pagination from "../../../components/Pagination";
 
 const CustomerTestimonial = () => {
-
+    const [searchTerm, setSearchTerm] = useState('');
   const [searchQuery, setSearchQuery] = useState("");
   const { fetchTestimonial, testimonial, deleteTestimonial } = UseTestimonial();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-const navigate= useNavigate()
-  // const [ViewCustomerOrder, setViewCustomerOrder] = useState(null);
-  const [blockedUsers, setBlockedUsers] = useState({});
+  const navigate= useNavigate();
+
+   const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [limit, setLimit] = useState(10);
 
   useEffect(() => {
-    fetchTestimonial();
-  },[]);
+    fetchTestimonial(limit, page, search);
+  },[limit, page, search]);
   console.log(testimonial);
+
+  
+  const onPageChange = (data) => {
+    setPage(data);
+    fetchCustomers(limit, data, search);
+  };
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    fetchCustomers(data, page, search);
+  };
+  const handleSearch = (e) => {
+    const newSearch = e.target.value;
+    setSearch(newSearch);
+    fetchCustomers(limit, page, search);
+  };
+
 
   const confirmDelete = async () => {
     if (selectedCustomer) {
@@ -36,20 +54,14 @@ const navigate= useNavigate()
     }
   };
 
-  const filteredCustomers = testimonial?.filter((customer) =>
+  const filteredCustomers = testimonial?.data?.filter((customer) =>
     customer.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const handleDeleteClick = (customer) => {
     setSelectedCustomer(customer);
     setShowDeleteDialog(true);
-  }
-const goEdit=()=>{
-navigate("/customer-testimonial/edit");
-}
-const goAdd=()=>{
-    navigate("/customer-testimonial/add");
-}
+  };
 
   return (
     <div className="w-[100%]">
@@ -61,36 +73,21 @@ const goAdd=()=>{
         confirmText="Delete"
       />
 
-      <div className="flex lg:flex lg:flex-row flex-col justify-between p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Customer Testimonial</h2>
-        <div className="flex justify-between items-center my-4">
-          <div className="flex gap-2 items-center">
-            <label>Search:</label>
-            <input
-              type="text"
-              placeholder=""
-              className="border p-2 rounded"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <button
-          onClick={goAdd}
-          className="bg-[#FF6584] text-white px-8 py-2 rounded flex items-center gap-2  my-4 lg:my-0"
-        >
-          <FaPlus /> Add
-        </button>
-      </div>
+      <PagePath2
+       title="Customer Testimonail"
+       showSearch={true}
+       searchTerm={search}
+       handleSearchTerm={handleSearch}
+       addButtonLink="/customer-testimonial/add"
+       addButtonText="Add "
+       />
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
+        <div className="w-full max-h-[500px] overflow-auto scrollbar-hide">
           <table className="w-full  rounded-md overflow-hidden">
-            <thead className="bg-[#D9D9D9] ">
+            <thead className="bg-[#ff6584] text-white ">
               <tr>
                 <th className="p-4">SL.No</th>
-                <th className="p-4">Image</th>
                 <th className="p-4">Name</th>
                 <th className="p-4">Feedback</th>
                 <th className="p-4">Action</th>
@@ -103,14 +100,17 @@ const goAdd=()=>{
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] "
                 >
                   <td className="p-4 text-center">{index + 1}</td>
-                  <td className="p-4">
-                    <img
-                      src={customer?.image[0]}
-                      alt={customer?.name}
-                      className="w-15 h-15 rounded-full mx-auto"
-                    />
+                  
+                  <td className="py-4 text-center">
+                    <div className="flex items-center gap-4 pl-4">
+                      <img
+                        src={customer?.image || profileImg}
+                        alt={customer?.name}
+                        className="w-12 h-12 rounded-full object-cover"
+                      />
+                      <span>{customer?.name}</span>
+                    </div>
                   </td>
-                  <td className="p-4 text-center">{customer?.name}</td>
 
                   <td className="p-4 text-center text-wrap w-[50%]">
                     {customer?.feedback}
@@ -134,19 +134,28 @@ const goAdd=()=>{
           </table>
         </div>
 
-        {/* Pagination */}
-        <div className="flex justify-between items-center mt-4">
-          <span>
-            Showing {filteredCustomers.length} of {testimonial.length} Entries
-          </span>
-          <div className="flex gap-2">
-            <button className="border px-3 py-1 rounded bg-[#FF6584] text-white hover:bg-red-600">
-              Previous
-            </button>
-            <span className="border px-3 py-1 rounded bg-[#FF6584] text-white">1</span>
-            <button className="border px-3 py-1 rounded bg-[#FF6584] text-white hover:bg-red-600">
-              Next
-            </button>
+        <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
+          <p className="whitespace-nowrap">
+            {testimonial?.currentPage && testimonial?.totalItems ? (
+              <>
+                Showing {(testimonial?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(
+                  testimonial?.currentPage * limit,
+                  testimonial?.totalItems
+                )}{" "}
+                of {testimonial?.totalItems} Entries
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+          <Pagination
+                currentPage={testimonial?.currentPage}
+                totalPage={testimonial?.totalPages}
+                onPageChange={onPageChange}
+                onItemsPerPageChange={onItemsPerPageChange}
+              />
           </div>
         </div>
       </div>
