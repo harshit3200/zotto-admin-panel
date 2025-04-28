@@ -169,7 +169,7 @@ const AddCustomerTestimonial = () => {
           <div className="flex flex-col gap-2">
             <h2 className="font-medium text-lg capitalize mt-5">Feedback</h2>
             <div className="relative w-full">
-              <input
+              <textarea
                 type="text"
                 id="feedback"
                 className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"

@@ -10,80 +10,48 @@ import Pagination from "../../../components/Pagination";
 
 const Order = () => {
   const { fetchOrders, orders } = useOrder();
-  const { fetchBranchNames, branchNameDetails, } = useDashboard();
+  const { fetchBranchNames, branchNameDetails } = useDashboard();
   const navigate = useNavigate();
-  const [rows, setRows] = useState([
-    {
-      id: 1,
-      Date: "10/03/2025",
-      Status: "Delivered",
-      OrderId: "9B76HD545E1884",
-    },
-    {
-      id: 2,
-      Date: "10/03/2025",
-      Status: "In Process",
-      OrderId: "9B76HD545E1884",
-    },
-    {
-      id: 3,
-      Date: "10/03/2025",
-      Status: "In Process",
-      OrderId: "9B76HD545E1884",
-    },
-    {
-      id: 4,
-      Date: "10/03/2025",
-      Status: "Delivered",
-      OrderId: "9B76HD545E1884",
-    },
-    {
-      id: 5,
-      Date: "10/03/2025",
-      Status: "Delivered",
-      OrderId: "9B76HD545E1884",
-    },
-  ]);
 
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
-  const [overlay, setOverlay] = useState(false);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
   const [search, setSearch] = useState("");
-  const [blockedUsers, setBlockedUsers] = useState({});
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState("Select Branch");
- 
+  const [selectedBranch, setSelectedBranch] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
 
   useEffect(() => {
     fetchBranchNames();
-    fetchOrders(limit, page, search);
-  }, []);
-  
-
-  const handleSelect = (branch) => {
-    setSelectedBranch(branch);
-    setIsOpen(false); // close accordion after selection
-  };
-
-  const blockUserHandler = (id) => {
-    setBlockedUsers((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
-
-  const filteredRows = rows.filter((row) =>
-    row.OrderId.toLowerCase().includes(search.toLowerCase())
-  );
+    fetchOrders(limit, page, selectedBranch, search, sortOrder); // Pass sortOrder to fetchOrders
+  }, [limit, page, selectedBranch, search, sortOrder]);
 
   const onPageChange = (data) => {
     setPage(data);
-    fetchOrders(limit, data, search);
+    fetchOrders(limit, data, selectedBranch, search, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchOrders(data, page, search);
+    fetchOrders(data, page, selectedBranch, search, sortOrder);
+  };
+
+  const handleSearch = (e) => {
+    const rawDate = e.target.value;
+    const formattedDate = rawDate
+      ? new Date(rawDate).toLocaleDateString("en-GB")
+      : "";
+    setSearch(formattedDate);
+    fetchOrders(limit, page, selectedBranch, formattedDate, sortOrder);
+  };
+
+  const handleSelect = (branch) => {
+    setSelectedBranch(branch);
+    setIsOpen(false);
+    fetchOrders(limit, page, selectedBranch, search, sortOrder);
+  };
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchOrders(limit, page, selectedBranch, search, newSortOrder);
   };
 
   return (
@@ -94,17 +62,17 @@ const Order = () => {
           <div className="flex gap-2 items-center ">
             <label>Search:</label>
             <input
-              type="text"
-              // placeholder="Search products..."
+              type="date"
               className="border p-2 rounded-lg h-8"
-              // value={searchQuery}
-              // onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search products..."
+              value={search}
+              onChange={handleSearch}
             />
           </div>
         </div>
       </div>
       <div className="bg-white my-3  gap-4 text-gray-600 font-semibold p-5">
-        {/* <h1 className="ml-1">Select Branch</h1> */}
+        <h1 className="ml-1">Select Branch</h1>
         <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -124,11 +92,11 @@ const Order = () => {
             <div className="px-4 py-2 border-t text-gray-700 space-y-2">
               {branchNameDetails?.map((branch) => (
                 <p
-                key={branch._id}
-                className="hover:text-blue-600 cursor-pointer"
-                onClick={() => handleSelect(branch.branchName)}
-              >
-                {branch.branchName}
+                  key={branch._id}
+                  className="hover:text-blue-600 cursor-pointer"
+                  onClick={() => handleSelect(branch.branchName)}
+                >
+                  {branch.branchName}
                 </p>
               ))}
             </div>
@@ -144,7 +112,11 @@ const Order = () => {
                 <th className="h-[80px] p-2 text-lg">Sr. No.</th>
                 <th className="p-2 text-lg ">
                   <span className="flex items-center gap-2">
-                    Date <LuArrowUpDown />
+                    Date{" "}
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </span>
                 </th>
                 <th className="p-2 break-words text-lg ">
@@ -166,10 +138,10 @@ const Order = () => {
                   } text-gray-500 font-semibold h-[80px]`}
                 >
                   <td className="py-4 px-2 max-md:text-xs break-words">
-                    {(page - 1) * limit + index + 1}
+                    {(orders?.currentPage - 1) * limit + (index + 1)}
                   </td>
                   <td className="py-4 px-2 text-start break-words w-[10vw] max-md:text-xs">
-                    {new Date(row.orderDate).toISOString().split("T")[0]}
+                    {row.orderDate}
                   </td>
                   <td className="py-4 px-2 max-md:text-xs break-words">
                     {row.orderId}
@@ -205,48 +177,26 @@ const Order = () => {
           </table>
         </div>
 
-        {/* Block overlay */}
-        {overlay && (
-          <div className="flex justify-center items-center w-full h-full absolute z-40 top-0 bg-opacity-50">
-            <div className="flex flex-col gap-8 bg-white min-w-[70%] md:min-w-[25vw] min-h-[25vh] rounded-md shadow-md">
-              <h1 className="font-[600] text-lg mt-10 text-center">
-                Are you sure want to{" "}
-                {blockedUsers[overlay] ? "Unblock" : "Block"}?
-              </h1>
-              <div className="flex justify-around gap-6 my-2 items-center mx-6">
-                <button
-                  className="cursor-pointer text-[#c02727] bg-[#ffffff] border-2 border-[#c02727] px-8 py-2 rounded-md font-[500] text-sm"
-                  onClick={() => setOverlay(!overlay)}
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={() => {
-                    blockUserHandler(overlay);
-                    setOverlay(!overlay);
-                  }}
-                  className="cursor-pointer bg-[#c02727] text-[#ffffff] px-11 py-2 rounded-md font-[500] text-sm"
-                >
-                  {blockedUsers[overlay] ? "Unblock" : "Block"}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
         <div className="px-4 py-4 flex items-center justify-between">
-          <div className="text-sm text-gray-600">
-            Showing {(page - 1) * limit + 1} to{" "}
-            {Math.min(page * limit, orders?.pagination?.total)} of{" "}
-            {orders?.pagination?.total} Entries
+          <p className="whitespace-nowrap">
+            {orders?.currentPage && orders?.total ? (
+              <>
+                Showing {(orders?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(orders?.currentPage * limit, orders?.total)} of{" "}
+                {orders?.total} Entries
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={orders?.currentPage}
+              totalPage={orders?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
-
-          <Pagination
-            currentPage={orders?.page || 1}
-            totalPage={orders?.totalPages || 1}
-            onPageChange={onPageChange}
-            onItemsPerPageChange={onItemsPerPageChange}
-          />
         </div>
       </div>
     </div>
