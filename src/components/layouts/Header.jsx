@@ -8,6 +8,7 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
 import useLogin from "../../hooks/auth/useLogin";
 import { useSetRecoilState } from "recoil";
+import useAdminProfile from "../../hooks/auth/useAdminProfile";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -16,9 +17,11 @@ const Header = () => {
   const imageRef = useRef(null);
   const setAdminInfo = useSetRecoilState(adminAuthState);
   const setUserInfo = useSetRecoilState(adminAuthState);
-  const admin = sessionStorage.getItem("superAdminName");
+  const { adminProfile } = useAdminProfile();
+  console.log("Admin Profile:", adminProfile);
+  const admin = adminProfile?.fullName;
   console.log("Admin:", admin);
-  const profileImage = sessionStorage.getItem("superAdminProfile");
+  const profileImage = adminProfile?.profileImage;
   // const {resetAdmin} = useLogin()
   // const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
 
