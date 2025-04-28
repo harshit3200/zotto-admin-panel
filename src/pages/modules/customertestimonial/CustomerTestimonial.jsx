@@ -54,13 +54,15 @@ const CustomerTestimonial = () => {
     }
   };
 
-  const filteredCustomers = testimonial?.data?.filter((customer) =>
+  const filteredCustomers = testimonial?.testimonials?.filter((customer) =>
     customer.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const handleDeleteClick = (customer) => {
+    console.log("hello")
     setSelectedCustomer(customer);
     setShowDeleteDialog(true);
+    console.log(customer);
   };
 
   return (
@@ -69,7 +71,7 @@ const CustomerTestimonial = () => {
         isOpen={showDeleteDialog}
         onClose={() => setShowDeleteDialog(false)}
         onConfirm={confirmDelete}
-        title={`Are you sure you want to delete ${selectedCustomer?.fullName}?`}
+        title={`Are you sure you want to delete ${selectedCustomer?.name}?`}
         confirmText="Delete"
       />
 
@@ -83,12 +85,12 @@ const CustomerTestimonial = () => {
        />
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-        <div className="w-full max-h-[500px] overflow-auto scrollbar-hide">
+        <div className="w-full max-h-[500px] overflow-autox scrollbar-hide">
           <table className="w-full  rounded-md overflow-hidden">
             <thead className="bg-[#ff6584] text-white ">
               <tr>
-                <th className="p-4">SL.No</th>
-                <th className="p-4">Name</th>
+                <th className="p-4">SR.No</th>
+                <th className="text-start px-10">Name</th>
                 <th className="p-4">Feedback</th>
                 <th className="p-4">Action</th>
               </tr>
@@ -136,14 +138,14 @@ const CustomerTestimonial = () => {
 
         <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
           <p className="whitespace-nowrap">
-            {testimonial?.currentPage && testimonial?.totalItems ? (
+            {testimonial?.currentPage && testimonial?.totalTestimonials ? (
               <>
                 Showing {(testimonial?.currentPage - 1) * limit + 1} to{" "}
                 {Math.min(
                   testimonial?.currentPage * limit,
-                  testimonial?.totalItems
+                  testimonial?.totalTestimonials
                 )}{" "}
-                of {testimonial?.totalItems} Entries
+                of {testimonial?.totalTestimonials} Entries
               </>
             ) : (
               "Loading..."
