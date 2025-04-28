@@ -22,7 +22,7 @@ const Order = () => {
 
   useEffect(() => {
     fetchBranchNames();
-    fetchOrders(limit, page, selectedBranch, search, sortOrder); // Pass sortOrder to fetchOrders
+    fetchOrders(limit, page, selectedBranch, search, sortOrder);
   }, [limit, page, selectedBranch, search, sortOrder]);
 
   const onPageChange = (data) => {
@@ -112,7 +112,7 @@ const Order = () => {
                 <th className="h-[80px] p-2 text-lg">Sr. No.</th>
                 <th className="p-2 text-lg ">
                   <span className="flex items-center gap-2">
-                    Date{" "}
+                    Date
                     <LuArrowUpDown
                       className="ml-2 cursor-pointer"
                       onClick={handleSort}
@@ -122,7 +122,10 @@ const Order = () => {
                 <th className="p-2 break-words text-lg ">
                   <span className="flex  justify-center items-center gap-2">
                     Order ID
-                    <LuArrowUpDown />
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </span>
                 </th>
                 <th className="p-2 break-words text-lg">Order Status</th>
@@ -163,7 +166,7 @@ const Order = () => {
                     <div className="flex gap-2 justify-center flex-wrap items-center">
                       <button
                         onClick={() => {
-                          navigate(`/order/viewOrder/${row.orderId}`);
+                          navigate(`/order/viewOrder/${row.id}`);
                         }}
                         className="text-red-500 cursor-pointer hover:text-red-700"
                       >
