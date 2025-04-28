@@ -8,7 +8,7 @@ import banneroner from "../../../assets/banner-img-one.png";
 
 const EditBannerList = () => {
   const { id } = useParams();
-  const { fetchBannerById, bannerById, updateBannerById, resetBanner } = useBanner();
+  const { fetchBannerById, bannerById, updateBannerById,  resetBannerdetails } = useBanner();
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState(null);
 
@@ -17,13 +17,13 @@ const EditBannerList = () => {
       fetchBannerById(id);
     }
   }, [id]);
-
+ console.log(bannerById)
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
       title: bannerById?.title || '',
       description: bannerById?.description || '',
-      image: null,
+      image: bannerById?.image || ""
     },
     validationSchema: Yup.object({
       title: Yup.string().required("Title is required"),
@@ -48,7 +48,7 @@ const EditBannerList = () => {
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
       <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <button className="flex items-center text-gray-700 hover:text-gray-900 transition-colors">
+        <button onClick={()=> resetBannerdetails()} className="flex items-center text-gray-700 hover:text-gray-900 transition-colors">
           <Link to="/banner">
             <IoArrowBackCircleOutline className="mr-2 cursor-pointer" size={36} />
           </Link>
@@ -77,6 +77,7 @@ const EditBannerList = () => {
               type="file"
               id="image"
               name="image"
+              
               onChange={(e) => {
                 formik.setFieldValue("image", e.currentTarget.files[0]);
                 handleFileChange(e);
@@ -86,7 +87,7 @@ const EditBannerList = () => {
           </div>
 
           {/* Map image below input */}
-          <div className="flex flex-wrap gap-4 mt-4">
+          {/* <div className="flex flex-wrap gap-4 mt-4">
             {(Array.isArray(bannerById?.images) ? bannerById.images : [bannerById?.imageUrl || banneroner])
               .slice(0, 1) // only 0 index image
               .map((img, index) => (
@@ -97,7 +98,12 @@ const EditBannerList = () => {
                   className="w-48 h-28 object-cover border"
                 />
               ))}
-          </div>
+          </div> */}
+          <img
+            src={formik.values.image}
+            alt=""
+            className="lg:size-40 md:size-30 size-25 my-5 mx-4"
+          />
         </div>
 
         {/* Title */}
@@ -146,9 +152,10 @@ const EditBannerList = () => {
         <div className="flex gap-24 my-2 items-center mx-6">
           <button
             type="submit"
+            disabled={formik.isSubmitting}
             className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg"
           >
-            Save
+            {formik.isSubmitting? "saving...": " Save"}
           </button>
         </div>
       </form>
