@@ -6,97 +6,139 @@ import { VscEye } from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom";
-
+import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import useProduct from "../../../hooks/product/useProduct";
 import PagePath2 from "../../../components/PagePath2";
-
+import Pagination from "../../../components/Pagination";
+import ProductConfirmationDialog from "../../../utils/ProductConfirmationDialog";
+import { toast } from "react-toastify";
 const ProductList = () => {
-  const [rows, setRows] = useState([
-    {
-      id: 1,
-      productName: "Whisper Ultra Soft",
-      availableProductQuantity: "9064",
-      address: "4517 Washington Ave. Manchester, Kentucky 39495",
-      image: "https://randomuser.me/api/portraits/women/1.jpg",
-    },
-    {
-      id: 2,
-      productName: "Whisper Ultra Soft",
-      availableProductQuantity: "9064",
-      address: "4517 Washington Ave. Manchester, Kentucky 39495",
-      image: "https://randomuser.me/api/portraits/men/1.jpg",
-    },
-    {
-      id: 3,
-      productName: "Whisper Ultra Soft",
-      availableProductQuantity: "9064",
-      address: "4517 Washington Ave. Manchester, Kentucky 39495",
-      image: "https://randomuser.me/api/portraits/women/2.jpg",
-    },
-    {
-      id: 4,
-      productName: "Whisper Ultra Soft",
-      availableProductQuantity: "9064",
-      address: "4517 Washington Ave. Manchester, Kentucky 39495",
-      image: "https://randomuser.me/api/portraits/women/3.jpg",
-    },
-    {
-      id: 5,
-      productName: "Whisper Ultra Soft",
-      availableProductQuantity: "9064",
-      address: "4517 Washington Ave. Manchester, Kentucky 39495",
-      image: "https://randomuser.me/api/portraits/men/2.jpg",
-    },
-  ]);
-
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [searchTerm, setSearchTerm] = useState("");
-  const { fetchAllProducts, allProducts } = useProduct();
+
+  const {
+    fetchAllProducts,
+    allProducts,
+    deleteProductById,
+    addProductQuantityById,
+    removeProductQuantityById,
+  } = useProduct();
+
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [showQuantityDialog, setShowQuantityDialog] = useState(false);
+  const [quantityAction, setQuantityAction] = useState(null); // 'add' or 'remove'
+  const [quantityProduct, setQuantityProduct] = useState(null);
 
   useEffect(() => {
-    fetchAllProducts();
-  }, []);
+    fetchAllProducts(limit, page, search);
+  }, [limit, page, search]);
 
-  console.log("allProducts", allProducts);
-
-  const filteredRows = rows.filter((row) =>
-    row.productName.toLowerCase().includes(search.toLowerCase())
-  );
-  const paginatedRows = filteredRows.slice(
-    (page - 1) * rowsPerPage,
-    page * rowsPerPage
-  );
-  const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
-
-  const handlePageChange = (newPage) => {
-    if (newPage > 0 && newPage <= totalPages) setPage(newPage);
+  const onPageChange = (data) => {
+    setPage(data);
+    fetchAllProducts(limit, data, search);
   };
 
-  const handleSearchTerm = (e) => {
-    setSearchTerm(e.target.value);
-    // optionally: do filtering or API calls here
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    fetchAllProducts(data, page, search);
+  };
+
+  const handleDeleteClick = (product) => {
+    setSelectedProduct(product);
+    setShowDeleteDialog(true);
+  };
+
+  const handleQuantityClick = (product, action) => {
+    setQuantityProduct(product);
+    setQuantityAction(action);
+    setShowQuantityDialog(true);
+  };
+
+  const confirmDelete = async () => {
+    if (selectedProduct) {
+      try {
+        await deleteProductById(selectedProduct.id);
+        fetchAllProducts(limit, page, search);
+      } catch (error) {
+        console.error("Error deleting product:", error);
+      }
+      setShowDeleteDialog(false);
+    }
+  };
+
+  const closeQuantityDialog = () => {
+    setShowQuantityDialog(false);
+    setQuantityProduct(null);
+    setQuantityAction(null);
+  };
+
+  const handleSearch = (e) => {
+    const newSearch = e.target.value;
+    setSearch(newSearch);
+    fetchAllProducts(limit, page, newSearch);
   };
 
   return (
-    <div className="w-[100%]">
+    <div className="w-full">
       <PagePath2
         title="Product List"
         showSearch={true}
-        searchTerm={searchTerm}
-        handleSearchTerm={handleSearchTerm}
+        searchTerm={search}
+        handleSearchTerm={handleSearch}
         addButtonLink="/products/addProduct"
-        addButtonText="Add "
+        addButtonText="Add"
+      />
+      {/* Delete Confirmation Dialog */}
+      <ConfirmationDialog
+        isOpen={showDeleteDialog}
+        onClose={() => setShowDeleteDialog(false)}
+        onConfirm={confirmDelete}
+        title={`Are you sure you want to delete ${selectedProduct?.productName}?`}
+        confirmText="Delete"
+      />
+      <ProductConfirmationDialog
+        isOpen={showQuantityDialog}
+        onClose={closeQuantityDialog}
+        onConfirm={async (quantity) => {
+          if (quantityAction === "add") {
+            await addProductQuantityById(quantityProduct?.id, {
+              quantity: quantity,
+            });
+          } else if (quantityAction === "remove") {
+            if (quantity > quantityProduct?.availableProductQuantity) {
+              toast.error("Cannot remove more than available quantity!");
+              return;
+            }
+            await removeProductQuantityById(quantityProduct?.id, {
+              quantity: quantity,
+            });
+          }
+
+          fetchAllProducts(limit, page, search);
+          closeQuantityDialog();
+        }}
+        title={
+          quantityAction === "add"
+            ? `Add Product Quantity`
+            : `Remove Product Quantity`
+        }
+        confirmText={quantityAction === "add" ? "Add" : "Remove"}
+        cancelText="Cancel"
+        confirmColor="#FF6584"
+        totalAvailableQuantity={quantityProduct?.availableProductQuantity || 0}
+        branchQuantity={quantityProduct?.branchQuantity || 0}
+        operation={quantityAction}
       />
 
-      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
-          <table className="w-full min-h-screen rounded-md overflow-hidden">
+      {/* Product List Table */}
+      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full">
+        <div className="w-full max-h-[500px] overflow-auto scrollbar-hide">
+          <table className="w-full rounded-md overflow-hidden">
             <thead className="bg-[#FF6584] text-white">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="p-4">Image</th>
                 <th className="p-4">Product Name</th>
                 <th className="p-4">Available Product Quantity</th>
                 <th className="p-4">Action</th>
@@ -105,34 +147,44 @@ const ProductList = () => {
             <tbody>
               {allProducts?.products?.map((product, index) => (
                 <tr
-                  className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   key={product.id}
+                  className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                 >
-                  <td className="p-4 text-center">0{index + 1}</td>
+                  <td className="p-4 text-center">
+                    {index + 1 + (page - 1) * limit}
+                  </td>
                   <td className="py-4">
-                    <div className="flex justify-center items-center gap-4 ">
-                      <img
-                        src={product.image}
-                        alt={product.productName}
-                        className="w-16 h-16 rounded"
-                      />
-                    </div>
+                    <td className="py-4 text-center">
+                      <div className="flex items-center gap-4">
+                        <img
+                          src={product?.image}
+                          alt={product?.name}
+                          className="w-12 h-12 rounded-full object-cover"
+                        />
+                        <span>{product?.productName}</span>
+                      </div>
+                    </td>
                   </td>
 
-                  <td className="p-4 text-center">{product.productName}</td>
                   <td className="p-4">
-                    <div className="flex gap-2 justify-center">
+                    <div className="flex gap-2 justify-center items-center">
                       {product.availableProductQuantity}
-                      <p className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
+                      <p
+                        className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]"
+                        onClick={() => handleQuantityClick(product, "add")}
+                      >
                         +Add
                       </p>
-                      <p className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
-                        -remove
+                      <p
+                        className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]"
+                        onClick={() => handleQuantityClick(product, "remove")}
+                      >
+                        -Remove
                       </p>
                     </div>
                   </td>
-                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
-                    <Link to="/products/assignBranch">
+                  <td className="p-4 flex justify-center gap-3">
+                    <Link to={`/products/assignBranch/${product.id}`}>
                       <p className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         Assign to Branch
                       </p>
@@ -142,12 +194,15 @@ const ProductList = () => {
                         <VscEye />
                       </button>
                     </Link>
-                    <Link to="/products/editProduct">
+                    <Link to={`/products/editProduct`}>
                       <button className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         <FaEdit />
                       </button>
                     </Link>
-                    <button className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
+                    <button
+                      className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]"
+                      onClick={() => handleDeleteClick(product)}
+                    >
                       <FiTrash2 size={18} />
                     </button>
                   </td>
@@ -156,39 +211,27 @@ const ProductList = () => {
             </tbody>
           </table>
         </div>
-        <div className="flex justify-between items-center text-xl text-gray-700 mt-10 ">
-          <span>
-            Showing{" "}
-            {Math.min((page - 1) * rowsPerPage + 1, filteredRows.length)} to{" "}
-            {Math.min(page * rowsPerPage, filteredRows.length)} of{" "}
-            {filteredRows.length} entries
-          </span>
-          <div className="flex flex-wrap gap-2 text-[#FF6584] text-lg">
-            <button
-              onClick={() => handlePageChange(page - 1)}
-              disabled={page === 1}
-              className="px-4 py-2 border border-[#FF6584] rounded-lg"
-            >
-              Previous
-            </button>
-            {[...Array(totalPages)].map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => handlePageChange(idx + 1)}
-                className={`p-2 border rounded-lg ${
-                  page === idx + 1 ? "bg-[#FF6584] text-white" : ""
-                } w-[40px]`}
-              >
-                {idx + 1}
-              </button>
-            ))}
-            <button
-              onClick={() => handlePageChange(page + 1)}
-              disabled={page === totalPages}
-              className="px-4 py-2 border border-[#FF6584] rounded-lg"
-            >
-              Next
-            </button>
+
+        {/* Pagination */}
+        <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
+          <p className="whitespace-nowrap">
+            {allProducts?.currentPage && allProducts?.totalProducts ? (
+              <>
+                Showing {(page - 1) * limit + 1} to{" "}
+                {Math.min(page * limit, allProducts.totalProducts)} of{" "}
+                {allProducts.totalProducts} Entries
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={allProducts?.currentPage}
+              totalPage={allProducts?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
         </div>
       </div>

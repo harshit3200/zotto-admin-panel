@@ -6,8 +6,10 @@ import LeftArrow from "../../../assets/LeftArrow.svg";
 import useProduct from "../../../hooks/product/useProduct";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import PagePath from "../../../components/PagePath";
 
 const AddProduct = () => {
+  const [imageInputs, setImageInputs] = useState([null]);
   const formik = useFormik({
     initialValues: {
       brand: "",
@@ -17,8 +19,8 @@ const AddProduct = () => {
       size: "",
       price: "",
       quantityInEachPack: "",
-      image: null,
-      availableProductQuantity: 150,
+      availableProductQuantity: "",
+      image: [],
     },
     validationSchema: Yup.object({
       brand: Yup.string().required("Brand is required"),
@@ -39,10 +41,17 @@ const AddProduct = () => {
     onSubmit: (values) => {
       const formData = new FormData();
       Object.entries(values).forEach(([key, value]) => {
-        formData.append(key, value);
+        if (Array.isArray(value)) {
+          value.forEach((file) => {
+            if (file) {
+              formData.append("image", file);
+            }
+          });
+        } else {
+          formData.append(key, value);
+        }
       });
       createProduct(formData);
-
       console.log(values);
     },
   });
@@ -59,23 +68,32 @@ const AddProduct = () => {
     fetchAllSizes();
   }, []);
 
+  const handleAddImageInput = () => {
+    setImageInputs([...imageInputs, null]);
+    formik.setFieldValue("images", [...formik.values.images, null]);
+  };
+
+  const handleImageChange = (index, event) => {
+    const file = event.currentTarget.files[0];
+    if (file) {
+      const newImageInputs = [...imageInputs];
+      newImageInputs[index] = file;
+      setImageInputs(newImageInputs);
+
+      const newFormikImages = [...formik.values.image];
+      newFormikImages[index] = file;
+      formik.setFieldValue("image", newFormikImages);
+    }
+  };
+
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <Link to="/products">
-          <img
-            src={LeftArrow}
-            alt=""
-            className="size-10 font-bold cursor-pointer"
-          />
-        </Link>
-        <h1 className="text-3xl my-4 font-[500]">Add Product</h1>
-      </div>
+      <PagePath text="Add Product" path="/products" />
       <form onSubmit={formik.handleSubmit}>
         <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
           {/* First row */}
           <div className="px-6">
-            <h2 className="font-medium mx-6 mb-1 text-lg capitalize">
+            <h2 className="font-medium  mb-1 text-lg capitalize">
               Select Brand
             </h2>
             <div className="border w-full rounded-md border-zinc-200 bg-white">
@@ -162,9 +180,7 @@ const AddProduct = () => {
           </div>
           {/* Size Select */}
           <div className="px-6">
-            <h2 className="font-medium mx-6 mb-1 text-lg capitalize">
-              Select Size
-            </h2>
+            <h2 className="font-medium mb-1 text-lg capitalize">Select Size</h2>
             <div className="border w-full rounded-md border-zinc-200 bg-white">
               <button
                 type="button"
@@ -230,23 +246,25 @@ const AddProduct = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-11  px-6">
-            <div className="flex flex-col gap-2 w-full">
-              <h2 className="font-medium text-lg capitalize">Upload Image</h2>
+          <div className="flex flex-col justify-start gap-2 w-full px-6">
+            <h2 className="font-medium text-lg capitalize">Upload Images</h2>
+            {imageInputs.map((image, index) => (
               <input
-                name="image"
+                key={index}
                 type="file"
-                onChange={(event) => {
-                  formik.setFieldValue("image", event.currentTarget.files[0]);
-                }}
+                onChange={(event) => handleImageChange(index, event)}
                 className="px-4 py-5 placeholder-gray-600 border border-gray-400 rounded-sm w-full"
               />
-              {formik.errors.image && (
-                <p className="text-red-500 text-sm">{formik.errors.image}</p>
-              )}
-            </div>
-            <p className="text-[#FF6584]">+ Add more Images</p>
+            ))}
+            <button
+              type="button"
+              onClick={handleAddImageInput}
+              className="text-[#FF6584] mt-2 self-start"
+            >
+              + Add more Images
+            </button>
           </div>
+
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
             <div className="flex flex-col gap-2 w-full">
               <h2 className="font-medium text-lg capitalize">

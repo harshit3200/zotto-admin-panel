@@ -33,49 +33,58 @@ const Pagination = ({
 
   const handlePageClick = (pageNumber) => {
     onPageChange(pageNumber);
+    setPageInput(pageNumber);
   };
 
   return (
-    <div className="flex items-center justify-center bg-white p-2 gap-2 rounded-lg shadow-md mt-6 w-[500px] h-[50px]">
+    <div className="flex items-center justify-center bg-white p-2 gap-1 rounded-lg shadow-md mt-6 w-[500px] h-[50px]">
       {/* Previous Button */}
-      <button className="bg-[#C02727] text-white w-[30px] h-[30px] flex items-center justify-center rounded-lg hover:bg-red-700"
+      <button
+        className="bg-white text-[#ff6584] border border-[#ff6584] font-light w-[100px] h-[30px] flex items-center justify-center rounded-lg hover:bg-[#ff6584] hover:text-white "
         onClick={handlePrevClick}
         disabled={currentPage === 1}
       >
-        <IoIosArrowBack size={16} />
+        {/* <IoIosArrowBack size={16} /> */}
+        previous
       </button>
 
       {/* Page Numbers */}
       <div className="flex space-x-6 mx-4">
-        {[1, 2, "...", 9, 10].map((page, index) => (
+        {/* {[1, 2, "...", 9, 10].map((page, index) => (
           <button
             key={index}
             className={`w-[30px] h-[30px] flex items-center justify-center rounded-lg text-sm font-medium ${
-              page === 1 ? "bg-white text-[#C02727]" : "bg-[#C02727] text-white"
+              page === 1 ? "bg-white text-[#ff6584]" : "bg-[#ff6584] text-white"
             } hover:bg-red-700 hover:text-white`}
           >
             {page}
           </button>
-        ))}
+        ))} */}
         {Array.from({ length: totalPage }, (_, index) => index + 1).map(
           (page) => (
             <button
               key={page}
               className={`w-[30px] h-[30px] flex items-center justify-center rounded-lg text-sm font-medium 
-                ${page === currentPage ? "bg-white text-[#C02727]" : "bg-[#C02727] text-white"
-                } hover:bg-red-700 hover:text-white`}
+                ${
+                  page === currentPage
+                    ? "bg-white text-[#ff6584]"
+                    : "bg-[#ff6584] text-white"
+                } hover:bg-[#ff6584] hover:text-white`}
               onClick={() => handlePageClick(page)}
             >
               {page}
             </button>
-          ))}
+          )
+        )}
       </div>
       {/* Next Button */}
-      <button className="bg-[#C02727] text-white w-[30px] h-[30px] flex items-center justify-center rounded-lg hover:bg-red-700"
+      <button
+        className="bg-white text-[#ff6584] border border-[#ff6584] font-light w-[100px] h-[30px] flex items-center justify-center rounded-lg hover:bg-[#ff6584] hover:text-white "
         onClick={handleNextClick}
         disabled={currentPage === totalPage}
       >
-        <IoIosArrowForward size={16} />
+        {/* <IoIosArrowForward size={16} /> */}
+        Next
       </button>
     </div>
   );
