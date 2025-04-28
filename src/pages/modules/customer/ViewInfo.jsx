@@ -1,15 +1,12 @@
 import React, { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
+import { useParams } from "react-router-dom";
 import useCustomer from "../../../hooks/customer/useCustomer";
 import profileImg from "../../../assets/profileImg.png";
-import PagePath2 from "../../../components/PagePath2";
+
 
 const ViewInfo = () => {
-  const { fetchCustomerDetails, customerDetails, resetCustomer } =
-    useCustomer();
+  const { fetchCustomerDetails, customerDetails } = useCustomer();
   const { id } = useParams();
-  const navigate = useNavigate();
 
   useEffect(() => {
     fetchCustomerDetails(id);
@@ -20,19 +17,7 @@ const ViewInfo = () => {
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <button onClick={() => resetCustomer()}>
-          <img
-            onClick={() => {
-              navigate("/customers");
-            }}
-            src={LeftArrow}
-            alt=""
-            className="size-8  font-bold cursor-pointer"
-          />
-        </button>
-        <h1 className="text-2xl my-4 font-[500]">View Customer Info</h1>
-      </div>
+      <PagePath text="Customer View Info" path={"/customers"} />
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-2 py-4 flex flex-col gap-6">
         {/* First row */}
         <div className="flex flex-wrap items-center justify-between gap-8 px-6">

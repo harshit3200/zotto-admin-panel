@@ -1,13 +1,12 @@
 import React, { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
+import { useParams } from "react-router-dom";
 import productImg from "../../../assets/product.png";
 import useOrder from "../../../hooks/order/useOrder";
+import PagePath from "../../../components/PagePath";
 
 const ViewOrderDetails = () => {
-  const { fetchOrderDetails, orderDetails, resetOrder } = useOrder();
+  const { fetchOrderDetails, orderDetails } = useOrder();
   const { id } = useParams();
-  const navigate = useNavigate();
 
   useEffect(() => {
     fetchOrderDetails(id);
@@ -18,19 +17,10 @@ const ViewOrderDetails = () => {
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4 py-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <button onClick={() => resetOrder()}>
-          <img
-            onClick={() => {
-              navigate("/order");
-            }}
-            src={LeftArrow}
-            alt=""
-            className="size-10 font-bold cursor-pointer"
-          />
-        </button>
-        <h1 className="text-3xl my-4 font-[500]">View Order Details</h1>
-      </div>
+      <PagePath  
+      text="Order View" 
+      path={"/Order"}       
+      />
 
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
         {/* img */}
