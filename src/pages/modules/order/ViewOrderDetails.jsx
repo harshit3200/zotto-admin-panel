@@ -6,11 +6,11 @@ import useOrder from "../../../hooks/order/useOrder";
 
 const ViewOrderDetails = () => {
   const { fetchOrderDetails, orderDetails, resetOrder } = useOrder();
-  const { orderId } = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchOrderDetails(orderId);
+    fetchOrderDetails(id);
   }, []);
 
   const orderData = orderDetails?.data;
@@ -87,7 +87,7 @@ const ViewOrderDetails = () => {
           <div className="gap-7 flex my-14">
             <h2 className="font-medium text-2xl capitalize">Product Name:</h2>
             <p className="text-md flex items-center font-[400] ">
-              {orderData?.name}
+              {orderData?.ProductName}
             </p>
           </div>
           <div className="gap-7 flex my-14">

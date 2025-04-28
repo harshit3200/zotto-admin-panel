@@ -22,37 +22,36 @@ const Order = () => {
 
   useEffect(() => {
     fetchBranchNames();
-    fetchOrders(limit, page, selectedBranch, search, sortOrder); 
+    fetchOrders(limit, page, selectedBranch, search, sortOrder);
   }, [limit, page, selectedBranch, search, sortOrder]);
 
-  
   const onPageChange = (data) => {
     setPage(data);
-    fetchOrders(limit, data, selectedBranch, search, sortOrder); 
+    fetchOrders(limit, data, selectedBranch, search, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchOrders(data, page, selectedBranch, search, sortOrder); 
+    fetchOrders(data, page, selectedBranch, search, sortOrder);
   };
 
   const handleSearch = (e) => {
     const rawDate = e.target.value;
     const formattedDate = rawDate
-      ? new Date(rawDate).toLocaleDateString("en-GB") 
+      ? new Date(rawDate).toLocaleDateString("en-GB")
       : "";
     setSearch(formattedDate);
     fetchOrders(limit, page, selectedBranch, formattedDate, sortOrder);
   };
-  
+
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
     setIsOpen(false);
-    fetchOrders(limit, page, selectedBranch, search, sortOrder); 
+    fetchOrders(limit, page, selectedBranch, search, sortOrder);
   };
   const handleSort = () => {
     const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
     setSortOrder(newSortOrder);
-    fetchOrders(limit, page, selectedBranch, search, newSortOrder); 
+    fetchOrders(limit, page, selectedBranch, search, newSortOrder);
   };
 
   return (
@@ -113,14 +112,20 @@ const Order = () => {
                 <th className="h-[80px] p-2 text-lg">Sr. No.</th>
                 <th className="p-2 text-lg ">
                   <span className="flex items-center gap-2">
-                    Date <LuArrowUpDown  className="ml-2 cursor-pointer"
-                      onClick={handleSort} />
+                    Date
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </span>
                 </th>
                 <th className="p-2 break-words text-lg ">
                   <span className="flex  justify-center items-center gap-2">
                     Order ID
-                    <LuArrowUpDown />
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </span>
                 </th>
                 <th className="p-2 break-words text-lg">Order Status</th>
@@ -136,7 +141,7 @@ const Order = () => {
                   } text-gray-500 font-semibold h-[80px]`}
                 >
                   <td className="py-4 px-2 max-md:text-xs break-words">
-                  {(orders?.currentPage - 1) * limit + (index + 1)}
+                    {(orders?.currentPage - 1) * limit + (index + 1)}
                   </td>
                   <td className="py-4 px-2 text-start break-words w-[10vw] max-md:text-xs">
                     {row.orderDate}
@@ -161,7 +166,7 @@ const Order = () => {
                     <div className="flex gap-2 justify-center flex-wrap items-center">
                       <button
                         onClick={() => {
-                          navigate(`/order/viewOrder/${row.orderId}`);
+                          navigate(`/order/viewOrder/${row.id}`);
                         }}
                         className="text-red-500 cursor-pointer hover:text-red-700"
                       >
@@ -176,7 +181,7 @@ const Order = () => {
         </div>
 
         <div className="px-4 py-4 flex items-center justify-between">
-        <p className="whitespace-nowrap">
+          <p className="whitespace-nowrap">
             {orders?.currentPage && orders?.total ? (
               <>
                 Showing {(orders?.currentPage - 1) * limit + 1} to{" "}
