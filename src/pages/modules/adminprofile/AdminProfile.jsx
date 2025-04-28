@@ -7,6 +7,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import PagePath from "../../../components/PagePath";
 
 const validationSchema = Yup.object({
   fullName: Yup.string().required("First name is required"),
@@ -127,287 +128,293 @@ const AdminProfile = () => {
   };
 
   return (
-    <div className="grid gap-6 p-6 bg-[#FFFFFF]">
-      <Navigator to="/dashboard" title="Admin Profile" />
-      <form onSubmit={formik.handleSubmit}>
-        <div className="w-full grid gap-6 p-6">
-          {/* Profile Image */}
-          <div className="relative w-[150px] h-[150px]">
-            <img
-              src={profileImage}
-              alt="Admin"
-              className="w-full h-full rounded-full border-4 border-[#FF6584] object-cover"
-            />
+    <div className="grid gap-2 p-3 ">
+      {/* <Navigator to="/dashboard" /> */}
+      <div>
+        <PagePath text="Admin Profile" path="/dashboard" />
+      </div>
+      <div className=" bg-[#FFFFFF]">
+        <form onSubmit={formik.handleSubmit}>
+          <div className="w-full grid gap-6 p-6">
+            {/* Profile Image */}
+            <div className="relative w-[150px] h-[150px]">
+              <img
+                src={profileImage}
+                alt="Admin"
+                className="w-full h-full rounded-full border-4 border-[#FF6584] object-cover"
+              />
 
-            <div className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4">
-              <div
-                className="w-10 h-10 bg-[#FF6584] rounded-full flex items-center justify-center shadow-lg cursor-pointer"
-                onClick={triggerFileInput}
-              >
-                <img src={Editicon} alt="Edit" className="w-5 h-5" />
+              <div className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4">
+                <div
+                  className="w-10 h-10 bg-[#FF6584] rounded-full flex items-center justify-center shadow-lg cursor-pointer"
+                  onClick={triggerFileInput}
+                >
+                  <img src={Editicon} alt="Edit" className="w-5 h-5" />
+                </div>
               </div>
+              <input
+                id="profileImage"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageUpload}
+              />
             </div>
-            <input
-              id="profileImage"
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleImageUpload}
-            />
-          </div>
 
-          {/* Info */}
-          <dl className=" w-full flex items-center gap-2 rounded">
-            <dt className="w-1/8 text-xl font-medium font-poppins ">
-              Full Name:
-            </dt>
-            <dd className="w-2/3 p-4 text-base font-normal font-poppins">
-              <input
-                type="text"
-                name="fullName"
-                className="w-full  p-2 rounded-md outline-none hover:border-1"
-                value={formik.values.fullName}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.fullName && formik.errors.fullName ? (
-                <div className="text-red-500">{formik.errors.fullName}</div>
-              ) : null}
-            </dd>
-          </dl>
-
-          <dl className="w-full flex items-center gap-2 rounded">
-            <dt className="w-1/8 text-xl font-medium font-poppins">
-              Email ID:
-            </dt>
-            <dd className="w-2/3 p-4 text-base font-normal font-poppins">
-              <input
-                type="email"
-                name="email"
-                className="w-full p-2 rounded-md outline-none hover:border-1"
-                value={formik.values.email}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.email && formik.errors.email ? (
-                <div className="text-red-500">{formik.errors.email}</div>
-              ) : null}
-            </dd>
-          </dl>
-
-          {/* Password Section */}
-          <div className="flex justify-between items-center">
-            <dl className="w-full flex items-center gap-2 rounded w-full">
-              <dt className="w-1/8 text-xl font-medium font-poppins">
-                Password:
+            {/* Info */}
+            <dl className=" w-full flex items-center gap-2 rounded">
+              <dt className="w-1/8 text-xl font-medium font-poppins ">
+                Full Name:
               </dt>
               <dd className="w-2/3 p-4 text-base font-normal font-poppins">
                 <input
-                  type="password"
-                  name="password"
-                  className="w-full p-2 rounded-md outline-none"
-                  value={adminProfile?.password}
-                  //
-                  disabled
+                  type="text"
+                  name="fullName"
+                  className="w-full  p-2 rounded-md outline-none hover:border-1"
+                  value={formik.values.fullName}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                 />
+                {formik.touched.fullName && formik.errors.fullName ? (
+                  <div className="text-red-500">{formik.errors.fullName}</div>
+                ) : null}
               </dd>
             </dl>
+
+            <dl className="w-full flex items-center gap-2 rounded">
+              <dt className="w-1/8 text-xl font-medium font-poppins">
+                Email ID:
+              </dt>
+              <dd className="w-2/3 p-4 text-base font-normal font-poppins">
+                <input
+                  type="email"
+                  name="email"
+                  className="w-full p-2 rounded-md outline-none hover:border-1"
+                  value={formik.values.email}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                {formik.touched.email && formik.errors.email ? (
+                  <div className="text-red-500">{formik.errors.email}</div>
+                ) : null}
+              </dd>
+            </dl>
+
+            {/* Password Section */}
+            <div className="flex justify-between items-center">
+              <dl className="w-full flex items-center gap-2 rounded w-full">
+                <dt className="w-1/8 text-xl font-medium font-poppins">
+                  Password:
+                </dt>
+                <dd className="w-2/3 p-4 text-base font-normal font-poppins">
+                  <input
+                    type="password"
+                    name="password"
+                    className="w-full p-2 rounded-md outline-none"
+                    value={adminProfile?.password}
+                    //
+                    disabled
+                  />
+                </dd>
+              </dl>
+              <button
+                type="button"
+                className="text-base h-10 font-medium w-[200px] p-2 rounded-lg border border-[#FF6584] text-[#FF6584] cursor-pointer"
+                onClick={openPasswordModal}
+              >
+                Change Password
+              </button>
+            </div>
+
+            {/* Update Profile Button */}
             <button
-              type="button"
-              className="text-base h-10 font-medium w-[200px] p-2 rounded-lg border border-[#FF6584] text-[#FF6584] cursor-pointer"
-              onClick={openPasswordModal}
+              type="submit"
+              className="text-base h-10 font-medium w-48 p-2 rounded-lg bg-[#FF6584] text-[#FFFFFF] cursor-pointer"
             >
-              Change Password
+              Update Profile
             </button>
-          </div>
 
-          {/* Update Profile Button */}
-          <button
-            type="submit"
-            className="text-base h-10 font-medium w-48 p-2 rounded-lg bg-[#FF6584] text-[#FFFFFF] cursor-pointer"
-          >
-            Update Profile
-          </button>
+            {/* Password Change Modal */}
+            {isPasswordModalOpen && (
+              <div className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50">
+                <div className="bg-white border grid gap-14 py-12 px-6 rounded-3xl shadow-xl">
+                  <h2 className="text-2xl font-semibold text-[#262626]">
+                    Change Password
+                  </h2>
 
-          {/* Password Change Modal */}
-          {isPasswordModalOpen && (
-            <div className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50">
-              <div className="bg-white border grid gap-14 py-12 px-6 rounded-3xl shadow-xl">
-                <h2 className="text-2xl font-semibold text-[#262626]">
-                  Change Password
-                </h2>
-
-                <div className="grid gap-4">
-                  <div className="">
-                    <label className="block text-lg font-medium">
-                      New Password
-                    </label>
-                    <input
-                      type="password"
-                      name="newPassword"
-                      value={formik.values.newPassword}
-                      onChange={(e) =>
-                        formik.setFieldValue("newPassword", e.target.value)
-                      }
-                      className="w-full border rounded p-2"
-                      placeholder="Enter New Password"
-                    />
-                    <button
-                      type="button"
-                      className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400"
-                      onClick={() => setShowNewPassword(!showNewPassword)}
-                    >
-                      {showNewPassword ? (
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                          ></path>
-                        </svg>
-                      ) : (
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                          ></path>
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                          ></path>
-                        </svg>
-                      )}
-                    </button>
-                    {formik.touched.newPassword && formik.errors.newPassword ? (
-                      <div
-                        className="text-red-500"
-                        style={{
-                          color: "red",
-                          fontSize: "14px",
-                          marginTop: "5px",
-                        }}
+                  <div className="grid gap-4">
+                    <div className="">
+                      <label className="block text-lg font-medium">
+                        New Password
+                      </label>
+                      <input
+                        type="password"
+                        name="newPassword"
+                        value={formik.values.newPassword}
+                        onChange={(e) =>
+                          formik.setFieldValue("newPassword", e.target.value)
+                        }
+                        className="w-full border rounded p-2"
+                        placeholder="Enter New Password"
+                      />
+                      <button
+                        type="button"
+                        className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400"
+                        onClick={() => setShowNewPassword(!showNewPassword)}
                       >
-                        {formik.errors.newPassword}
-                      </div>
-                    ) : null}
+                        {showNewPassword ? (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                            ></path>
+                          </svg>
+                        ) : (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            ></path>
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            ></path>
+                          </svg>
+                        )}
+                      </button>
+                      {formik.touched.newPassword &&
+                      formik.errors.newPassword ? (
+                        <div
+                          className="text-red-500"
+                          style={{
+                            color: "red",
+                            fontSize: "14px",
+                            marginTop: "5px",
+                          }}
+                        >
+                          {formik.errors.newPassword}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    <div className="">
+                      <label className="block text-lg font-medium">
+                        Confirm Password
+                      </label>
+                      <input
+                        type="password"
+                        name="confirmNewPassword"
+                        value={formik.values.confirmNewPassword}
+                        onChange={(e) =>
+                          formik.setFieldValue(
+                            "confirmNewPassword",
+                            e.target.value
+                          )
+                        }
+                        className="w-full border rounded p-2"
+                        placeholder="Enter Confirm Password"
+                      />
+                      <button
+                        type="button"
+                        className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400"
+                        onClick={() =>
+                          setShowConfirmPassword(!showConfirmPassword)
+                        }
+                      >
+                        {showConfirmPassword ? (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                            ></path>
+                          </svg>
+                        ) : (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            ></path>
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            ></path>
+                          </svg>
+                        )}
+                      </button>
+                      {formik.touched.confirmNewPassword &&
+                      formik.errors.confirmNewPassword ? (
+                        <div
+                          className="text-red-500"
+                          style={{
+                            color: "red",
+                            fontSize: "14px",
+                            marginTop: "5px",
+                          }}
+                        >
+                          {formik.errors.confirmNewPassword}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
 
-                  <div className="">
-                    <label className="block text-lg font-medium">
-                      Confirm Password
-                    </label>
-                    <input
-                      type="password"
-                      name="confirmNewPassword"
-                      value={formik.values.confirmNewPassword}
-                      onChange={(e) =>
-                        formik.setFieldValue(
-                          "confirmNewPassword",
-                          e.target.value
-                        )
-                      }
-                      className="w-full border rounded p-2"
-                      placeholder="Enter Confirm Password"
-                    />
+                  <div className="flex gap-8">
                     <button
                       type="button"
-                      className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400"
-                      onClick={() =>
-                        setShowConfirmPassword(!showConfirmPassword)
-                      }
+                      className="w-48 p-2 text-[#FF6584] rounded-lg border border-[#FF6584]"
+                      onClick={closePasswordModal}
                     >
-                      {showConfirmPassword ? (
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                          ></path>
-                        </svg>
-                      ) : (
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                          ></path>
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                          ></path>
-                        </svg>
-                      )}
+                      Cancel
                     </button>
-                    {formik.touched.confirmNewPassword &&
-                    formik.errors.confirmNewPassword ? (
-                      <div
-                        className="text-red-500"
-                        style={{
-                          color: "red",
-                          fontSize: "14px",
-                          marginTop: "5px",
-                        }}
-                      >
-                        {formik.errors.confirmNewPassword}
-                      </div>
-                    ) : null}
+                    <button
+                      type="button"
+                      className="w-48 p-2 rounded-lg bg-[#FF6584] text-[#FFFFFF]"
+                      onClick={handleSavePassword}
+                    >
+                      Save
+                    </button>
                   </div>
-                </div>
-
-                <div className="flex gap-8">
-                  <button
-                    type="button"
-                    className="w-48 p-2 text-[#FF6584] rounded-lg border border-[#FF6584]"
-                    onClick={closePasswordModal}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    className="w-48 p-2 rounded-lg bg-[#FF6584] text-[#FFFFFF]"
-                    onClick={handleSavePassword}
-                  >
-                    Save
-                  </button>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      </form>
+            )}
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
