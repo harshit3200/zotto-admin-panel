@@ -9,6 +9,7 @@ import banneronerFour from "../../../assets/banner-img-four.png";
 import useBanner from "../../../hooks/banner/useBanner";
 import Pagination from "../../../components/Pagination";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
+import PagePath from "../../../components/PagePath";
 
 const customersData = [
   { id: 1, name: "Banner No.1", image: banneroner },
@@ -32,10 +33,12 @@ const Banner = () => {
 
   const onPageChange = (data) => {
     setPage(data);
+    fetchbanners(limit, data);
   };
 
   const onItemsPerPageChange = (data) => {
     setLimit(data);
+    fetchbanners(data, page);
   };
 
   const handleDeleteOrder = (banner) => {
@@ -57,86 +60,95 @@ const Banner = () => {
 
   return (
     <>
-      <div className="flex justify-between p-6 bg-white shadow-xs rounded-sm items-center">
+      {/* <div className="flex justify-between p-6 bg-white shadow-xs rounded-sm items-center">
         <h2 className="text-xl font-semibold">Banner List</h2>
         <Link to="/banner/aadbannerlist">
           <button className="bg-[#FF6584] text-white px-4 py-2 rounded flex items-center gap-2 hover:bg-red-600">
             <FaPlus /> Add New Banner
           </button>
         </Link>
-      </div>
+      </div> */}
+      <PagePath text="Banner list" />
 
       <div className="bg-white p-6 min-h-auto rounded-lg shadow-md mt-2">
         <div className="w-full max-h-[500px] overflow-y-auto scrollbar-hide">
           <table className="w-full rounded-md overflow-hidden">
             <thead className="bg-[#FF6584] text-white">
               <tr>
-                <th className="p-4">SL. No.</th>
+                <th className="p-4">Sr. No.</th>
                 <th className="p-4">Banner No.</th>
                 <th className="p-4">Banner Image</th>
                 <th className="p-4">Action</th>
               </tr>
             </thead>
             <tbody>
-              {banner?.banners?.map((banner, index) => (
-                <tr key={banner._id} className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]">
-                  <td className="p-4 text-center">{(page - 1) * limit + index + 1}</td>
-                  <td className="p-4 text-center">{banner.bannerNo}</td>
-                  <td className="p-4 text-center">
-                  <td className="p-4 text-center">
-  <img
-    src={banner.images && banner.images.length > 0 ? banner.images[0] : banner.image}
-    alt={banner.bannerNo}
-    className="h-16 w-auto mx-auto"
-  />
-</td>
+           {banner?.banners?.map((item, index) => (
+    <tr
+      key={item._id}
+      className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] items-center"
+    >
+      {/* Displaying the Sr. No. */}
+      <td className="p-4 text-center">{(page - 1) * limit + index + 1}</td>
 
-                  </td>
-                  <td className="p-4 flex gap-3 justify-center items-center">
-                    <Link to={`/banner/editbannerlist/${banner._id}`}>
-                      <button className="text-red-500 hover:text-red-700 cursor-pointer">
-                        <FiEdit size={20} />
-                      </button>
-                    </Link>
-                    {/* Agar delete chahiye to ye button uncomment kar lena */}
-                    {/* 
-                    <button
-                      onClick={() => handleDeleteOrder(banner)}
-                      className="text-red-500 hover:text-red-700 cursor-pointer"
-                    >
-                      <FiTrash2 size={20} />
-                    </button> 
-                    */}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+      {/* Displaying the Banner No. */}
+      <td className="p-4 text-center">{item.bannerNo}</td>
+
+      {/* Displaying the Banner Image */}
+      <td className="p-4 text-center">
+        <img
+          src={
+            item.images && item.images.length > 0
+              ? item.images[0] // Display first image if available
+              : item.image // Fallback to single image
+          }
+          alt={`Banner ${index + 1}`} // Accessibility improvement
+          className="h-16 w-auto mx-auto"
+        />
+      </td>
+
+      {/* Action Buttons (Edit/Delete) */}
+      <td className="p-4 flex gap-3 justify-center items-center">
+        <Link to={`/banner/editbannerlist/${item._id}`}>
+          <button className="text-red-500 hover:text-red-700 cursor-pointer">
+            <FiEdit size={20} />
+          </button>
+        </Link>
+        {/* Uncomment below code if delete button is needed */}
+        {/* 
+        <button
+          onClick={() => handleDeleteOrder(item)}
+          className="text-red-500 hover:text-red-700 cursor-pointer"
+        >
+          <FiTrash2 size={20} />
+        </button> 
+        */}
+      </td>
+    </tr>
+  ))}
+</tbody>
           </table>
         </div>
 
         {/* Pagination Section */}
-        <div className="px-4 py-4 flex items-center justify-between">
-          <div className="text-sm text-gray-600">
-            Showing {(page - 1) * limit + 1} to {(page - 1) * limit + (banner?.banners?.length || 0)} of {banner?.total || 0} Entries
-          </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => page > 1 && setPage(page - 1)}
-              disabled={page === 1}
-              className={`px-6 py-2 border rounded ${page === 1 ? 'cursor-not-allowed opacity-50' : 'hover:bg-gray-50 text-[#FF6584]'}`}
-            >
-              Previous
-            </button>
-            <button className="px-4 py-2 bg-[#FF6584] text-white rounded">
-              {page}
-            </button>
-            <button
-              onClick={() => (page * limit) < (banner?.total || 0) && setPage(page + 1)}
-              disabled={(page * limit) >= (banner?.total || 0)}
-              className={`px-6 py-2 border rounded ${ (page * limit) >= (banner?.total || 0) ? 'cursor-not-allowed opacity-50' : 'hover:bg-gray-50 text-[#FF6584]'}`}
-            >
-              Next
-            </button>
+        <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
+          <p className="whitespace-nowrap">
+            {banner?.currentPage && banner?.totalBanners ? (
+              <>
+                Showing {(banner?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(banner?.currentPage * limit, banner?.totalBanners)} of{" "}
+                {banner?.totalBanners} Entries
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={banner?.currentPage}
+              totalPage={banner?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
         </div>
       </div>
