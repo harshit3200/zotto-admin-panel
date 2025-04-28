@@ -106,6 +106,10 @@ const useBanner = () => {
         }
     };
 
+    const resetBannerdetails =()=>{
+        setBannerById(null)
+    } 
+
     return {
        
         banner,
@@ -114,7 +118,8 @@ const useBanner = () => {
         addBanner,
         fetchBannerById,
         updateBannerById,
-        fetchBannerDelete
+        fetchBannerDelete,
+        resetBannerdetails
     };
 };
 
