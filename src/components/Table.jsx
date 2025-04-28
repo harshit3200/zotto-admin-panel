@@ -1,6 +1,16 @@
 import { Typography } from "@material-tailwind/react";
 
-const Table = ({ columns, rows, renderRow, tableClass = "", headerRowClass = "", thClass = "", thTypoClass= "",  rowClass = "", }) => {
+const Table = ({
+  columns,
+
+  rows,
+  renderRow,
+  tableClass = "",
+  headerRowClass = "",
+  thClass = "",
+  thTypoClass = "",
+  rowClass = ""
+}) => {
   return (
     <div className="w-full overflow-x-auto">
       <table className={`w-full min-w-max table-auto ${tableClass}`}>
@@ -8,7 +18,9 @@ const Table = ({ columns, rows, renderRow, tableClass = "", headerRowClass = "",
           <tr className={`${headerRowClass}`}>
             {columns.map((col, i) => (
               <th key={i} className={`${thClass}`}>
-                <Typography className={`${thTypoClass} font-poppins font-medium`}>
+                <Typography
+                  className={`${thTypoClass} font-poppins font-medium`}
+                >
                   {col}
                 </Typography>
               </th>
@@ -25,7 +37,6 @@ const Table = ({ columns, rows, renderRow, tableClass = "", headerRowClass = "",
       </table>
     </div>
   );
-}
-
+};
 
 export default Table;
