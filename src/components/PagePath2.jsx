@@ -24,7 +24,7 @@ const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch , showAddBu
 
       {showAddButton && (
         <Link to={addButtonLink}>
-          <button className="bg-[#FF6584] text-white px-6 py-1 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-red-600 my-4 lg:my-0">
+          <button className="bg-[#FF6584] text-white px-6 py-1 rounded flex justify-center min-w-40 items-center gap-2 cursor-pointer my-4 lg:my-0">
             <FaPlus /> {addButtonText}
           </button>
         </Link>
