@@ -15,7 +15,7 @@ const EditCustomerTestimonial = () => {
   const { loading, fetchTestimonialById, testimonialDetails, updateTestimonial,
      testimonialStatus, status, resetTestimonial } = UseTestimonial();
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedfile, setSelectedFile] = useState(testimonialDetails?.image[0]);
+  const [selectedfile, setSelectedFile] = useState(testimonialDetails?.image[0] || "");
   const [previewUrls, setPreviewUrls] = useState({  image: null  });
 
   useEffect(() => {
