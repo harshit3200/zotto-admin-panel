@@ -11,6 +11,7 @@ import profileImg from "../../../assets/profileImg.png";
 import { LuArrowUpDown } from "react-icons/lu";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import Pagination from "../../../components/Pagination";
+import PagePath2 from "../../../components/PagePath2";
 
 const CustomerList = () => {
   const { fetchCustomers, customers, deleteCustomer } = useCustomer();
@@ -72,7 +73,7 @@ const CustomerList = () => {
   const handleSort = () => {
     const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
     setSortOrder(newSortOrder);
-    fetchCustomers(limit, page, search, selectedBranch, newSortOrder); 
+    fetchCustomers(limit, page, search, selectedBranch, newSortOrder);
   };
 
   return (
@@ -84,21 +85,12 @@ const CustomerList = () => {
         title={`Are you sure you want to delete ${selectedCustomer?.fullName}?`}
         confirmText="Delete"
       />
-      <div className="flex flex-col lg:flex-row p-4 bg-white shadow rounded-sm items-center pb-4 mb-4">
-        <h2 className="text-xl font-semibold">Customer List</h2>
-        <div className="flex justify-between items-center ml-6 my-4">
-          <div className="flex gap-2 items-center">
-            <label className="font-medium">Search:</label>
-            <input
-              type="text"
-              placeholder="Customer name"
-              className="border p-2 rounded focus:outline-none focus:ring focus:ring-blue-300"
-              value={search}
-              onChange={handleSearch}
-            />
-          </div>
-        </div>
-      </div>
+      <PagePath2
+        title="Customer List"
+        showSearch={true}
+        searchTerm={search}
+        handleSearchTerm={handleSearch}
+      />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
         <h1 className="ml-1">Select Branch</h1>
         <div className="mx-auto mt-6 border rounded-md border-gray-200 bg-white">
