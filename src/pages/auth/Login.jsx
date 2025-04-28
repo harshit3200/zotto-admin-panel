@@ -23,10 +23,10 @@ export default function Login() {
 
   const handleAdminSubmit = async (values) => {
     try {
-      console.log("Submitting with values:", values);
+      // console.log("Submitting with values:", values);
       const sanitizedEmail = validator.trim(values.email);
       const sanitizedPassword = validator.trim(values.password);
-      console.log("Email:" + sanitizedEmail + "Password:" + sanitizedPassword);
+      // console.log("Email:" + sanitizedEmail + "Password:" + sanitizedPassword);
       const isSuccess = await adminLogin(sanitizedEmail, sanitizedPassword);
       console.log("isSuccess", isSuccess);
       if (isSuccess) {

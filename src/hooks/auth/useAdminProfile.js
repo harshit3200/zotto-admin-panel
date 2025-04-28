@@ -19,7 +19,7 @@ const useAdminProfile = () => {
         url: `${conf.apiBaseUrl}superAdmin/get-admin-profile/${id}`,
       });
       if (res) {
-        setAdminProfile(res?.admin);
+        setAdminProfile(res?.profile);
         setLoading(false);
       }
     } catch (error) {
@@ -45,7 +45,7 @@ const useAdminProfile = () => {
     } catch (error) {
       console.error("Error updating admin profile:", error);
       const errorMessage =
-        error.response?.data?.error || "An unexpected error occurred";
+        error.response?.data?.message || "An unexpected error occurred";
       toast.error(errorMessage);
       setLoading(false);
       return false;

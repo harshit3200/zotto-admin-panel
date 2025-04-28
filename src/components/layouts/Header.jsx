@@ -16,6 +16,9 @@ const Header = () => {
   const imageRef = useRef(null);
   const setAdminInfo = useSetRecoilState(adminAuthState);
   const setUserInfo = useSetRecoilState(adminAuthState);
+  const admin = sessionStorage.getItem("superAdminName");
+  console.log("Admin:", admin);
+  const profileImage = sessionStorage.getItem("superAdminProfile");
   // const {resetAdmin} = useLogin()
   // const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
 
@@ -90,6 +93,7 @@ const Header = () => {
             // ref={imageRef}
             // src={adminProfile.url}
             // src={adminProfile?.url || userIcon}
+            src={profileImage}
             alt="User"
             className="w-10 h-10 rounded-full border border-gray-300 cursor-pointer"
             onClick={() => {
@@ -102,7 +106,7 @@ const Header = () => {
 
         <div className="px-4 cursor-pointer" ref={dropdownRef}>
           <div className="flex" onClick={() => setIsOpen(!isOpen)}>
-            <span className="text-black text-sm font-medium">Admin</span>
+            <span className="text-black text-sm font-medium">{admin}</span>
             {/* <span className="text-black text-sm font-medium">{adminProfile.firstName} {adminProfile?.lastName}</span> */}
             <RiArrowDropDownLine
               className={`text-2xl ${isOpen ? " " : "invisible"} `}
