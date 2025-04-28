@@ -3,8 +3,7 @@ import useFetch from "../useFetch";
 import { useRecoilState } from "recoil";
 import conf from "../../config/index";
 import { toast } from "react-toastify";
-import {orderAtom, orderDetailsAtom} from "../../state/orderState/orderState";
-
+import { orderAtom, orderDetailsAtom } from "../../state/orderState/orderState";
 
 const useOrder = () => {
   const [fetchData] = useFetch();
@@ -12,14 +11,15 @@ const useOrder = () => {
   const [orders, setOrders] = useRecoilState(orderAtom);
   const [orderDetails, setOrderDetails] = useRecoilState(orderDetailsAtom);
 
-
-  const fetchOrders = async (limit, page, search) => {
+  const fetchOrders = async (limit, page, branch,search,sortOrder) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
         limit: limit,
         page: page,
-        searchTitle: search,
+        branchName: branch,
+        search: search,
+        sortOrder: sortOrder,
       });
       const res = await fetchData({
         method: "GET",
@@ -35,33 +35,33 @@ const useOrder = () => {
     }
   };
 
-    const fetchOrderDetails = async (id) => {
-        setLoading(true);
-        try {
-        const res = await fetchData({
-            method: "GET",
-            url: `${conf.apiBaseUrl}order/getOrderById/${id}`,
-        });
-        if (res) {
-            setOrderDetails(res);
-            setLoading(false);
-        }
-        } catch (error) {
-        console.error("Error fetching order details:", error);
+  const fetchOrderDetails = async (id) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}order/getOrderById/${id}`,
+      });
+      if (res) {
+        setOrderDetails(res);
         setLoading(false);
-        }
-    };
-    const resetOrder = () => {
-      setOrderDetails(null)
+      }
+    } catch (error) {
+      console.error("Error fetching order details:", error);
+      setLoading(false);
     }
+  };
+  const resetOrder = () => {
+    setOrderDetails(null);
+  };
 
-    return{
-        fetchOrders,
-        fetchOrderDetails,
-        resetOrder,
-        orders,
-        orderDetails,
-        loading,
-    };
+  return {
+    fetchOrders,
+    fetchOrderDetails,
+    resetOrder,
+    orders,
+    orderDetails,
+    loading,
+  };
 };
 export default useOrder;
