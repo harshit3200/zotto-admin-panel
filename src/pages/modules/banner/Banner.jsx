@@ -32,10 +32,12 @@ const Banner = () => {
 
   const onPageChange = (data) => {
     setPage(data);
+    fetchbanners(limit, data);
   };
 
   const onItemsPerPageChange = (data) => {
     setLimit(data);
+    fetchbanners(data, page);
   };
 
   const handleDeleteOrder = (banner) => {
@@ -115,28 +117,28 @@ const Banner = () => {
         </div>
 
         {/* Pagination Section */}
-        <div className="px-4 py-4 flex items-center justify-between">
-          <div className="text-sm text-gray-600">
-            Showing {(page - 1) * limit + 1} to {(page - 1) * limit + (banner?.banners?.length || 0)} of {banner?.total || 0} Entries
-          </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => page > 1 && setPage(page - 1)}
-              disabled={page === 1}
-              className={`px-6 py-2 border rounded ${page === 1 ? 'cursor-not-allowed opacity-50' : 'hover:bg-gray-50 text-[#FF6584]'}`}
-            >
-              Previous
-            </button>
-            <button className="px-4 py-2 bg-[#FF6584] text-white rounded">
-              {page}
-            </button>
-            <button
-              onClick={() => (page * limit) < (banner?.total || 0) && setPage(page + 1)}
-              disabled={(page * limit) >= (banner?.total || 0)}
-              className={`px-6 py-2 border rounded ${ (page * limit) >= (banner?.total || 0) ? 'cursor-not-allowed opacity-50' : 'hover:bg-gray-50 text-[#FF6584]'}`}
-            >
-              Next
-            </button>
+        <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
+          <p className="whitespace-nowrap">
+            {banner?.currentPage && banner?.totalBanners ? (
+              <>
+                Showing {(banner?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(
+                  banner?.currentPage * limit,
+                  banner?.totalBanners
+                )}{" "}
+                of {banner?.totalBanners} Entries
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={banner?.currentPage}
+              totalPage={banner?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
         </div>
       </div>

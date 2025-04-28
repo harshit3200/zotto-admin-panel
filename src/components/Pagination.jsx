@@ -47,7 +47,7 @@ const Pagination = ({
 
       {/* Page Numbers */}
       <div className="flex space-x-6 mx-4">
-        {[1, 2, "...", 9, 10].map((page, index) => (
+        {/* {[1, 2, "...", 9, 10].map((page, index) => (
           <button
             key={index}
             className={`w-[30px] h-[30px] flex items-center justify-center rounded-lg text-sm font-medium ${
@@ -56,7 +56,7 @@ const Pagination = ({
           >
             {page}
           </button>
-        ))}
+        ))} */}
         {Array.from({ length: totalPage }, (_, index) => index + 1).map(
           (page) => (
             <button
