@@ -19,30 +19,31 @@ const CustomerList = () => {
 
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [limit, setLimit] = useState(2);
+  const [limit, setLimit] = useState(10);
 
   const [isOpen, setIsOpen] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [selectedBranch, setSelectedBranch] = useState("Select Branch");
+  const [selectedBranch, setSelectedBranch] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
 
   useEffect(() => {
+    fetchCustomers(limit, page, search, selectedBranch, sortOrder);
     fetchBranchNames();
-    fetchCustomers(limit, page, search);
-  }, [limit, page, search]);
-console.log("branchNameDetails", branchNameDetails);
+  }, [limit, page, search, selectedBranch, sortOrder]);
+
   const onPageChange = (data) => {
     setPage(data);
-    fetchCustomers(limit, data, search);
+    fetchCustomers(limit, data, search, selectedBranch, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchCustomers(data, page, search);
+    fetchCustomers(data, page, search, selectedBranch, sortOrder);
   };
   const handleSearch = (e) => {
     const newSearch = e.target.value;
     setSearch(newSearch);
-    fetchCustomers(limit, page, search);
+    fetchCustomers(limit, page, newSearch, selectedBranch, sortOrder);
   };
 
   const handleDeleteClick = (customer) => {
@@ -65,7 +66,13 @@ console.log("branchNameDetails", branchNameDetails);
 
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
-    setIsOpen(false); 
+    setIsOpen(false);
+    fetchCustomers(limit, page, search, sortOrder);
+  };
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchCustomers(limit, page, search, selectedBranch, newSortOrder); 
   };
 
   return (
@@ -133,7 +140,11 @@ console.log("branchNameDetails", branchNameDetails);
                 <th className="p-4 ">SR.No</th>
                 <th className="p-4 text-left w-[20%]">
                   <div className="flex items-center">
-                    Full Name <LuArrowUpDown className="ml-2" />
+                    Full Name{" "}
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </div>
                 </th>
                 <th className="p-4 ">Phone Number</th>
