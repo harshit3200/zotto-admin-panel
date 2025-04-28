@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute.jsx";
+// import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
 import Login from "../pages/auth/Login.jsx";
 import Customerlist from "../pages/modules/customer/CustomerList.jsx";
@@ -30,7 +30,7 @@ import ViewOrderDetails from "../pages/modules/order/ViewOrderDetails.jsx";
 
 // banner import
 import Banner from "../pages/modules/banner/Banner.jsx";
-import AddBanner from "../pages/modules/banner/AddBanner.jsx";
+import AddBanner from "../pages/modules/banner/AddBannerList.jsx";
 import EditBannerList from "../pages/modules/banner/EditBannerList.jsx";
 
 // send notification import
@@ -62,7 +62,6 @@ const PublicRoute = () => {
       <Route path="/forgetpassword" element={<ForgetPassword />} />
       <Route path="/otpverification" element={<OtpVerification />} />
       <Route path="/resetpassword" element={<ResetPassword />} />
-
       {/* <Route element={<ProtectedRoute />} /> */}
       <Route element={<ProtectedRoute />}>
         {/* User Management  */}
@@ -288,7 +287,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/banner/editbannerlist"
+          path="/banner/editbannerlist/:id"
           element={
             <Layout>
               <EditBannerList />
