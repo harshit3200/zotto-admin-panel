@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import useCustomer from "../../../hooks/customer/useCustomer";
 import profileImg from "../../../assets/profileImg.png";
+import PagePath2 from "../../../components/PagePath2";
 
 const ViewInfo = () => {
   const { fetchCustomerDetails, customerDetails, resetCustomer } =

@@ -14,6 +14,7 @@ const EditCustomerInfo = () => {
     updateCustomer,
     fetchCustomerGender,
     customerGender,
+    resetCustomer
   } = useCustomer();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -96,12 +97,13 @@ const EditCustomerInfo = () => {
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4">
       <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <img
+        <button onClick ={() =>resetCustomer()}> <img
           onClick={() => navigate("/customers")}
           src={LeftArrow}
           alt="Back"
           className="size-8 font-bold cursor-pointer"
-        />
+        /></button>
+       
         <h1 className="text-2xl my-4 font-[500]">Edit Customer Info</h1>
       </div>
       <form
