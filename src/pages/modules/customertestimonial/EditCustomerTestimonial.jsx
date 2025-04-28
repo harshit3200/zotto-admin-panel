@@ -12,9 +12,10 @@ import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 const EditCustomerTestimonial = () => {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { loading, fetchTestimonialById, testimonialDetails, updateTestimonial, testimonialStatus, status } = UseTestimonial();
+  const { loading, fetchTestimonialById, testimonialDetails, updateTestimonial,
+     testimonialStatus, status, resetTestimonial } = UseTestimonial();
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedfile, setSelectedFile] = useState(testimonialDetails.image[0]);
+  const [selectedfile, setSelectedFile] = useState(testimonialDetails?.image[0] || "");
   const [previewUrls, setPreviewUrls] = useState({  image: null  });
 
   useEffect(() => {
@@ -67,9 +68,6 @@ const EditCustomerTestimonial = () => {
             onSubmit: formHandleSubmit
         });
 
-console.log(formik.values.name,testimonialDetails.name);
-
-
   const handleFileChange = (e) => {
     console.log(e.target.files[0]);
     const file = e.target.files[0];
@@ -96,14 +94,16 @@ const handleSelect = (state) => {
     <div className="">
       {/* Header */}
       <div className="p-4 bg-white shadow-xs rounded-sm  items-center mb-3 flex gap-2 py-3">
-        <button className="">
+        
           <Link to="/customer-testimonial">
+          <button onClick={() => resetTestimonial()}>
             <IoArrowBackCircleOutline
               className="mr-2 cursor-pointer"
               size={36}
             />
+            </button>
           </Link>
-        </button>
+
         <p className="lg:text-2xl md:text-xl text-sm font-semibold">
           Edit Customer Testimonial
         </p>
@@ -173,13 +173,14 @@ const handleSelect = (state) => {
             <label className="block font-medium lg:text-xl md:text-xl text-sm mb-2">
               Feed Back
             </label>
-            <input
+            <textarea
               type="text"
               id="feedback"
               placeholder="Enter Feeback"
              {...formik.getFieldProps("feedback")}
               className="w-full p-4 border lg:text-lg md:text-lg text-sm border-gray-300 rounded"
-            />
+            >
+            </textarea>
             {formik.touched.feedback && formik.errors.feedback && (
               <span className="text-red-400 text-sm">{formik?.errors?.feedback}</span>
             )}

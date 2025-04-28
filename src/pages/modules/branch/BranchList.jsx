@@ -2,49 +2,51 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Table from "../../../components/Table";
 import { Eye, Edit, Trash2 } from "lucide-react";
+import useAllBranch from "../../../hooks/Branch/useAllBranch";
 
 const branchColumns = [
   "Sr.No",
   "Branch Name",
   "Branch Manager Name",
   "Service Pincode",
-  "Action",
+  "Action"
 ];
 
-const brancheRows = [
-  {
-    id: "01",
-    name: "Supply Wing",
-    manager: "Wade Warren",
-    pincode: "39495, 21548",
-  },
-  {
-    id: "02",
-    name: "Supply Wing",
-    manager: "Wade Warren",
-    pincode: "39495, 21548",
-  },
-  { id: "03", name: "Supply Wing", manager: "Wade Warren", pincode: "39495" },
-  {
-    id: "04",
-    name: "Supply Wing",
-    manager: "Wade Warren",
-    pincode: "39495, 21548",
-  },
-  { id: "05", name: "Supply Wing", manager: "Wade Warren", pincode: "39495" },
-];
+// const brancheRows = [
+//   {
+//     id: "01",
+//     name: "Supply Wing",
+//     manager: "Wade Warren",
+//     pincode: "39495, 21548"
+//   },
+//   {
+//     id: "02",
+//     name: "Supply Wing",
+//     manager: "Wade Warren",
+//     pincode: "39495, 21548"
+//   },
+//   { id: "03", name: "Supply Wing", manager: "Wade Warren", pincode: "39495" },
+//   {
+//     id: "04",
+//     name: "Supply Wing",
+//     manager: "Wade Warren",
+//     pincode: "39495, 21548"
+//   },
+//   { id: "05", name: "Supply Wing", manager: "Wade Warren", pincode: "39495" }
+// ];
 
 const BranchList = () => {
   const navigate = useNavigate();
 
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
+  const { branches, loading, error } = useAllBranch();
 
-  const rowsPerPage = 5;
+  const rowsPerPage = 8;
 
   // Search filter
-  const filteredRows = brancheRows.filter((row) =>
-    row.name.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredRows = branches.filter((row) =>
+    row.branchName.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   // Pagination logic
@@ -106,12 +108,57 @@ const BranchList = () => {
           thClass="p-4"
           thTypoClass="text-xl font-medium text-center"
           rowClass="text-base font-normal"
+          renderRow={(row) => {
+            const index =
+              branches.findIndex((branch) => branch.id === row.id) + 1;
+            return (
+              <>
+                <td className="p-4 text-[#262626] text-base">{index}</td>
+                <td className="p-4 text-[#262626] text-base">
+                  {row.branchName}
+                </td>
+                <td className="p-4 text-[#262626] text-base">
+                  {row.branchManagerName}
+                </td>
+                <td className="p-4 text-[#262626] text-base">
+                  {row.servicePinCode}
+                </td>
+                <td className="bg-blue-gray-50/50">
+                  <div className="flex justify-center items-center gap-3 text-pink-500">
+                    <Eye
+                      onClick={() => navigate("/branch/viewbranchinfo")}
+                      className="w-5 h-5 cursor-pointer"
+                    />
+                    <Edit
+                      onClick={() => navigate("/branch/editbranchinfo")}
+                      className="w-5 h-5 cursor-pointer"
+                    />
+                    <Trash2 className="w-5 h-5 cursor-pointer" />
+                  </div>
+                </td>
+              </>
+            );
+          }}
+        />
+
+        {/* <Table
+          columns={branchColumns}
+          rows={paginatedRows}
+          tableClass="text-center"
+          headerRowClass="bg-[#FF6584] text-[#FFFFFF]"
+          thClass="p-4"
+          thTypoClass="text-xl font-medium text-center"
+          rowClass="text-base font-normal"
           renderRow={(row) => (
             <>
               <td className="p-4 text-[#262626] text-base">{row.id}</td>
-              <td className="p-4 text-[#262626] text-base">{row.name}</td>
-              <td className="p-4 text-[#262626] text-base">{row.manager}</td>
-              <td className="p-4 text-[#262626] text-base">{row.pincode}</td>
+              <td className="p-4 text-[#262626] text-base">{row.branchName}</td>
+              <td className="p-4 text-[#262626] text-base">
+                {row.branchManagerName}
+              </td>
+              <td className="p-4 text-[#262626] text-base">
+                {row.servicePinCode}
+              </td>
               <td className="bg-blue-gray-50/50">
                 <div className="flex justify-center items-center gap-3 text-pink-500">
                   <Eye
@@ -127,7 +174,7 @@ const BranchList = () => {
               </td>
             </>
           )}
-        />
+        /> */}
       </div>
 
       {/* Pagination */}

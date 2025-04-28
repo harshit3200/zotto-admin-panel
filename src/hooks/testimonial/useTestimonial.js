@@ -32,17 +32,22 @@ const UseNotification = () => {
         }
     };
 
-    const fetchTestimonial = async() => {
+    const fetchTestimonial = async(limit, page, search) => {
         setLoading(true);
         try{
+            const params = new URLSearchParams({
+                limit: limit,
+                page: page,
+                search: search,
+              });
             const res = await fetchData({
                 method: "GET",
-                url: `${conf.apiBaseUrl}testimonial/getAllTestimonials`,
+                url: `${conf.apiBaseUrl}testimonial/getAllTestimonials?${params}`,
             });
             if(res.success){
                 setLoading(false);
                 toast.success(res.message);
-                setTestimonial(res.data);
+                setTestimonial(res);
             }
         }catch(err){
             toast.error(err.message);
@@ -127,9 +132,13 @@ const UseNotification = () => {
         }
     };
 
+    const resetTestimonial = () => {
+        setTestimonialDetails(null)
+      }
+
   return {
     fetchTestimonial, fetchTestimonialById, addTestimonial, updateTestimonial, testimonialStatus, loading,
-    testimonial, testimonialDetails, status, deleteTestimonial
+    testimonial, testimonialDetails, status, deleteTestimonial, resetTestimonial
   }
 }
 

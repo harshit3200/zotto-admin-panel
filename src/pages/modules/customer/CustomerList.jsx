@@ -11,6 +11,7 @@ import profileImg from "../../../assets/profileImg.png";
 import { LuArrowUpDown } from "react-icons/lu";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import Pagination from "../../../components/Pagination";
+import PagePath2 from "../../../components/PagePath2";
 
 const CustomerList = () => {
   const { fetchCustomers, customers, deleteCustomer } = useCustomer();
@@ -24,25 +25,26 @@ const CustomerList = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [selectedBranch, setSelectedBranch] = useState("Select Branch");
+  const [selectedBranch, setSelectedBranch] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
 
   useEffect(() => {
+    fetchCustomers(limit, page, search, selectedBranch, sortOrder);
     fetchBranchNames();
-    fetchCustomers(limit, page, search);
-  }, [limit, page, search]);
+  }, [limit, page, search, selectedBranch, sortOrder]);
 
   const onPageChange = (data) => {
     setPage(data);
-    fetchCustomers(limit, data, search);
+    fetchCustomers(limit, data, search, selectedBranch, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchCustomers(data, page, search);
+    fetchCustomers(data, page, search, selectedBranch, sortOrder);
   };
   const handleSearch = (e) => {
     const newSearch = e.target.value;
     setSearch(newSearch);
-    fetchCustomers(limit, page, search);
+    fetchCustomers(limit, page, newSearch, selectedBranch, sortOrder);
   };
 
   const handleDeleteClick = (customer) => {
@@ -65,7 +67,13 @@ const CustomerList = () => {
 
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
-    setIsOpen(false); 
+    setIsOpen(false);
+    fetchCustomers(limit, page, search, sortOrder);
+  };
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchCustomers(limit, page, search, selectedBranch, newSortOrder);
   };
 
   return (
@@ -77,21 +85,12 @@ const CustomerList = () => {
         title={`Are you sure you want to delete ${selectedCustomer?.fullName}?`}
         confirmText="Delete"
       />
-      <div className="flex flex-col lg:flex-row p-4 bg-white shadow rounded-sm items-center pb-4 mb-4">
-        <h2 className="text-xl font-semibold">Customer List</h2>
-        <div className="flex justify-between items-center ml-6 my-4">
-          <div className="flex gap-2 items-center">
-            <label className="font-medium">Search:</label>
-            <input
-              type="text"
-              placeholder="Customer name"
-              className="border p-2 rounded focus:outline-none focus:ring focus:ring-blue-300"
-              value={search}
-              onChange={handleSearch}
-            />
-          </div>
-        </div>
-      </div>
+      <PagePath2
+        title="Customer List"
+        showSearch={true}
+        searchTerm={search}
+        handleSearchTerm={handleSearch}
+      />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
         <h1 className="ml-1">Select Branch</h1>
         <div className="mx-auto mt-6 border rounded-md border-gray-200 bg-white">
@@ -133,7 +132,11 @@ const CustomerList = () => {
                 <th className="p-4 ">SR.No</th>
                 <th className="p-4 text-left w-[20%]">
                   <div className="flex items-center">
-                    Full Name <LuArrowUpDown className="ml-2" />
+                    Full Name{" "}
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </div>
                 </th>
                 <th className="p-4 ">Phone Number</th>

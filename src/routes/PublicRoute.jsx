@@ -30,7 +30,7 @@ import ViewOrderDetails from "../pages/modules/order/ViewOrderDetails.jsx";
 
 // banner import
 import Banner from "../pages/modules/banner/Banner.jsx";
-import AddBanner from "../pages/modules/banner/AddBanner.jsx";
+import AddBanner from "../pages/modules/banner/AddBannerList.jsx";
 import EditBannerList from "../pages/modules/banner/EditBannerList.jsx";
 
 // send notification import
@@ -62,7 +62,6 @@ const PublicRoute = () => {
       <Route path="/forgetpassword" element={<ForgetPassword />} />
       <Route path="/otpverification" element={<OtpVerification />} />
       <Route path="/resetpassword" element={<ResetPassword />} />
-
       {/* <Route element={<ProtectedRoute />} /> */}
       <Route element={<ProtectedRoute />}>
         {/* User Management  */}
@@ -102,6 +101,23 @@ const PublicRoute = () => {
           }
         />
 
+        {/* order routes*/}
+        <Route
+          path="/order"
+          element={
+            <Layout>
+              <Order />
+            </Layout>
+          }
+        />
+        <Route
+          path="/order/viewOrder/:id"
+          element={
+            <Layout>
+              <ViewOrderDetails />
+            </Layout>
+          }
+        />
         {/* order routes*/}
         <Route
           path="/order"
@@ -309,7 +325,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/banner/editbannerlist"
+          path="/banner/editbannerlist/:id"
           element={
             <Layout>
               <EditBannerList />
