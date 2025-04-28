@@ -53,6 +53,9 @@ import AboutUs from "../pages/modules/setting/AboutUs.jsx";
 import CustomerTestimonial from "../pages/modules/customertestimonial/CustomerTestimonial.jsx";
 import AddCustomerTestimonial from "../pages/modules/customertestimonial/AddCustomerTestimonial.jsx";
 import EditCustomerTestimonial from "../pages/modules/customertestimonial/EditCustomerTestimonial.jsx";
+
+import ProductConfirmationDialog from "../utils/deleteConfirmationDialog.jsx";
+
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 

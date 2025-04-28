@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import Table from "../../../components/Table";
 import { Eye, Edit, Trash2 } from "lucide-react";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
+import { useRecoilState } from "recoil";
+import { branchByIdAtom } from "../../../state/branches/branchesState";
+import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 
 const branchColumns = [
   "Sr.No",
@@ -40,7 +43,10 @@ const BranchList = () => {
 
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
-  const { branches, loading, error } = useAllBranch();
+  const { branches, SearchByBranch, deleteBranch, loading, error } =
+    useAllBranch();
+  const [branchById, setBrancheId] = useRecoilState(branchByIdAtom);
+  const [isDialogOpen, setDialogOpen] = useState(false);
 
   const rowsPerPage = 8;
 
@@ -111,6 +117,12 @@ const BranchList = () => {
           renderRow={(row) => {
             const index =
               branches.findIndex((branch) => branch.id === row.id) + 1;
+            const handleDelete = () => {
+              // Perform delete action here
+              deleteBranch(row.id);
+              setDialogOpen(false); // Close the dialog after confirming
+            };
+
             return (
               <>
                 <td className="p-4 text-[#262626] text-base">{index}</td>
@@ -133,7 +145,18 @@ const BranchList = () => {
                       onClick={() => navigate("/branch/editbranchinfo")}
                       className="w-5 h-5 cursor-pointer"
                     />
-                    <Trash2 className="w-5 h-5 cursor-pointer" />
+                    <Trash2
+                      onClick={() => setDialogOpen(true)}
+                      className="w-5 h-5 cursor-pointer"
+                    />
+                    <ConfirmationDialog
+                      isOpen={isDialogOpen}
+                      onClose={() => setDialogOpen(false)} // Close dialog when clicking cancel or backdrop
+                      onConfirm={handleDelete} // Handle confirmation (delete action)
+                      title="Are you sure you want to delete this branch?"
+                      confirmText="Delete"
+                      cancelText="Cancel"
+                    />
                   </div>
                 </td>
               </>

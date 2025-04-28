@@ -120,6 +120,7 @@ function useAllBranch() {
       });
       if (res) {
         setBranches(res?.branches || []);
+
         console.log("Branches:", res?.branches);
         console.log("branches length:", res?.branches?.length);
       }
@@ -143,6 +144,7 @@ function useAllBranch() {
         method: "POST",
         url: `https://womens-care-be.onrender.com/api/branch/createBranch`,
         data: {
+          id: data.newBranch?._id,
           branchName: data.branchName,
           branchManagerName: data.branchManagerName,
           email: data.email,
@@ -187,6 +189,7 @@ function useAllBranch() {
       });
       if (res) {
         console.log("Branch details:", res);
+        console.log("branchById", branchById);
         // Optionally: setBrancheId(res?.id || res?.data?.id);
       }
     } catch (error) {
@@ -197,7 +200,29 @@ function useAllBranch() {
     }
   };
 
-  return { branches, addBranch, SearchByBranch, loading, error };
+  const deleteBranch = async (id) => {
+    setLoading(true); // Start loading
+    try {
+      const res = await fetchData({
+        method: "DELETE",
+        url: `https://womens-care-be.onrender.com/api/branch/deleteBranch/${id}`
+      });
+      if (res) {
+        toast.success(res?.message || "Branch deleted successfully!");
+
+        // ✅ Refresh branches after deleting
+        await fetchBranches();
+      }
+    } catch (error) {
+      console.error("Error deleting branch:", error);
+      toast.error(error.response?.data?.message || "Failed to delete branch.");
+      setError(error);
+    } finally {
+      setLoading(false); // Stop loading
+    }
+  };
+
+  return { branches, addBranch, SearchByBranch, deleteBranch, loading, error };
 }
 
 export default useAllBranch;
