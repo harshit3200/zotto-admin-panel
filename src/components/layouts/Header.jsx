@@ -8,10 +8,12 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
 import useLogin from "../../hooks/auth/useLogin";
 import { useSetRecoilState } from "recoil";
+import NotificationPopUp from "../../pages/modules/notification/NotificationPopUp"
 
 const Header = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const [handleNotification, sethandleNotification] = useState(false)
   const dropdownRef = useRef(null);
   const imageRef = useRef(null);
   const setAdminInfo = useSetRecoilState(adminAuthState);
@@ -53,7 +55,7 @@ const Header = () => {
   // };
 
   return (
-    <div className="bg-white  p-4 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
+    <div className="bg-white  p-2 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
       {/* Left Section - Search Bar */}
       <div className="relative lg:w-96 w-[50%]">
         <div className="relative">
@@ -77,12 +79,14 @@ const Header = () => {
       <div className="flex items-center">
         {/* Notification Icon */}
         <FaRegBell
-          onClick={() => handleNavigation("/notification/all")}
+          // onClick={() => handleNavigation("/notification/all")}
+          onClick={()=>sethandleNotification(!handleNotification)}
           className="text-black cursor-pointer mr-6"
           size={20}
         />
+         {handleNotification && <NotificationPopUp Notifications={{sethandleNotification}} />}
         {/* Full-Height Divider */}
-        <div className="h-[54px] w-[1px] bg-gray-400"></div>
+        <div className="h-[38px] w-[1px] bg-gray-400"></div>
         {/* User Profile */}
         <div className="flex items-center gap-3 pl-6">
           <img
