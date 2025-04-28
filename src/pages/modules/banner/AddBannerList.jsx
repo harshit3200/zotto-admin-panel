@@ -17,7 +17,7 @@ const AddBannerList = () => {
       const reader = new FileReader();
       reader.onloadend = () => setImageUrl(reader.result);
       reader.readAsDataURL(file);
-      formik.setFieldValue("images", file); // Set the file in Formik
+      formik.setFieldValue("image", file); // Set the file in Formik
     }
   };
 
@@ -26,19 +26,22 @@ const AddBannerList = () => {
     initialValues: {
       title: "",
       description: "",
-      images: "",
+      image: "",
     },
-    validationSchema: Yup.object({
-      title: Yup.string().required("Title is required"),
-      description: Yup.string().required("Description is required"),
-      images: Yup.string().required("Image is required"),
-    }),
+    // validationSchema: Yup.object({
+    //   title: Yup.string().required("Title is required"),
+    //   description: Yup.string().required("Description is required"),
+    //   image: Yup.string().required("Image is required"),
+    // }),
     onSubmit: async (values) => {
+      console.log("form submit");
+      console.log(values.image);
       const formData = new FormData();
       formData.append("title", values.title);
       formData.append("description", values.description);
-      formData.append("images", values.images);
+      formData.append("image", values.image);
       await addBanner(formData);
+      console.log(formData);
       navigate("/banner"); // Redirect to the banner list
     },
   });
@@ -64,17 +67,17 @@ const AddBannerList = () => {
               Image
             </label>
             <input
-              id="images"
-              name="images"
+              id="image"
+              name="image"
               type="file"
               accept="image/*"
               onChange={handleFileChange}
               className={`border px-4 py-2 rounded-md focus:outline-none ${
-                formik.touched.images && formik.errors.images ? "border-red-500" : "border-gray-300"
+                formik.touched.image && formik.errors.image ? "border-red-500" : "border-gray-300"
               }`}
             />
-            {formik.touched.images && formik.errors.images && (
-              <p className="text-sm text-red-500 mt-1">{formik.errors.images}</p>
+            {formik.touched.image && formik.errors.image && (
+              <p className="text-sm text-red-500 mt-1">{formik.errors.image}</p>
             )}
           </div>
 
