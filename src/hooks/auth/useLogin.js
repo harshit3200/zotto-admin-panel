@@ -41,7 +41,7 @@ const useLogin = () => {
         sessionStorage.setItem("token", res?.token);
         sessionStorage.setItem("superAdminId", res?.id);
         sessionStorage.setItem("superAdminName", res?.fullName);
-        sessionStorage.setItem("superAdminProfile", res?.image);
+        sessionStorage.setItem("superAdminProfile", res?.profileImage);
         setUserInfo({
           isAuthenticated: true,
         });
