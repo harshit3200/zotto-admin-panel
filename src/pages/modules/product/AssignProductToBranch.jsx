@@ -20,7 +20,6 @@ const AssignProductToBranch = () => {
     getAvailableQuantityOfBranchById,
     getAvailableQuantityOfProductById,
   } = useProduct();
-
   // Second Branch dropdown (if needed separately)
   const [isBranchOpenSecond, setIsBranchOpenSecond] = useState(false);
   const [selectedBranchSecond, setSelectedBranchSecond] =
