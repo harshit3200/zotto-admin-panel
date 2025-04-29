@@ -8,13 +8,22 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
 import useLogin from "../../hooks/auth/useLogin";
 import { useSetRecoilState } from "recoil";
+import NotificationPopUp from "../../pages/modules/notification/NotificationPopUp"
+import useAdminProfile from "../../hooks/auth/useAdminProfile";
 
 const Header = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const [handleNotification, sethandleNotification] = useState(false)
   const dropdownRef = useRef(null);
   const imageRef = useRef(null);
   const setAdminInfo = useSetRecoilState(adminAuthState);
+  const setUserInfo = useSetRecoilState(adminAuthState);
+  const { adminProfile } = useAdminProfile();
+  console.log("Admin Profile:", adminProfile);
+  const admin = adminProfile?.fullName;
+  console.log("Admin:", admin);
+  const profileImage = adminProfile?.profileImage;
   // const {resetAdmin} = useLogin()
   // const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
 
@@ -45,15 +54,15 @@ const Header = () => {
     };
   }, [isOpen]);
 
-  //   const handleLogout = () => {
-  //     setAdminInfo({ isAuthenticated: false }); // Update state first
-  //     sessionStorage.clear(); // Clear session storage
-  //     resetAdmin()
-  //     navigate("/"); // Navigate afterward
-  // };
+  const handleLogout = () => {
+    sessionStorage.clear();
+    localStorage.clear();
+    setUserInfo({ isAuthenticated: false });
+    navigate("/");
+  };
 
   return (
-    <div className="bg-white  p-4 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
+    <div className="bg-white  p-2 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
       {/* Left Section - Search Bar */}
       <div className="relative lg:w-96 w-[50%]">
         <div className="relative">
@@ -77,18 +86,21 @@ const Header = () => {
       <div className="flex items-center">
         {/* Notification Icon */}
         <FaRegBell
-          onClick={() => handleNavigation("/notification/all")}
+          // onClick={() => handleNavigation("/notification/all")}
+          onClick={()=>sethandleNotification(!handleNotification)}
           className="text-black cursor-pointer mr-6"
           size={20}
         />
+         {handleNotification && <NotificationPopUp Notifications={{sethandleNotification}} />}
         {/* Full-Height Divider */}
-        <div className="h-[54px] w-[1px] bg-gray-400"></div>
+        <div className="h-[38px] w-[1px] bg-gray-400"></div>
         {/* User Profile */}
         <div className="flex items-center gap-3 pl-6">
           <img
             // ref={imageRef}
             // src={adminProfile.url}
             // src={adminProfile?.url || userIcon}
+            src={profileImage}
             alt="User"
             className="w-10 h-10 rounded-full border border-gray-300 cursor-pointer"
             onClick={() => {
@@ -101,7 +113,7 @@ const Header = () => {
 
         <div className="px-4 cursor-pointer" ref={dropdownRef}>
           <div className="flex" onClick={() => setIsOpen(!isOpen)}>
-            <span className="text-black text-sm font-medium">Admin</span>
+            <span className="text-black text-sm font-medium">{admin}</span>
             {/* <span className="text-black text-sm font-medium">{adminProfile.firstName} {adminProfile?.lastName}</span> */}
             <RiArrowDropDownLine
               className={`text-2xl ${isOpen ? " " : "invisible"} `}
