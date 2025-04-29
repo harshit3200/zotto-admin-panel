@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
 import useCustomer from "../../../hooks/customer/useCustomer";
+import useDashboard from "../../../hooks/dashboard/useDashboard";
 import profileImg from "../../../assets/profileImg.png";
 import { LuArrowUpDown } from "react-icons/lu";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
-// import Pagination from "../../../components/Pagination";
+import Pagination from "../../../components/Pagination";
+import PagePath2 from "../../../components/PagePath2";
 
 const CustomerList = () => {
   const { fetchCustomers, customers, deleteCustomer } = useCustomer();
+  const { fetchBranchNames, branchNameDetails } = useDashboard();
   const navigate = useNavigate();
 
   const [page, setPage] = useState(1);
@@ -22,31 +25,26 @@ const CustomerList = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [selectedBranch, setSelectedBranch] = useState("Select Branch");
-  const branches = [
-    "Supply Wing1 ",
-    "Supply Wing2",
-    "Supply Wing3",
-    "Supply Wing4",
-  ];
+  const [selectedBranch, setSelectedBranch] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
 
   useEffect(() => {
-    fetchCustomers(limit, page, search);
-  }, []);
-  console.log("customerList", customers);
+    fetchCustomers(limit, page, search, selectedBranch, sortOrder);
+    fetchBranchNames();
+  }, [limit, page, search, selectedBranch, sortOrder]);
 
   const onPageChange = (data) => {
     setPage(data);
-    fetchCustomers(data, limit, search);
+    fetchCustomers(limit, data, search, selectedBranch, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchCustomers(data, page, search);
+    fetchCustomers(data, page, search, selectedBranch, sortOrder);
   };
   const handleSearch = (e) => {
     const newSearch = e.target.value;
     setSearch(newSearch);
-    fetchCustomers(limit, page, search);
+    fetchCustomers(limit, page, newSearch, selectedBranch, sortOrder);
   };
 
   const handleDeleteClick = (customer) => {
@@ -69,11 +67,17 @@ const CustomerList = () => {
 
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
-    setIsOpen(false); // close accordion after selection
+    setIsOpen(false);
+    fetchCustomers(limit, page, search, sortOrder);
+  };
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchCustomers(limit, page, search, selectedBranch, newSortOrder);
   };
 
   return (
-    <div className="w-[100%]">
+    <div className="w-full">
       <ConfirmationDialog
         isOpen={showDeleteDialog}
         onClose={() => setShowDeleteDialog(false)}
@@ -81,27 +85,18 @@ const CustomerList = () => {
         title={`Are you sure you want to delete ${selectedCustomer?.fullName}?`}
         confirmText="Delete"
       />
-      <div className="flex lg:flex lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Customer List</h2>
-        <div className="flex justify-between items-center ml-6 my-4">
-          <div className="flex gap-2 items-center">
-            <label>Search:</label>
-            <input
-              type="text"
-              placeholder="Customer name"
-              className="border p-2 rounded"
-              value={search}
-              onChange={handleSearch}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
+      <PagePath2
+        title="Customer List"
+        showSearch={true}
+        searchTerm={search}
+        handleSearchTerm={handleSearch}
+      />
+      <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
         <h1 className="ml-1">Select Branch</h1>
-        <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
+        <div className="mx-auto mt-6 border rounded-md border-gray-200 bg-white">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
+            className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
           >
             {selectedBranch}
             <span className="text-lg">
@@ -115,13 +110,13 @@ const CustomerList = () => {
 
           {isOpen && (
             <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-              {branches.map((branch) => (
+              {branchNameDetails?.map((branch) => (
                 <p
-                  key={branch}
-                  className="hover:text-blue-600 cursor-pointer"
-                  onClick={() => handleSelect(branch)}
+                  key={branch._id}
+                  className="hover:text-pink-500 cursor-pointer"
+                  onClick={() => handleSelect(branch.branchName)}
                 >
-                  {branch}
+                  {branch.branchName}
                 </p>
               ))}
             </div>
@@ -129,20 +124,24 @@ const CustomerList = () => {
         </div>
       </div>
 
-      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full">
-        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
-          <table className="w-full min-h-screen rounded-md overflow-hidden">
+      <div className="bg-white  p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full">
+        <div className="w-full max-h-[500px] overflow-auto scrollbar-hide">
+          <table className="w-full rounded-md overflow-hidden border border-gray-200">
             <thead className="bg-[#FF6584] text-white">
               <tr>
-                <th className="p-4">SR.No</th>
-                <th className="p-4 w-[20%]">
-                  <div className="flex items-center pl-6">
-                    Full Name <LuArrowUpDown />
+                <th className="p-4 ">SR.No</th>
+                <th className="p-4 text-left w-[20%]">
+                  <div className="flex items-center">
+                    Full Name{" "}
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
                   </div>
                 </th>
-                <th className="p-4">PhoneNumber</th>
-                <th className="p-4">Full Address</th>
-                <th className="p-4">Action</th>
+                <th className="p-4 ">Phone Number</th>
+                <th className="p-4 ">Full Address</th>
+                <th className="p-4 ">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -153,10 +152,10 @@ const CustomerList = () => {
                     key={customer._id}
                   >
                     <td className="p-4 text-center">
-                      {(customers?.currentPage - 1) * 10 + (index + 1)}
+                      {(customers?.currentPage - 1) * limit + (index + 1)}
                     </td>
                     <td className="py-4 text-center">
-                      <div className="flex items-center gap-4 pl-4">
+                      <div className="flex items-center gap-4">
                         <img
                           src={customer?.image || profileImg}
                           alt={customer?.name}
@@ -169,12 +168,12 @@ const CustomerList = () => {
                     <td className="p-4 truncate max-w-xs text-center">
                       {customer?.fullAddress}
                     </td>
-                    <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
+                    <td className="p-4 flex justify-center items-center gap-3">
                       <button
                         onClick={() => {
                           navigate(`/customers/viewInfo/${customer._id}`);
                         }}
-                        className="text-red-500 cursor-pointer hover:text-red-700"
+                        className="text-red-500 hover:text-red-700"
                       >
                         <VscEye />
                       </button>
@@ -184,13 +183,13 @@ const CustomerList = () => {
                             `/customers/editCustomerInfo/${customer._id}`
                           );
                         }}
-                        className="text-red-500 cursor-pointer hover:text-red-700"
+                        className="text-red-500 hover:text-red-700"
                       >
                         <FaEdit />
                       </button>
                       <button
                         onClick={() => handleDeleteClick(customer)}
-                        className="text-red-500 cursor-pointer hover:text-red-700"
+                        className="text-red-500 hover:text-red-700"
                       >
                         <FiTrash2 size={18} />
                       </button>
@@ -200,62 +199,28 @@ const CustomerList = () => {
             </tbody>
           </table>
         </div>
-        <div className="flex justify-between items-center text-xl text-gray-700 mt-10">
-          <span>
-            Showing{" "}
-            {Math.min(
-              (page - 1) * limit + 1,
-              customers?.customers?.length || 0
-            )}{" "}
-            to {Math.min(page * limit, customers?.customers?.length || 0)} of{" "}
-            {customers?.customers?.length || 0} entries
-          </span>
-          <div className="flex items-center gap-4">
-            {/* Pagination Buttons */}
-            <div className="flex flex-wrap gap-2 text-[#FF6584] text-lg">
-              <button
-                onClick={() => onPageChange(page - 1)}
-                disabled={page === 1}
-                className={`px-4 py-2 border border-[#FF6584] rounded-lg ${
-                  page === 1 ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-                aria-label="Previous Page"
-              >
-                Previous
-              </button>
-              {[
-                ...Array(
-                  Math.ceil((customers?.customers?.length || 0) / limit)
-                ),
-              ].map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => onPageChange(idx + 1)}
-                  className={`p-2 border rounded-lg ${
-                    page === idx + 1 ? "bg-[#FF6584] text-white" : ""
-                  } w-[40px]`}
-                  aria-label={`Page ${idx + 1}`}
-                >
-                  {idx + 1}
-                </button>
-              ))}
-              <button
-                onClick={() => onPageChange(page + 1)}
-                disabled={
-                  page ===
-                  Math.ceil((customers?.customers?.length || 0) / limit)
-                }
-                className={`px-4 py-2 border border-[#FF6584] rounded-lg ${
-                  page ===
-                  Math.ceil((customers?.customers?.length || 0) / limit)
-                    ? "opacity-50 cursor-not-allowed"
-                    : ""
-                }`}
-                aria-label="Next Page"
-              >
-                Next
-              </button>
-            </div>
+        <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
+          <p className="whitespace-nowrap">
+            {customers?.currentPage && customers?.totalCustomers ? (
+              <>
+                Showing {(customers?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(
+                  customers?.currentPage * limit,
+                  customers?.totalCustomers
+                )}{" "}
+                of {customers?.totalCustomers} Entries
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={customers?.currentPage}
+              totalPage={customers?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
         </div>
       </div>

@@ -38,7 +38,7 @@ const useDashboard = () => {
         });
   
         if (res) {
-            setBranchDetails(res?.totalBranches);
+            setBranchDetails(res);
           setLoading(false);
         }
       } catch (error) {
@@ -56,7 +56,7 @@ const useDashboard = () => {
           });
     
           if (res) {
-            setDeliveryboyDetails(res?.totalDelieveryBoys);
+            setDeliveryboyDetails(res);
             setLoading(false);
           }
         } catch (error) {
@@ -74,7 +74,7 @@ const useDashboard = () => {
           });
     
           if (res) {
-            setCustomerDetails(res?.totalCustomers);
+            setCustomerDetails(res);
             setLoading(false);
           }
         } catch (error) {
@@ -92,7 +92,7 @@ const useDashboard = () => {
           });
     
           if (res) {
-            setOrderDetails(res?.orders);
+            setOrderDetails(res);
             setLoading(false);
           }
         } catch (error) {
@@ -108,7 +108,7 @@ const useDashboard = () => {
           try {
             const res = await fetchData({
               method: "GET",
-              url: `${conf.apiBaseUrl}dashboard/getBranchOverview?year=${year}&branch=${branch} Pub`,
+              url: `${conf.apiBaseUrl}dashboard/getBranchOverview?year=${year}&branch=${branch}`,
             });
       
             if (res) {
@@ -121,12 +121,14 @@ const useDashboard = () => {
           }
       };
 
-    const fetchDeliveryReports = async () => {
+    const fetchDeliveryReports = async (selectedDeliveryDate,selectedDeliveryBranch) => {
+      const year = selectedDeliveryDate;
+        const branch = selectedDeliveryBranch;
         setLoading(true);
         try {
           const res = await fetchData({
             method: "GET",
-            url: `${conf.apiBaseUrl}dashboard/getDeliveryReport`,
+            url: `${conf.apiBaseUrl}dashboard/getDeliveryReport?branch=${branch}&year=${year}`,
           });
     
           if (res) {
@@ -139,12 +141,13 @@ const useDashboard = () => {
         }
       };
 
-    const fetchIncomeReports = async () => {
+    const fetchIncomeReports = async (selectedIncomeBranch) => {
+      const branch = selectedIncomeBranch;
         setLoading(true);
         try {
           const res = await fetchData({
             method: "GET",
-            url: `${conf.apiBaseUrl}dashboard/getIncomeOverview`,
+            url: `${conf.apiBaseUrl}dashboard/getIncomeOverview?branch=${branch}`,
           });
     
           if (res) {
@@ -166,7 +169,7 @@ const useDashboard = () => {
           });
     
           if (res) {
-            setBranchNameDetails(res?.branchNames);
+            setBranchNameDetails(res?.branches);
             setLoading(false);
           }
         } catch (error) {

@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import { FaPlus } from 'react-icons/fa';
 
-const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch , showAddButton = true, addButtonLink , addButtonText  }) => {
+const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch , showAddButton = true , addButtonLink , addButtonText  }) => {
   return (
     <div className="flex lg:flex justify-between p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
       <h2 className="text-xl font-semibold ">{title}</h2>
@@ -24,7 +24,7 @@ const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch , showAddBu
 
       {showAddButton && (
         <Link to={addButtonLink}>
-          <button className="bg-[#FF6584] text-white px-6 py-1 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-red-600 my-4 lg:my-0">
+          <button className="bg-[#FF6584] text-white px-6 py-1 rounded flex justify-center min-w-40 items-center gap-2 cursor-pointer my-4 lg:my-0">
             <FaPlus /> {addButtonText}
           </button>
         </Link>

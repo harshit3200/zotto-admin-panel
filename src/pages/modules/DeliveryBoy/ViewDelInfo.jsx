@@ -1,115 +1,111 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import NextProfile2 from "../../../assets/NextProfile2.svg";
 import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
 
 const ViewDelInfo = () => {
   // Sample customer data from the AddDelBoy component
-  const { fetchDeliveryBoyDetails , deliveryBoyDetails} = useDeliveryBoy()
-  
-  const [formData] = useState({
-    FullName: "Robert Fox",
-    Email: "example@gmail.com",
-    PhoneNumber: "+9876543210",
-    UserID: "UK_RIDER",
-    Password: "Password@123",
-    Address: "4157 Washington Ave. Manchester, KY 39595",
-    Branch: "Supply Wing",
-    Image: null,
-  });
+  const { fetchDeliveryBoyDetails, resetSuppliers, deliveryBoyDetails } = useDeliveryBoy()
+
 
   const navigate = useNavigate();
 
   const { id } = useParams();
-console.log("deliveryDetails",deliveryBoyDetails)
+  console.log("deliveryDetails", deliveryBoyDetails)
 
-  useEffect(()=>{
+  useEffect(() => {
     fetchDeliveryBoyDetails(id)
-  },[id])
+  }, [id])
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
       <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <img
-          src={LeftArrow}
-          alt="Back Arrow"
-          className="size-10 font-bold cursor-pointer"
-          onClick={() => navigate("/deliveryBoy")}
-        />
+        <Link to="/deliveryboy">
+          <img
+            src={LeftArrow}
+            alt="Back Arrow"
+            className="size-10 font-bold cursor-pointer"
+            onClick={() => {
+              resetSuppliers();
+            }} />
+        </Link>
         <h1 className="text-2xl my-4 font-[500]">View Delivery Boy Info</h1>
       </div>
-
-      <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
-        {/* Profile Information */}
-        <div className="flex flex-wrap items-center justify-between gap-8 px-6">
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-2">
-              <img
-                src={deliveryBoyDetails.deliveryBoy.image}
-                alt="Profile Image"
-                className="size-28 font-bold cursor-pointer"
-              />
-            </div>
-
-            {/* Full Name */}
-            <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">Full Name :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.fullName}</p>
+      {deliveryBoyDetails ? (
+        <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
+          {/* Profile Information */}
+          <div className="flex flex-wrap items-center justify-between gap-8 px-6">
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-2">
+                <img
+                  src={deliveryBoyDetails?.deliveryBoy?.image}
+                  alt="Profile Image"
+                  className="size-28 font-bold cursor-pointer"
+                />
               </div>
-            </div>
 
-            {/* Email */}
-            <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">Email :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.email}</p>
+              {/* Full Name */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">Full Name :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.deliveryBoy?.fullName}</p>
+                </div>
               </div>
-            </div>
 
-            {/* Phone Number */}
-            <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">Phone Number :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.phoneNumber}</p>
+              {/* Email */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">Email :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.deliveryBoy?.email}</p>
+                </div>
               </div>
-            </div>
 
-            {/* User ID */}
-            <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">User ID :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.userId}</p>
+              {/* Phone Number */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">Phone Number :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.deliveryBoy?.phoneNumber}</p>
+                </div>
               </div>
-            </div>
 
-             {/* Password */}
-             <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">Password :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">*********</p>
+              {/* User ID */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">User ID :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.deliveryBoy?.userId}</p>
+                </div>
               </div>
-            </div>
 
-            {/* Address */}
-            <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">Address :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.address}</p>
+              {/* Password */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">Password :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">*********</p>
+                </div>
               </div>
-            </div>
 
-            {/* Branch */}
-            <div className="flex items-center gap-4">
-              <h2 className="font-semibold text-xl capitalize">Branch :</h2>
-              <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.branch}</p>
+              {/* Address */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">Address :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.deliveryBoy?.address}</p>
+                </div>
+              </div>
+
+              {/* Branch */}
+              <div className="flex items-center gap-4">
+                <h2 className="font-semibold text-xl capitalize">Branch :</h2>
+                <div className="relative">
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.deliveryBoy?.branch}</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <p>Loading...</p>
+      )}
     </div>
   );
 };

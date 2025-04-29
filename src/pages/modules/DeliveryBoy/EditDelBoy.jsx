@@ -1,33 +1,31 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import dropDown from "../../../assets/dropDown.svg";
 import NextProfile2 from "../../../assets/NextProfile2.svg";
 import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
 import { useFormik } from "formik";
 import * as Yup from "yup"
+import useDashboard from "../../../hooks/dashboard/useDashboard";
+import { IoIosArrowDown } from "react-icons/io";
+import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 
 const EditDelBoy = () => {
     const navigate = useNavigate();
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [isOpen, setIsOpen] = useState(false);
+    const [selectedBranch, setSelectedBranch] = useState("");
+    const { fetchBranchNames, branchNameDetails } = useDashboard();
+    const { fetchDeliveryBoyList } = useDeliveryBoy()
 
-    const { fetchDeliveryBoyDetails, deliveryBoyDetails, updateDeliveryBoy } = useDeliveryBoy()
 
-    // State to track input values
-    // const [formData, setFormData] = useState({
-    //     FullName: "Robert Fox",
-    //     Email: "example@gmail.com",
-    //     PhoneNumber: "+9876543210",
-    //     UserID: "UK_RIDER",
-    //     Password: "Password@123",
-    //     Address: "4157 Washington Ave. Manchester, KY 39595",
-    //     Branch: "Supply Wing",
-    //     Image: null,
-    // });
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [limit, setLimit] = useState(10);
+    const [branch, setBranch] = useState("")
 
-    // console.log("deliveryboy", deliveryBoyDetails)
+    const { fetchDeliveryBoyDetails, deliveryBoyDetails, updateDeliveryBoy, resetSuppliers } = useDeliveryBoy()
     const { id } = useParams();
-
     const formik = useFormik({
         enableReinitialize: true,
         initialValues: {
@@ -44,7 +42,7 @@ const EditDelBoy = () => {
         validationSchema: Yup.object({
             FullName: Yup.string().required("Name is required"),
             PhoneNumber: Yup.string()
-                .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
+                .matches(/^[1-9][0-9]{9}$/, "Mobile number must be 10 digits and cannot start from 0")
                 .required("Mobile number is required"),
             Email: Yup.string().email("Invalid email").required("Email is required"),
             UserId: Yup.string().required("UserId is required"),
@@ -84,31 +82,33 @@ const EditDelBoy = () => {
         fetchDeliveryBoyDetails(id)
     }, [id])
 
-    // Dropdown toggle state
-    const [dropdowns, setDropdowns] = useState({
-        Branch: false,
-    });
-
-    // Handle dropdown toggle
-    const toggleDropdown = (key) => {
-        setDropdowns({ ...dropdowns, [key]: !dropdowns[key] });
-    };
-
-    const dropdownItems = {
-        Branch: ["Branch 1", "Branch 2", "Branch 3"],
+    useEffect(() => {
+        fetchDeliveryBoyList(limit, page, search, branch);
+        fetchBranchNames()
+    }, [limit, page, search, branch]);
+    const handleSelect = (branch) => {
+        setSelectedBranch(branch);
+        setIsOpen(false);
+        formik.setFieldValue("Branch", branch);
+        fetchDeliveryBoyList(limit, page, search, branch);
     };
 
     return (
         <div className="min-w-[75vw] container mx-auto flex flex-col gap-4">
             <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-                <img
-                    onClick={() => navigate("/deliveryBoy")}
-                    src={LeftArrow}
-                    alt=""
-                    className="size-8 font-bold cursor-pointer"
-                />
+                <Link to="/deliveryboy">
+                    <img
+                        onClick={() => {
+                            resetSuppliers();
+                        }}
+                        src={LeftArrow}
+                        alt=""
+                        className="size-8 font-bold cursor-pointer"
+                    />
+                </Link>
                 <h1 className="text-2xl my-4 font-[500]">Edit Delivery Boy</h1>
             </div>
+            {deliveryBoyDetails ? (
             <form onSubmit={formik.handleSubmit}>
                 <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
                     <div className="flex flex-wrap items-center justify-between gap-11 px-6">
@@ -195,9 +195,9 @@ const EditDelBoy = () => {
                                     className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                     placeholder="Enter Phone Number"
                                     value={formik.values.PhoneNumber}
-                                    onChange={formik.handleChange} 
+                                    onChange={formik.handleChange}
                                     onBlur={formik.handleBlur}
-                                    />
+                                />
                             </div>
                             {formik.touched.PhoneNumber && formik.errors.PhoneNumber && (
                                 <div className="text-red-500">{formik.errors.PhoneNumber}</div>
@@ -275,41 +275,43 @@ const EditDelBoy = () => {
                     </div>
 
                     {/* Select Branch */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
+                    <div className="flex flex-wrap items-center w-full justify-between gap-11 px-6">
+                        <div className="flex flex-col gap-2 w-full">
                             <h2 className="font-medium text-lg capitalize">Select Branch</h2>
-                            <div className="relative w-full">
+                            <div className="relative w-full border border-gray-400">
                                 <button
                                     type="button"
-                                    onClick={() => toggleDropdown("Branch")}
-                                    onBlur={formik.handleBlur}
+                                    id="Branch"
+                                    name="Branch"
 
-                                    className="w-[70vw] border border-gray-300 rounded-sm px-4 py-5 flex justify-between items-center"
+                                    onClick={() => setIsOpen(!isOpen)}
+                                    onChange={formik.handleChange}
+                                    onBlur={formik.handleBlur}
+                                    className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
                                 >
-                                    <span className="px-3">{formik.values.Branch || "Select Branch"}</span>
-                                    <img src={dropDown} alt="Dropdown Icon" />
+                                    {selectedBranch || formik.values.Branch}
+                                    <span className="text-lg">
+                                        {isOpen ? (
+                                            <MdOutlineKeyboardArrowUp className="size-6" />
+                                        ) : (
+                                            <IoIosArrowDown />
+                                        )}
+                                    </span>
                                 </button>
-                                {dropdowns.Branch && (
-                                    <div className="absolute right-0 z-10 mt-1 bg-white border border-gray-300 rounded-md shadow-lg w-[20vw]">
-                                        {dropdownItems.Branch.map((item) => (
-                                            <div
-                                                key={item}
-                                                className="w-full p-2 hover:bg-gray-100 cursor-pointer text-center"
-                                                onClick={() => {
-                                                    formik.setFieldValue("Branch", item);
-                                                    toggleDropdown("Branch");
-                                                }}
+                                {isOpen && (
+                                    <div className="px-4 py-2 border-t text-gray-700 space-y-2">
+                                        {branchNameDetails?.map((branch) => (
+                                            <p
+                                                key={branch._id}
+                                                className="hover:text-pink-500 cursor-pointer"
+                                                onClick={() => handleSelect(branch.branchName)}
                                             >
-                                                {item}
-                                            </div>
+                                                {branch.branchName}
+                                            </p>
                                         ))}
                                     </div>
                                 )}
-
                             </div>
-                            {formik.touched.Branch && formik.errors.Branch && (
-            <div className="text-red-500 text-sm">{formik.errors.Branch}</div>
-        )}
                         </div>
                     </div>
 
@@ -318,12 +320,16 @@ const EditDelBoy = () => {
                         <button
                             type="submit"
                             className="bg-[#FF6584] text-[#ffffff] px-20 py-2 rounded-md font-[500] text-lg"
+                            disabled={formik.isSubmitting}
                         >
-                            Update
+                            {formik.isSubmitting ? "Updating..." : "Update Delivery Boy"}
                         </button>
                     </div>
                 </div>
             </form>
+           ) : (
+                <p>Loading...</p>
+              )}
         </div>
     );
 };

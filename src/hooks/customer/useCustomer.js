@@ -18,14 +18,17 @@ const useCustomer = () => {
   const [customerGender, setCustomerGender] =
     useRecoilState(customerGenderAtom);
 
-  const fetchCustomers = async (limit, page, search) => {
+  const fetchCustomers = async (limit, page, search, branch,sortOrder) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
         limit: limit,
         page: page,
-        searchTitle: search,
+        search: search,
+        branch: branch,
+        sortOrder: sortOrder,
       });
+
       const res = await fetchData({
         method: "GET",
         url: `${conf.apiBaseUrl}customer/getAllCustomers?${params}`,

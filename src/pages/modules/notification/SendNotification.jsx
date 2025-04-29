@@ -1,19 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import UseNotification from "../../../hooks/notification/UseNotification";
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import PagePath from "../../../components/PagePath";
 
 const SendNotification = () => {
     const [isOpen, setIsOpen] = useState(false);
     const { addNotification,loading,usersType,fetchUsersType } = UseNotification();
-    const [previewUrls, setPreviewUrls] = useState({
-        image: null,
-      });
-    /* const [selectedBranch, setSelectedBranch] = useState(''); */
-
-    // const navigate = useNavigate();
+    const [previewUrls, setPreviewUrls] = useState({  image: null  });
+    const fileInputRef = useRef(null);
 
     useEffect(() => {
         fetchUsersType();
@@ -34,12 +31,11 @@ const SendNotification = () => {
           }catch (error) {
             console.log("Error submitting form:", error);
           }
-            formik.values.notificationTitle = "";
-            formik.values.notificationMessage = "";
-            formik.values.notificationImage = "";
-            formik.values.userType = "select"
-        
-
+            setPreviewUrls({image: null});
+            formik.resetForm();
+            if (fileInputRef.current) {
+                fileInputRef.current.value = null;
+            }
     };
 
     const formik = useFormik({
@@ -60,7 +56,7 @@ const SendNotification = () => {
             
           }),
         onSubmit: formHandleSubmit
-    })
+    });
 
     const handleSelect = (userType) => {
         formik.setFieldValue("userType",userType);
@@ -83,9 +79,7 @@ const SendNotification = () => {
     
     return (
         <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
-            <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-                <h1 className="text-3xl my-3 mx-7 font-[500]">Send Notification</h1>
-            </div>
+            <PagePath text="Send Notification" />
             <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
                 {/* First row */}
             <form onSubmit={formik.handleSubmit}>
@@ -134,6 +128,7 @@ const SendNotification = () => {
                             <input
                                 type="file"
                                 id="notificationImage"
+                                ref={fileInputRef}
                                 className="px-4 py-5 w-full border border-gray-400 rounded-sm placeholder-gray-300"
                                 placeholder="Enter Image/Video"
                                 onChange={handleFileChange}
@@ -149,7 +144,7 @@ const SendNotification = () => {
                     </div>
                 </div>
 
-                <div className="bg-white p-4 gap-4 text-gray-600 font-semibold p-5">
+                <div className="bg-white p-4 gap-4 text-gray-600 font-semibold">
                     {/* <h1 className="ml-1">Select Branch</h1> */}
                     <h2 className="font-medium text-lg text-black capitalize">Select User Type</h2>
 
@@ -164,7 +159,7 @@ const SendNotification = () => {
                         </div>
 
                         {isOpen && (
-                            <div className="px-4 py-2 border-t text-gray-700 space-y-2">
+                            <div className="px-4  border-t text-gray-700 space-y-2">
                                 {usersType?.map((user) => (
                                     <p
                                         key={user}
