@@ -39,7 +39,7 @@ const EditCustomerTestimonial = () => {
         }catch (error) {
           console.log("Error submitting form:", error);
         }
-        /* navigate("/customer-testimonial");  */ 
+        navigate("/customer-testimonial");  
   }
   
   const formik = useFormik({
