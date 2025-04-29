@@ -6,7 +6,7 @@ import { useRecoilState } from 'recoil';
 import { unReadNotificationState, usersTypeState } from '../../state/notificationState/notificationState';
 import { readNotificationState } from '../../state/notificationState/notificationState';
 
-const UseNotification = () => {
+const useNotification = () => {
     const [ fetchData ] = useFetch();
     const [loading, setLoading] = useState(false);
     const [usersType, setUsersType] = useRecoilState(usersTypeState);
@@ -118,4 +118,4 @@ const UseNotification = () => {
   }
 }
 
-export default UseNotification
+export default useNotification
