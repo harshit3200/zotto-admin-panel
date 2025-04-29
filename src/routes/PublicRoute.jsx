@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
-// import ProtectedRoute from "./ProtectedRoute.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
 import Login from "../pages/auth/Login.jsx";
 import Customerlist from "../pages/modules/customer/CustomerList.jsx";
