@@ -138,11 +138,15 @@ const BranchList = () => {
                 <td className="bg-blue-gray-50/50">
                   <div className="flex justify-center items-center gap-3 text-pink-500">
                     <Eye
-                      onClick={() => navigate("/branch/viewbranchinfo")}
+                      onClick={() =>
+                        navigate(`/branch/viewbranchinfo/${row.id}`)
+                      }
                       className="w-5 h-5 cursor-pointer"
                     />
                     <Edit
-                      onClick={() => navigate("/branch/editbranchinfo")}
+                      onClick={() =>
+                        navigate(`/branch/editbranchinfo/${row.id}`)
+                      }
                       className="w-5 h-5 cursor-pointer"
                     />
                     <Trash2

@@ -54,8 +54,6 @@ import CustomerTestimonial from "../pages/modules/customertestimonial/CustomerTe
 import AddCustomerTestimonial from "../pages/modules/customertestimonial/AddCustomerTestimonial.jsx";
 import EditCustomerTestimonial from "../pages/modules/customertestimonial/EditCustomerTestimonial.jsx";
 
-import ProductConfirmationDialog from "../utils/deleteConfirmationDialog.jsx";
-
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
@@ -127,7 +125,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/branch/viewbranchinfo"
+        path="/branch/viewbranchinfo/:id"
         element={
           <Layout>
             <ViewBranchInfo />
@@ -135,7 +133,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/branch/viewbranchinfo/avaiableproductdetails"
+        path="/branch/viewbranchinfo/:id/avaiableproductdetails"
         element={
           <Layout>
             <AvailableProductDetails />
@@ -143,7 +141,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/branch/viewbranchinfo/avaiabledeliverydetails"
+        path="/branch/viewbranchinfo/:id/avaiabledeliverydetails"
         element={
           <Layout>
             <AvailableDeliveryBoy />
@@ -151,7 +149,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/branch/editbranchinfo"
+        path="/branch/editbranchinfo/:id"
         element={
           <Layout>
             <EditBranchInfo />

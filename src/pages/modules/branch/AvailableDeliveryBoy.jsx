@@ -2,6 +2,13 @@
 import Navigator from "../../../components/Navigator";
 import Table from "../../../components/Table";
 import { useNavigate } from "react-router-dom";
+import useAllBranch from "../../../hooks/Branch/useAllBranch";
+import { branchByIdAtom } from "../../../state/branches/branchesState";
+import { useEffect } from "react";
+import { useRecoilState } from "recoil";
+import { toast } from "react-toastify";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
 
 const deliveryColumns = [
   "Sr.No",
@@ -9,7 +16,7 @@ const deliveryColumns = [
   "Delivery Boy Name",
   "Email Address",
   "Phone Number",
-  "Address",
+  "Address"
 ];
 
 const deliveryRows = [
@@ -19,7 +26,7 @@ const deliveryRows = [
     name: "Kamal Verma",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "4517 Washington Ave. M...",
+    address: "4517 Washington Ave. M..."
   },
   {
     id: 2,
@@ -27,7 +34,7 @@ const deliveryRows = [
     name: "Bijak Kumar",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "2118 Thornridge Cir. Syracuse, Connecticut",
+    address: "2118 Thornridge Cir. Syracuse, Connecticut"
   },
   {
     id: 3,
@@ -35,7 +42,7 @@ const deliveryRows = [
     name: "Akash Sharma",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "6391 Elgin St. Celina, Delaware",
+    address: "6391 Elgin St. Celina, Delaware"
   },
   {
     id: 4,
@@ -43,7 +50,7 @@ const deliveryRows = [
     name: "Kamal Verma",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "4517 Washington Ave. Manchester, Kentucky 39495",
+    address: "4517 Washington Ave. Manchester, Kentucky 39495"
   },
   {
     id: 5,
@@ -51,7 +58,7 @@ const deliveryRows = [
     name: "Bijak Kumar",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "2118 Thornridge Cir. Syracuse, Connecticut",
+    address: "2118 Thornridge Cir. Syracuse, Connecticut"
   },
   {
     id: 6,
@@ -59,7 +66,7 @@ const deliveryRows = [
     name: "Akash Sharma",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "6391 Elgin St. Celina, Delaware",
+    address: "6391 Elgin St. Celina, Delaware"
   },
   {
     id: 7,
@@ -67,7 +74,7 @@ const deliveryRows = [
     name: "Kamal Verma",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "4517 Washington Ave. Manchester, Kentucky 39495",
+    address: "4517 Washington Ave. Manchester, Kentucky 39495"
   },
   {
     id: 8,
@@ -75,7 +82,7 @@ const deliveryRows = [
     name: "Bijak Kumar",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "2118 Thornridge Cir. Syracuse, Connecticut",
+    address: "2118 Thornridge Cir. Syracuse, Connecticut"
   },
   {
     id: 9,
@@ -83,8 +90,8 @@ const deliveryRows = [
     name: "Akash Sharma",
     email: "example@gmail.com",
     phone: "+919876543210",
-    address: "6391 Elgin St. Celina, Delaware",
-  },
+    address: "6391 Elgin St. Celina, Delaware"
+  }
 ];
 
 const AvailableDeliveryBoy = ({
@@ -92,13 +99,28 @@ const AvailableDeliveryBoy = ({
   tableContainerClass = "",
   paginationWrapperClass = "",
   NavigatorWrapperClass = "",
-  seeAllWrapperClass = "",
+  seeAllWrapperClass = ""
 }) => {
   const navigate = useNavigate();
+  const { id } = useParams();
+  const { SearchByBranch } = useAllBranch();
+  const [branchData] = useRecoilState(branchByIdAtom);
+
+  useEffect(() => {
+    if (id) {
+      SearchByBranch(id);
+    }
+  }, [id]);
+
+  const { branch, availableDeliveryBoys, availableProductDetails } =
+    branchData || {};
   return (
     <div className="grid gap-6 bg-[#FFFFFF]">
       {NavigatorWrapperClass !== "hidden" && (
-        <Navigator to="/branch/viewbranchinfo" title="View Branch Info" />
+        <Navigator
+          to={`/branch/viewbranchinfo/${id}`}
+          title="View Branch Info"
+        />
       )}
 
       <div className={`${containerClass} w-full grid gap-2`}>
@@ -109,7 +131,9 @@ const AvailableDeliveryBoy = ({
           {seeAllWrapperClass === "block" && (
             <p
               onClick={() => {
-                navigate("/branch/viewbranchinfo/avaiabledeliverydetails");
+                navigate(
+                  `/branch/viewbranchinfo/${id}/avaiabledeliverydetails`
+                );
               }}
               className="text-base underline text-[#FF6584] font-medium cursor-pointer"
             >
@@ -121,9 +145,9 @@ const AvailableDeliveryBoy = ({
         <div
           className={`${tableContainerClass} border border-[#262626] w-full`}
         >
-          <Table
+          {/* <Table
             columns={deliveryColumns}
-            rows={deliveryRows}
+            rows={availableDeliveryBoys}
             tableClass="text-start"
             headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
             thClass="py-3 px-6"
@@ -133,9 +157,35 @@ const AvailableDeliveryBoy = ({
               <>
                 <td className="py-3 px-6 text-[#262626]">{row.id}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
+                <td className="py-3 px-6 text-[#262626]">
+                  {row.deliveryBoyName}
+                </td>
+                <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
+                <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
+                <td className="py-3 px-6 text-[#262626]">{row.address}</td>
+              </>
+            )}
+          /> */}
+
+          <Table
+            columns={deliveryColumns}
+            rows={
+              availableDeliveryBoys?.length > 0
+                ? availableDeliveryBoys
+                : deliveryRows
+            }
+            tableClass="text-start"
+            headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
+            thClass="py-3 px-6"
+            thTypoClass="text-base text-start"
+            rowClass="text-sm border-b border-[#EEEEEE]"
+            renderRow={(row, i) => (
+              <>
+                <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
+                <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.name}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.email}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.phone}</td>
+                <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
+                <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.address}</td>
               </>
             )}
