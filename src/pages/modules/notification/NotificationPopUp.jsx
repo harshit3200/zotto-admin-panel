@@ -6,7 +6,7 @@ import UseNotification from "../../../hooks/notification/useNotification";
 const NotificationPopUp = ({ Notifications }) => {
   const [Active, setActive] = useState(false); // To toggle between "Unread" and "Read" tabs
   const [openIndex, setOpenIndex] = useState(null); // To toggle detailed views of notifications
-  const {fetchReadNotification , readNotification , fetchUnReadNotification , unReadNotification } = UseNotification()
+  const {fetchReadNotification , readNotification , fetchUnReadNotification , unReadNotification , markNotification } = UseNotification()
 
   // Sample notifications for demonstration
   const sampleNotifications = [
@@ -27,7 +27,7 @@ const NotificationPopUp = ({ Notifications }) => {
   useEffect(()=>{
     fetchReadNotification()
     fetchUnReadNotification()
-  }, [])
+  }, [Active ])
 
   return (
     <div className="flex justify-center items-center w-full h-full relative z-40 top-56 right-10 bg-opacity-50">
@@ -93,11 +93,19 @@ const NotificationPopUp = ({ Notifications }) => {
               <div
                 onClick={() =>
                   setOpenIndex(openIndex === index ? null : index)
+                  
                 }
                 className="flex justify-between gap-4"
               >
-                <h1 className="text-sm font-[500]">{notification.title}</h1>
-                <img src={dropDown} alt="Dropdown" className="" />
+                <h1  className="text-sm font-[500]">{notification.title}</h1>
+                <img 
+                onClick={()=>markNotification(notification._id)} 
+                // onClick={() => {
+                //   setTimeout(() => {
+                //     markNotification(notification._id);
+                //   }, 5000); // 5000ms = 5 seconds
+                // }}
+                src={dropDown} alt="Dropdown" className="" />
               </div>
               {openIndex === index && (
                 <div className="flex flex-col text-[#D9D9D9] gap-2 mt-2">

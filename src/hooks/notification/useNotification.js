@@ -70,6 +70,29 @@ const UseNotification = () => {
         }
     };
 
+    const markNotification = async (id) => {
+        setLoading(true);
+        try {
+            const res = await fetchData({
+                method: "PUT",
+                url: `${conf.apiBaseUrl}notification/updateStatus/${id}`,
+            });
+            if (res) {
+                console.log(res);
+                return true; // 👈 Success
+            } else {
+                setLoading(false);
+                toast.error("No response from server");
+                return false;
+            }
+        } catch (err) {
+            setLoading(false);
+            console.log(err);
+            toast.error("Failed to mark notification.");
+            return false;
+        }
+    };
+
     const addNotification = async(data) => {
         setLoading(true);
         try{
@@ -91,7 +114,7 @@ const UseNotification = () => {
     };
 
   return {
-    addNotification, fetchUsersType, fetchReadNotification , fetchUnReadNotification , unReadNotification , readNotification,  loading, usersType
+    addNotification, fetchUsersType, fetchReadNotification , markNotification , fetchUnReadNotification , unReadNotification , readNotification,  loading, usersType
   }
 }
 
