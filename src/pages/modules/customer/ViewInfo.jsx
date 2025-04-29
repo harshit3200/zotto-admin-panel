@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import useCustomer from "../../../hooks/customer/useCustomer";
 import profileImg from "../../../assets/profileImg.png";
-
+import PagePath from "../../../components/PagePath";
 
 const ViewInfo = () => {
   const { fetchCustomerDetails, customerDetails } = useCustomer();

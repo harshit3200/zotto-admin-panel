@@ -63,6 +63,7 @@ const Order = () => {
         searchTerm={search}
         handleSearchTerm={handleSearch}
         inputType="date"
+        showAddButton={false}
       />
       <div className="bg-white my-3  gap-4 text-gray-600 font-semibold p-5">
         <h1 className="ml-1">Select Branch</h1>

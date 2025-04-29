@@ -28,7 +28,7 @@ const ViewOrderDetails = () => {
           <img
             src={orderData?.image || productImg}
             alt=""
-            className="size-38 font-bold rounded-sm border cursor-pointer"
+            className="size-38 font-bold rounded-sm border border-amber-50 cursor-pointer"
           />
         </div>
 

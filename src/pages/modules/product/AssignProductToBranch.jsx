@@ -1,8 +1,6 @@
-import React, { useState, useEffect } from "react";
-import LeftArrow from "../../../assets/LeftArrow.svg";
+import React, { useState, useEffect, use } from "react";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
-import { Link } from "react-router-dom";
 import PagePath from "../../../components/PagePath";
 import useProduct from "../../../hooks/product/useProduct";
 import { useParams } from "react-router-dom";
@@ -22,13 +20,16 @@ const AssignProductToBranch = () => {
   } = useProduct();
 
   // Second Branch dropdown (if needed separately)
-  const [isBranchOpenSecond, setIsBranchOpenSecond] = useState(false);
-  const [selectedBranchSecond, setSelectedBranchSecond] =
-    useState("Select Branch");
+  // const [isBranchOpenSecond, setIsBranchOpenSecond] = useState(false);
+  // const [selectedBranchSecond, setSelectedBranchSecond] =
+  //   useState("Select Branch");
+  const [selectedBranchId, setSelectedBranchId] = useState("");
 
   useEffect(() => {
     fetchAllBranches();
   }, []);
+  const branchIds = branches.map((branch) => branch.branchId);
+  console.log("Branches:", branchIds);
 
   useEffect(() => {
     if (id) {
@@ -36,23 +37,26 @@ const AssignProductToBranch = () => {
     }
   }, [id]);
 
-  console.log(
-    "getAvailableQuantityOfProductById",
-    getAvailableQuantityOfProductById
-  );
+  useEffect(() => {
+    getAvailableQuantityOfBranchById(selectedBranchId, id);
+  }, [selectedBranchId, id]);
+  console.log("Quantity of Product By Id:", getAvailableQuantityOfProductById);
 
   console.log("Branches:", branches);
   console.log("Available Product By Id:", availableProductById);
 
-  const handleSelectBranch = (branchName) => {
+  const handleSelectBranch = (branchName, branch) => {
     setSelectedBranch(branchName);
+    setSelectedBranchId(branch._id);
     setIsBranchOpen(false);
+    getAvailableQuantityOfBranchById(selectedBranchId, id);
+
   };
 
-  const handleSelectBranchSecond = (branchName) => {
-    setSelectedBranchSecond(branchName);
-    setIsBranchOpenSecond(false);
-  };
+  // const handleSelectBranchSecond = (branchName) => {
+  //   setSelectedBranchSecond(branchName);
+  //   setIsBranchOpenSecond(false);
+  // };
 
   return (
     <div>
@@ -93,7 +97,9 @@ const AssignProductToBranch = () => {
                   <p
                     key={branch.branchId || branch.branchName}
                     className="hover:text-blue-600 cursor-pointer"
-                    onClick={() => handleSelectBranch(branch.branchName)}
+                    onClick={() =>
+                      handleSelectBranch(branch.branchName, branch)
+                    }
                   >
                     {branch.branchName}
                   </p>
@@ -110,6 +116,7 @@ const AssignProductToBranch = () => {
             id="alreadyAvailable"
             className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-full"
             placeholder="100"
+            value={getAvailableQuantityOfProductById?.availableQuantity}
           />
         </div>
 
@@ -124,7 +131,7 @@ const AssignProductToBranch = () => {
         </div>
       </div>
 
-      {/* Second Row */}
+      {/* Second Row
       <div className="lg:flex md:flex flex-col lg:flex-row md:flex-row gap-4 px-2 mt-6">
         <div className="w-full">
           <h2 className="font-medium text-lg capitalize">Select Branch</h2>
@@ -166,6 +173,7 @@ const AssignProductToBranch = () => {
             id="alreadyAvailableSecond"
             className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-full"
             placeholder="0"
+            value={getAvailableQuantityOfProductById?.availableQuantity}
           />
         </div>
 
@@ -178,12 +186,12 @@ const AssignProductToBranch = () => {
             placeholder="Enter Quantity"
           />
         </div>
-      </div>
+      </div> */}
 
       {/* Add More */}
-      <p className="text-[#FF6584] font-medium text-sm cursor-pointer my-4 ml-2">
+      <button className="text-[#FF6584] font-medium text-sm cursor-pointer my-4 ml-2">
         + Add More
-      </p>
+      </button>
 
       {/* Buttons */}
       <div className="flex gap-8 my-6 items-center w-full px-2">
