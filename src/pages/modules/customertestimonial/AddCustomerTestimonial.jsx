@@ -76,13 +76,12 @@ const AddCustomerTestimonial = () => {
             setPreviewUrls(prev => ({ ...prev, ["image"]: reader.result }));
           };
           reader.readAsDataURL(file);
-          console.log(previewUrls);
       };
 
       const handleSelect = (state) => {
         formik.setFieldValue("status",state);
         setIsOpen(!isOpen);
-      }
+      };
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
