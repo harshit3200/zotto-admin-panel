@@ -4,7 +4,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
-import { FaPlus } from "react-icons/fa";
+import productImg from "../../../assets/product.png";
 import { Link } from "react-router-dom";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import useProduct from "../../../hooks/product/useProduct";
@@ -157,7 +157,7 @@ const ProductList = () => {
                     <td className="py-4 text-center">
                       <div className="flex items-center gap-4">
                         <img
-                          src={product?.image}
+                          src={product?.image || productImg}
                           alt={product?.name}
                           className="w-12 h-12 rounded-full object-cover"
                         />

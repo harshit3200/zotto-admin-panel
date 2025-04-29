@@ -4,13 +4,14 @@ import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import productImg from "../../../assets/product.png";
 import PagePath from "../../../components/PagePath";
 import useProduct from "../../../hooks/product/useProduct";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-// import plus from "../../../assets/plus.png";
-// import deleted from "../../../assets/deleted.png";
+import plus from "../../../assets/plus.svg";
+import deleted from "../../../assets/delete.svg";
 
 const EditProductDetails = () => {
+  const navigate = useNavigate();
   const {
     fetchAllBrands,
     brands,
@@ -26,6 +27,7 @@ const EditProductDetails = () => {
   const [isSizeOpen, setIsSizeOpen] = useState(false);
   const [previewUrl, setPreviewUrl] = useState([]);
   const [prevImages, setPrevImages] = useState([]);
+  const [selectedFile, setSelectedFile] = useState([]);
 
   useEffect(() => {
     if (id) {
@@ -34,48 +36,13 @@ const EditProductDetails = () => {
     fetchAllBrands();
     fetchAllSizes();
   }, [id]);
+  console.log("productById", productById);
   useEffect(() => {
-    if (productById?.product?.image) {
-      setPrevImages(productById?.product?.image);
+    if (productById?.image) {
+      setPrevImages(productById?.image);
     }
   }, [productById]);
   console.log("prevImages", prevImages);
-
-  const formik = useFormik({
-    enableReinitialize: true,
-    initialValues: {
-      brand: productById?.brand || "",
-      productName: productById?.productName || "",
-      productSubType: productById?.productSubType || "",
-      productDescription: productById?.productDescription || "",
-      size: productById?.size || "",
-      price: productById?.price || "",
-      quantityInEachPack: productById?.quantityInEachPack || "",
-      availableProductQuantity: productById?.availableProductQuantity || "",
-      image: productById?.image || [],
-    },
-    validationSchema: Yup.object({
-      brand: Yup.string().required("Brand is required"),
-      productName: Yup.string().required("Product Name is required"),
-      productSubType: Yup.string().required("Product SubType is required"),
-      productDescription: Yup.string().required("Product Description is required"),
-      size: Yup.string().required("Size is required"),
-      price: Yup.string().required("Price is required"),
-      quantityInEachPack: Yup.string().required("Quantity is required"),
-      availableProductQuantity: Yup.string().required("Available quantity is required"),
-    }),
-    onSubmit: (values) => {
-      const formData = new FormData();
-      for (const [key, value] of Object.entries(values)) {
-        if (key === "image") {
-          value.forEach((file) => file && formData.append("image", file));
-        } else {
-          formData.append(key, value);
-        }
-      }
-      updateProduct(id, formData);
-    },
-  });
 
   const handleFileChange = (event) => {
     const files = Array.from(event.target.files);
@@ -91,6 +58,56 @@ const EditProductDetails = () => {
     } else {
       setPreviewUrl(null);
     }
+  };
+
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: {
+      brand: productById?.brand || "",
+      productName: productById?.productName || "",
+      productSubType: productById?.productSubType || "",
+      productDescription: productById?.productDescription || "",
+      size: productById?.size || "",
+      price: productById?.price || "",
+      quantityInEachPack: productById?.quantityInEachPack || "",
+      availableProductQuantity: productById?.availableProductQuantity || "",
+      image: productById?.image || "",
+    },
+    validationSchema: Yup.object({
+      brand: Yup.string().required("Brand is required"),
+      productName: Yup.string().required("Product Name is required"),
+      productSubType: Yup.string().required("Product SubType is required"),
+      productDescription: Yup.string().required(
+        "Product Description is required"
+      ),
+      size: Yup.string().required("Size is required"),
+      price: Yup.string().required("Price is required"),
+      quantityInEachPack: Yup.string().required("Quantity is required"),
+      availableProductQuantity: Yup.string().required(
+        "Available quantity is required"
+      ),
+    }),
+    onSubmit: (values) => {
+      const formData = new FormData();
+      for (const [key, value] of Object.entries(values)) {
+        if (key === "image") {
+          selectedFile.forEach(
+            (file) => file && formData.append("image", file)
+          );
+        } else {
+          formData.append(key, value);
+        }
+      }
+      updateProduct(id, formData);
+      navigate("/products");
+    },
+  });
+
+  const handleRemoveImage = (indexToRemove) => {
+    const updatedImages = prevImages.filter(
+      (_, index) => index !== indexToRemove
+    );
+    setPrevImages(updatedImages);
   };
 
   return (
@@ -112,7 +129,11 @@ const EditProductDetails = () => {
             >
               {formik.values.brand || "Select Brand"}
               <span className="text-lg">
-                {isBrandOpen ? <MdOutlineKeyboardArrowUp className="size-6" /> : <IoIosArrowDown />}
+                {isBrandOpen ? (
+                  <MdOutlineKeyboardArrowUp className="size-6" />
+                ) : (
+                  <IoIosArrowDown />
+                )}
               </span>
             </button>
             {isBrandOpen && (
@@ -155,7 +176,9 @@ const EditProductDetails = () => {
 
         {/* Product Sub Type */}
         <div className="px-6">
-          <label className="font-medium text-lg capitalize">Product Sub Type</label>
+          <label className="font-medium text-lg capitalize">
+            Product Sub Type
+          </label>
           <input
             name="productSubType"
             type="text"
@@ -165,27 +188,36 @@ const EditProductDetails = () => {
             onChange={formik.handleChange}
           />
           {formik.touched.productSubType && formik.errors.productSubType && (
-            <p className="text-red-500 text-sm">{formik.errors.productSubType}</p>
+            <p className="text-red-500 text-sm">
+              {formik.errors.productSubType}
+            </p>
           )}
         </div>
 
         {/* Product Description */}
         <div className="px-6">
-          <label className="font-medium text-lg capitalize">Product Description</label>
+          <label className="font-medium text-lg capitalize">
+            Product Description
+          </label>
           <textarea
             name="productDescription"
             className="px-4 py-5 border border-gray-400 rounded-sm w-full h-[20vh]"
             value={formik.values.productDescription}
             onChange={formik.handleChange}
           />
-          {formik.touched.productDescription && formik.errors.productDescription && (
-            <p className="text-red-500 text-sm">{formik.errors.productDescription}</p>
-          )}
+          {formik.touched.productDescription &&
+            formik.errors.productDescription && (
+              <p className="text-red-500 text-sm">
+                {formik.errors.productDescription}
+              </p>
+            )}
         </div>
 
         {/* Size Dropdown */}
         <div className="px-6">
-          <h2 className="font-medium mx-6 mb-1 text-lg capitalize">Select Size</h2>
+          <h2 className="font-medium mx-6 mb-1 text-lg capitalize">
+            Select Size
+          </h2>
           <div className="border w-full rounded-md border-zinc-200 bg-white">
             <button
               type="button"
@@ -194,7 +226,11 @@ const EditProductDetails = () => {
             >
               {formik.values.size || "Select Size"}
               <span className="text-lg">
-                {isSizeOpen ? <MdOutlineKeyboardArrowUp className="size-6" /> : <IoIosArrowDown />}
+                {isSizeOpen ? (
+                  <MdOutlineKeyboardArrowUp className="size-6" />
+                ) : (
+                  <IoIosArrowDown />
+                )}
               </span>
             </button>
             {isSizeOpen && (
@@ -234,7 +270,9 @@ const EditProductDetails = () => {
 
         {/* Quantity in Each Pack */}
         <div className="px-6">
-          <label className="font-medium text-lg capitalize">Quantity In Each Pack</label>
+          <label className="font-medium text-lg capitalize">
+            Quantity In Each Pack
+          </label>
           <input
             name="quantityInEachPack"
             type="text"
@@ -250,7 +288,7 @@ const EditProductDetails = () => {
               className="flex cursor-pointer"
               onClick={() => document.getElementById("hiddenFileInput").click()}
             >
-              <img src="" alt="Add" className="w-3" />
+              <img src={plus} alt="Add" className="w-3" />
               <span className="font-medium text-[#c02727] text-sm">
                 Add More Image
               </span>
@@ -263,29 +301,6 @@ const EditProductDetails = () => {
               accept="image/*,video/*"
               multiple
             />
-            <h2 className="font-medium text-lg capitalize">Product Images</h2>
-            <div className="flex gap-4 flex-wrap">
-              {prevImages?.map((img, index) => (
-                <div key={index} className="relative">
-                  <img
-                    src={img}
-                    alt={`Product ${index + 1}`}
-                    className="w-24 h-24 object-cover border border-gray-400 rounded-md"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveImage(index)}
-                    className="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center"
-                  >
-                    <img
-                      src={""}
-                      alt="Delete"
-                      className="w-8 bg-amber-50"
-                    />
-                  </button>
-                </div>
-              ))}
-            </div>
             {previewUrl && previewUrl.length > 0 && (
               <div className="flex gap-4 flex-wrap mt-2">
                 {previewUrl?.map((url, index) =>
@@ -303,12 +318,47 @@ const EditProductDetails = () => {
                 )}
               </div>
             )}
+            <h2 className="font-medium text-lg capitalize">Product Images</h2>
+            <div className="flex gap-4 flex-wrap">
+              {prevImages && prevImages.length > 0 ? (
+                prevImages.map((img, index) => (
+                  <div key={index} className="relative">
+                    <img
+                      src={img}
+                      alt={`Product ${index + 1}`}
+                      className="w-24 h-24 object-cover border border-gray-400 rounded-md"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveImage(index)}
+                      className="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center"
+                    >
+                      <img
+                        src={deleted}
+                        alt="Delete"
+                        className="w-8 bg-amber-50"
+                      />
+                    </button>
+                  </div>
+                ))
+              ) : (
+                <div className="relative">
+                  <img
+                    src={productImg}
+                    alt="Default Product"
+                    className="w-24 h-24 object-cover border border-gray-400 rounded-md"
+                  />
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Available Quantity */}
         <div className="px-6">
-          <label className="font-medium text-lg capitalize">Available Product Quantity</label>
+          <label className="font-medium text-lg capitalize">
+            Available Product Quantity
+          </label>
           <input
             name="availableProductQuantity"
             type="text"
@@ -323,9 +373,10 @@ const EditProductDetails = () => {
         <div className="flex gap-24 my-2 w-full mx-6">
           <button
             type="submit"
-            className="bg-[#FF6584] text-white px-14 py-2 rounded-md font-medium text-lg"
+            className="bg-[#FF6584] text-white px-14 py-2 rounded-md font-medium text-lg cursor-pointer"
+            disabled={formik.isSubmitting}
           >
-            Edit Product
+            {formik.isSubmitting ? "Submitting..." : "Update Product"}
           </button>
         </div>
       </form>
