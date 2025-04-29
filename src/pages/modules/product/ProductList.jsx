@@ -139,7 +139,7 @@ const ProductList = () => {
             <thead className="bg-[#FF6584] text-white">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="p-4">Product Name</th>
+                <th className="p-4 text-left w-[20%]">Product Name</th>
                 <th className="p-4">Available Product Quantity</th>
                 <th className="p-4">Action</th>
               </tr>
@@ -183,7 +183,7 @@ const ProductList = () => {
                       </p>
                     </div>
                   </td>
-                  <td className="p-4 flex justify-center gap-3">
+                  <td className="p-4 mt-8 flex justify-center  gap-3">
                     <Link to={`/products/assignBranch/${product.id}`}>
                       <p className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         Assign to Branch

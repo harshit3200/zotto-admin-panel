@@ -1,4 +1,4 @@
-import React, { useState, useEffect, use } from "react";
+import React, { useState, useEffect } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import productImg from "../../../assets/product.png";
@@ -25,7 +25,7 @@ const EditProductDetails = () => {
 
   const [isBrandOpen, setIsBrandOpen] = useState(false);
   const [isSizeOpen, setIsSizeOpen] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState([]);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [prevImages, setPrevImages] = useState([]);
   const [selectedFile, setSelectedFile] = useState([]);
 
@@ -87,18 +87,22 @@ const EditProductDetails = () => {
         "Available quantity is required"
       ),
     }),
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       const formData = new FormData();
-      for (const [key, value] of Object.entries(values)) {
-        if (key === "image") {
-          selectedFile.forEach(
-            (file) => file && formData.append("image", file)
-          );
-        } else {
-          formData.append(key, value);
-        }
-      }
-      updateProduct(id, formData);
+      selectedFile.forEach((file) => {
+        formData.append("image", file);
+      });
+      formData.append("brand", values.brand);
+      formData.append("productName", values.productName);
+      formData.append("productSubType", values.productSubType);
+      formData.append("productDescription", values.productDescription);
+      formData.append("size", values.size);
+      formData.append("price", values.price);
+      formData.append("quantityInEachPack", values.quantityInEachPack);
+      formData.append("availableProductQuantity", values.availableProductQuantity);
+      formData.append("existingImages", JSON.stringify(prevImages));
+
+      await updateProduct(id, formData);
       navigate("/products");
     },
   });
