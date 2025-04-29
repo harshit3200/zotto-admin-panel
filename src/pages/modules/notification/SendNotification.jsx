@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
-import UseNotification from "../../../hooks/notification/UseNotification";
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import PagePath from "../../../components/PagePath";
+import useNotification from "../../../hooks/notification/useNotification";
 
 const SendNotification = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const { addNotification,loading,usersType,fetchUsersType } = UseNotification();
+    const { addNotification,loading,usersType,fetchUsersType } = useNotification();
     const [previewUrls, setPreviewUrls] = useState({  image: null  });
     const fileInputRef = useRef(null);
 
