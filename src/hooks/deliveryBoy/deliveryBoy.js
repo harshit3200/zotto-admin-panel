@@ -4,15 +4,16 @@ import { toast } from "react-toastify";
 import useFetch from "../useFetch";
 import conf from "../../config/index";
 import {
+  deliveryboyDetailsAtom,
   deliveryboyListAtom
 } from "../../state/deliveryBoy/deliveryBoy";
 
 const useDeliveryBoy = () => {
   const [fetchData] = useFetch();
   const [deliveryBoys, setdeliveryBoys] = useRecoilState(deliveryboyListAtom);
-  const [deliveryBoyDetails, setdeliveryBoyDetails] = useRecoilState(deliveryboyListAtom);
   const [loading, setLoading] = useState(false);
-
+  const [deliveryBoyDetails, setdeliveryBoyDetails] =
+  useRecoilState(deliveryboyDetailsAtom);
 
   const fetchDeliveryBoyList = async () => {
     setLoading(true);
@@ -33,12 +34,101 @@ const useDeliveryBoy = () => {
       setLoading(false);
     }
   };
+
+  const addDeliveryBoy = async (data) => {
+    setLoading(true);
+    try {
+      console.log("🚀 Delivery Boy Data:", data);
+      const res = await fetchData({
+        method: "POST",
+        url: `${conf.apiBaseUrl}deliveryBoy/addDeliveryBoy`,
+        data,
+      });
+
+      if (res) {
+        setLoading(false);
+        toast.success(res?.message);
+      }
+    } catch (error) {
+      
+      toast.error(
+        error.response?.data?.error || "An unexpected error occurred."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   
+
+  const fetchDeliveryBoyDetails = async (id) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}deliveryBoy/getDeliveryBoyById/${id}`,
+      });
+
+      if (res) {
+        setdeliveryBoyDetails(res);
+        setLoading(false);
+      }
+    } catch (error) { 
+      throw error;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateDeliveryBoy = async (id, data) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "PUT",
+        url: `${conf.apiBaseUrl}deliveryBoy/updateDeliveryBoy/${id}`,
+        data,
+      });
+      if (res) {
+        setLoading(false);
+        toast.success(res?.message);
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "An unexpected error occurred."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  const deleteDeliveryBoy = async (id) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "DELETE",
+        url: `${conf.apiBaseUrl}deliveryBoy/deleteDeliveryBoy/${id}`,
+      });
+      if (res) {
+        setLoading(false);
+        toast.success(res?.message);
+      }
+    } catch (error) {
+      console.error("Error deleting customer:", error);
+      toast.error(
+        error.response?.data?.error || "An unexpected error occurred."
+      );
+      setLoading(false);
+    }
+  };
 
   return {
     fetchDeliveryBoyList,
-    deliveryBoys
-    
+    deliveryBoys,
+    addDeliveryBoy,
+    fetchDeliveryBoyDetails,
+    deliveryBoyDetails,
+    updateDeliveryBoy,
+    deleteDeliveryBoy 
   };
 };
 

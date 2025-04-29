@@ -7,8 +7,10 @@ import { FaEdit } from "react-icons/fa";
 import productImg from '../../../assets/product.png'
 import { FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import PagePath2 from "../../../components/PagePath2"
 
 const ProductList = () => {
+  const [searchTerm, setSearchTerm] = useState('');
   const [rows, setRows] = useState([
     { id: 1, productName: "Whisper Ultra Soft", availableProductQuantity: "9064", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/women/1.jpg" },
     { id: 2, productName: "Whisper Ultra Soft", availableProductQuantity: "9064", address: "4517 Washington Ave. Manchester, Kentucky 39495", image: "https://randomuser.me/api/portraits/men/1.jpg" },
@@ -39,12 +41,18 @@ const ProductList = () => {
       setSelectedBranch(branch);
       setIsOpen(false); // close accordion after selection
     };
+
+
+    const handleSearchTerm = (e) => {
+      setSearchTerm(e.target.value);
+      // optionally: do filtering or API calls here
+    };
     
 
   return (
     <div className="w-[100%]">
-      <div className="flex lg:flex justify-between lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Product List</h2>
+      {/* <div className="flex lg:flex justify-between lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
+        <h2 className="text-xl font-semibold ">Customer List</h2>
         <div className="flex justify-between items-center my-4">
           <div className="flex gap-2 items-center"><label>Search:</label>
             <input
@@ -63,8 +71,16 @@ const ProductList = () => {
           </button>
         </Link>
 
-      </div>
-      <div className="bg-white my-3 p-4 gap-4 text-gray-600 font-semibold p-5">
+      </div> */}
+      <PagePath2
+       title="Product List"
+       showSearch={true}
+       searchTerm={searchTerm}
+       handleSearchTerm={handleSearchTerm}
+       addButtonLink="/products/addProduct"
+       addButtonText="Add "
+       />
+      <div className="bg-white my-3  gap-4 text-gray-600 font-semibold p-5">
         {/* <h1 className="ml-1">Select Branch</h1> */}
         {/* <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">
           <button

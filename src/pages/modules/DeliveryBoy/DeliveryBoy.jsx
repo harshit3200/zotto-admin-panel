@@ -7,11 +7,13 @@ import { VscEye, } from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa";
 import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
+import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 
 
 const DelBoyList = () => {
 
-  const { fetchDeliveryBoyList, deliveryBoys } = useDeliveryBoy()
+  const { fetchDeliveryBoyList, deliveryBoys , deleteDeliveryBoy } = useDeliveryBoy()
+
   const [rows, setRows] = useState([
     { id: 1, name: "Jane Cooper", phoneNo: "+919876543210", email: "jane@gmai.com", image: "https://randomuser.me/api/portraits/women/1.jpg" },
     { id: 2, name: "Devon Lane", phoneNo: "+919876543210", email: "Devon@gmai.com", image: "https://randomuser.me/api/portraits/men/1.jpg" },
@@ -19,10 +21,12 @@ const DelBoyList = () => {
     { id: 4, name: "Savannah Nguyen", phoneNo: "+919876543210", email: "Savanah@gmai.com", image: "https://randomuser.me/api/portraits/women/3.jpg" },
     { id: 5, name: "Jacob Jones", phoneNo: "+919876543210", email: "Jacob@gmai.com", image: "https://randomuser.me/api/portraits/men/2.jpg" },
   ]);
+
   const navigate = useNavigate()
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [rowsPerPage, setRowsPerPage] = useState(10);
+
   const filteredRows = rows.filter((row) =>
     row.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -34,9 +38,13 @@ const DelBoyList = () => {
   };
 
 
+
   const [isOpen, setIsOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState('Supply Wing');
   const branches = ['Supply Wing1 ', 'Supply Wing2', 'Supply Wing3', 'Supply Wing4'];
+
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [selectedDelBoy, setSelectedDelBoy] = useState(null);
 
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
@@ -51,9 +59,34 @@ const DelBoyList = () => {
 
   console.log("deliveryboys", deliveryBoys)
 
+  const handleDeleteClick = (deliveryBoy) => {
+    setSelectedDelBoy(deliveryBoy);
+    setShowDeleteDialog(true);
+  };
+
+  const confirmDelete = async () => {
+    if (selectedDelBoy) {
+      console.log("selectedDelBoy", selectedDelBoy);
+      try {
+        await deleteDeliveryBoy(selectedDelBoy._id);
+        // fetchCustomers(limit, page, search);
+        fetchDeliveryBoyList();
+      } catch (error) {
+        console.error("Error deleting customer:", error);
+      }
+      setShowDeleteDialog(false);
+    }
+  };
 
   return (
     <div className="w-[100%]">
+      <ConfirmationDialog
+        isOpen={showDeleteDialog}
+        onClose={() => setShowDeleteDialog(false)}
+        onConfirm={confirmDelete}
+        title={`Are you sure you want to delete ${selectedDelBoy?.fullName}?`}
+        confirmText="Delete"
+      />
       <div className="flex lg:flex lg:flex-row flex-col px-4 py-2 bg-white shadow-xs rounded-sm justify-between items-center pb-4 mb-4 ">
         <h2 className="text-xl font-semibold ">Delivery Boy List</h2>
         <div className="flex justify-between items-center ml-6 my-4">
@@ -116,37 +149,39 @@ const DelBoyList = () => {
               </tr>
             </thead>
             <tbody >
-              
-                {deliveryBoys?.deliveryBoys?.map((deliveryBoy, index) => (
-                  <tr key={deliveryBoy._id}
-                    className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
-                    <td className="p-4 text-center">0{index + 1}</td>
-                    <td className="py-4">
-                      <div className="flex justify-center items-center gap-4 ">
-                        <img
-                          src={deliveryBoy.image}
-                          alt={deliveryBoy.fullName}
-                          className="w-16 h-16 rounded-full"
-                        />
-                        <span className="flex items-center">{deliveryBoy.fullName}</span>
-                      </div>
-                    </td>
-                    <td className="p-4 text-center">{deliveryBoy.email}</td>
-                    <td className="p-4 truncate max-w-xs text-center">{deliveryBoy.phoneNumber}</td>
-                    <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
-                      <button onClick={() => { navigate('/deliveryBoy/viewDelInfo') }} className="text-red-500 cursor-pointer hover:text-red-700">
-                        <VscEye />
-                      </button>
-                      <button onClick={() => { navigate('/deliveryBoy/editDelBoy') }} className="text-red-500 cursor-pointer hover:text-red-700">
-                        <FaEdit />
-                      </button>
-                      <button className="text-red-500 cursor-pointer hover:text-red-700">
-                        <FiTrash2 size={18} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+
+              {deliveryBoys?.deliveryBoys?.map((deliveryBoy, index) => (
+                <tr key={deliveryBoy._id}
+                  className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
+                  <td className="p-4 text-center">0{index + 1}</td>
+                  <td className="py-4">
+                    <div className="flex justify-center items-center gap-4 ">
+                      <img
+                        src={deliveryBoy?.image}
+                        alt={deliveryBoy?.fullName}
+                        className="w-16 h-16 rounded-full"
+                      />
+                      <span className="flex items-center">{deliveryBoy?.fullName}</span>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">{deliveryBoy?.email}</td>
+                  <td className="p-4 truncate max-w-xs text-center">{deliveryBoy?.phoneNumber}</td>
+                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
+                    <button onClick={() => { navigate(`/deliveryBoy/viewDelInfo/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
+                      <VscEye />
+                    </button>
+                    <button onClick={() => { navigate(`/deliveryBoy/editDelBoy/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
+                      <FaEdit />
+                    </button>
+                    <button className="text-red-500 cursor-pointer hover:text-red-700"
+                      onClick={() => handleDeleteClick(deliveryBoy)}
+                    >
+                      <FiTrash2 size={18} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
 

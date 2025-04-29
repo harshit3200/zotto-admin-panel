@@ -1,10 +1,13 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import NextProfile2 from "../../../assets/NextProfile2.svg";
+import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
 
 const ViewDelInfo = () => {
   // Sample customer data from the AddDelBoy component
+  const { fetchDeliveryBoyDetails , deliveryBoyDetails} = useDeliveryBoy()
+  
   const [formData] = useState({
     FullName: "Robert Fox",
     Email: "example@gmail.com",
@@ -17,6 +20,13 @@ const ViewDelInfo = () => {
   });
 
   const navigate = useNavigate();
+
+  const { id } = useParams();
+console.log("deliveryDetails",deliveryBoyDetails)
+
+  useEffect(()=>{
+    fetchDeliveryBoyDetails(id)
+  },[id])
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
@@ -36,7 +46,7 @@ const ViewDelInfo = () => {
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-2">
               <img
-                src={NextProfile2}
+                src={deliveryBoyDetails.deliveryBoy.image}
                 alt="Profile Image"
                 className="size-28 font-bold cursor-pointer"
               />
@@ -46,7 +56,7 @@ const ViewDelInfo = () => {
             <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">Full Name :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.FullName}</p>
+                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.fullName}</p>
               </div>
             </div>
 
@@ -54,7 +64,7 @@ const ViewDelInfo = () => {
             <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">Email :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.Email}</p>
+                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.email}</p>
               </div>
             </div>
 
@@ -62,7 +72,7 @@ const ViewDelInfo = () => {
             <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">Phone Number :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.PhoneNumber}</p>
+                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.phoneNumber}</p>
               </div>
             </div>
 
@@ -70,7 +80,7 @@ const ViewDelInfo = () => {
             <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">User ID :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.UserID}</p>
+                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.userId}</p>
               </div>
             </div>
 
@@ -78,7 +88,7 @@ const ViewDelInfo = () => {
              <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">Password :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.Password}</p>
+                <p className="text-lg my-4 font-[400] mx-4">*********</p>
               </div>
             </div>
 
@@ -86,7 +96,7 @@ const ViewDelInfo = () => {
             <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">Address :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.Address}</p>
+                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.address}</p>
               </div>
             </div>
 
@@ -94,7 +104,7 @@ const ViewDelInfo = () => {
             <div className="flex items-center gap-4">
               <h2 className="font-semibold text-xl capitalize">Branch :</h2>
               <div className="relative">
-                <p className="text-lg my-4 font-[400] mx-4">{formData.Branch}</p>
+                <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails.deliveryBoy.branch}</p>
               </div>
             </div>
           </div>
