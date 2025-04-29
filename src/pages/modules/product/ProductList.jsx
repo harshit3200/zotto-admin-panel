@@ -194,7 +194,7 @@ const ProductList = () => {
                         <VscEye />
                       </button>
                     </Link>
-                    <Link to={`/products/editProduct`}>
+                    <Link to={`/products/editProduct/${product.id}`}>
                       <button className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         <FaEdit />
                       </button>

@@ -248,6 +248,7 @@ export const useProduct = () => {
         method: "GET",
         url: `${conf.apiBaseUrl}products/getAvailableQuantityOfProduct?${params}`,
       });
+      console.log("params", params);
       if (res) {
         setGetAvailableQuantityOfProductById(res);
       }
