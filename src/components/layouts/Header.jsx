@@ -9,6 +9,7 @@ import { adminAuthState } from "../../state/authenticatedState/authenticatedStat
 import useLogin from "../../hooks/auth/useLogin";
 import { useSetRecoilState } from "recoil";
 import NotificationPopUp from "../../pages/modules/notification/NotificationPopUp"
+import useAdminProfile from "../../hooks/auth/useAdminProfile";
 
 const Header = () => {
   const navigate = useNavigate();
