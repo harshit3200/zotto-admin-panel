@@ -1,13 +1,24 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
-import { Link, useNavigate } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
-import dropDown from "../../../assets/dropDown.svg";
 import productImg from "../../../assets/product.png";
+import PagePath from "../../../components/PagePath";
+import useProduct from "../../../hooks/product/useProduct";
 
 const EditProductDetails = () => {
   const [currentIndex, setCurrentIndex] = useState(0); // Track current Product index
+  const { fetchAllBrands, brands, fetchAllSizes, sizes } = useProduct();
+
+  useEffect(() => {
+    fetchAllBrands();
+  }, []);
+
+  useEffect(() => {
+    fetchAllSizes();
+  }, []);
+
+  console.log("Branches:", brands);
+  console.log("Sizes:", sizes);
 
   // Sample Product data
   const [Products, setProducts] = useState([
@@ -28,7 +39,7 @@ const EditProductDetails = () => {
   };
 
   const handleSubmit = () => {
-    const Product = Products[currentIndex]; // Get the current Product to validate
+    const Product = Products[currentIndex];
     if (
       !Product.ProductName ||
       !Product.ProductCategory ||
@@ -49,8 +60,8 @@ const EditProductDetails = () => {
   const [selectedBrand, setSelectedBrand] = useState("Whisper ");
   const [selectedSize, setSelectedSize] = useState("XL");
 
-  const brand = ["brand1 ", "brand2", "brand3", "brand4"];
-  const sizes = ["Small", "Medium", "Large", "X-Large"];
+  // const brand = ["brand1 ", "brand2", "brand3", "brand4"];
+  // const sizes = ["Small", "Medium", "Large", "X-Large"];
 
   const handleSelectBrand = (brand) => {
     setSelectedBrand(brand);
@@ -64,26 +75,19 @@ const EditProductDetails = () => {
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <Link to="/products">
-          <img
-            src={LeftArrow}
-            alt=""
-            className="size-10 font-bold cursor-pointer"
-          />
-        </Link>
-        <h1 className="text-3xl my-4 font-[500]">Edit Product Details</h1>
-      </div>
+      <PagePath text="Edit Product Details" path="/products" />
+
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
         {/* First row */}
+        {/* Select Brand */}
         <div className="px-6">
-          <h2 className="font-medium  mb-1 text-lg capitalize">Select Brand</h2>
+          <h2 className="font-medium mb-1 text-lg capitalize">Select Brand</h2>
           <div className="border w-full rounded-md border-zinc-200 bg-white">
             <button
               onClick={() => setIsBrandOpen(!isBrandOpen)}
               className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
             >
-              {selectedBrand}
+              {selectedBrand || "Select Brand"}
               <span className="text-lg">
                 {isBrandOpen ? (
                   <MdOutlineKeyboardArrowUp className="size-6" />
@@ -92,10 +96,9 @@ const EditProductDetails = () => {
                 )}
               </span>
             </button>
-
             {isBrandOpen && (
               <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-                {brand.map((brand) => (
+                {brands.map((brand) => (
                   <p
                     key={brand}
                     className="hover:text-blue-600 cursor-pointer"

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import PagePath from "../../../components/PagePath";
 import useProduct from "../../../hooks/product/useProduct";
 import { useParams } from "react-router-dom";
+
 const ViewProductDetails = () => {
   const { id } = useParams();
   const { getProductById, productById } = useProduct();

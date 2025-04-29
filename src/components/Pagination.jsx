@@ -39,7 +39,8 @@ const Pagination = ({
   return (
     <div className="flex items-center justify-center bg-white p-2 gap-1 rounded-lg shadow-md mt-6 w-[500px] h-[50px]">
       {/* Previous Button */}
-      <button className="bg-white text-[#ff6584] border border-[#ff6584] font-light w-[100px] h-[30px] flex items-center justify-center rounded-lg hover:bg-[#ff6584] hover:text-white "
+      <button
+        className="bg-white text-[#ff6584] border border-[#ff6584] font-light w-[100px] h-[30px] flex items-center justify-center rounded-lg hover:bg-[#ff6584] hover:text-white "
         onClick={handlePrevClick}
         disabled={currentPage === 1}
       >
@@ -64,16 +65,21 @@ const Pagination = ({
             <button
               key={page}
               className={`w-[30px] h-[30px] flex items-center justify-center rounded-lg text-sm font-medium 
-                ${page === currentPage ? "bg-white text-[#ff6584]" : "bg-[#ff6584] text-white"
+                ${
+                  page === currentPage
+                    ? "bg-white text-[#ff6584]"
+                    : "bg-[#ff6584] text-white"
                 } hover:bg-[#ff6584] hover:text-white`}
               onClick={() => handlePageClick(page)}
             >
               {page}
             </button>
-          ))}
+          )
+        )}
       </div>
       {/* Next Button */}
-      <button className="bg-white text-[#ff6584] border border-[#ff6584] font-light w-[100px] h-[30px] flex items-center justify-center rounded-lg hover:bg-[#ff6584] hover:text-white "
+      <button
+        className="bg-white text-[#ff6584] border border-[#ff6584] font-light w-[100px] h-[30px] flex items-center justify-center rounded-lg hover:bg-[#ff6584] hover:text-white "
         onClick={handleNextClick}
         disabled={currentPage === totalPage}
       >
