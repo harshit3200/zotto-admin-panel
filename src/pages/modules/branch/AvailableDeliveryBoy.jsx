@@ -183,10 +183,12 @@ const AvailableDeliveryBoy = ({
               <>
                 <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.name}</td>
+                <td className="py-3 px-6 text-[#262626]">
+                  {row.deliveryBoyName}
+                </td>
                 <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.address}</td>
+                <td className="py-3 px-6 text-[#262626]">{row.Address}</td>
               </>
             )}
           />

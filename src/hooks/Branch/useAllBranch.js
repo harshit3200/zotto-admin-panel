@@ -22,7 +22,7 @@ function useAllBranch() {
     try {
       const res = await fetchData({
         method: "GET",
-        url: `https://womens-care-be.onrender.com/api/branch/getAllBranches`
+        url: `https://womens-care-be.onrender.com/api/branch/getAllBranches?page=1&limit=10&sortBy=createdAt&sortOrder=desc`
       });
       if (res) {
         setBranches(res?.branches || []);
@@ -47,6 +47,10 @@ function useAllBranch() {
   const addBranch = async (data) => {
     setLoading(true);
     try {
+      const servicePincodeArray = Array.isArray(data.servicePinCode)
+        ? data.servicePinCode
+        : data.servicePinCode.split(",").map((p) => p.trim());
+
       const res = await fetchData({
         method: "POST",
         url: `https://womens-care-be.onrender.com/api/branch/createBranch`,
@@ -58,7 +62,7 @@ function useAllBranch() {
           password: data.password,
           phoneNumber: data.phoneNumber,
           fullAddress: data.fullAddress,
-          servicePincode: data.servicePincode
+          servicePinCode: servicePincodeArray
         }
       });
 
@@ -169,24 +173,6 @@ function useAllBranch() {
     } finally {
       setLoading(false); // Stop loading
     }
-    // const updateBranch = async (id, data) => {
-    //   setLoading(true);
-    //   try {
-    //     const res = await fetchData({
-    //       method: "PUT",
-    //       url: `https://womens-care-be.onrender.com/api/branch/updateBranch/${id}`,
-    //       data
-    //     });
-    //     if (res?.data) {
-    //       toast.success("Branch updated successfully!");
-    //     }
-    //   } catch (error) {
-    //     console.error("Error updating branch:", error);
-    //     toast.error("Failed to update branch.");
-    //   } finally {
-    //     setLoading(false);
-    //   }
-    // };
   };
 
   return {

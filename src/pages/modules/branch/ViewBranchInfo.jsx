@@ -134,15 +134,15 @@ const ViewBranchInfo = () => {
   const infoData = [
     { label: "Phone Number:", value: branch?.phoneNumber || "N/A" },
     { label: "Address:", value: branch?.address || "N/A" },
-    { label: "Service Pin Code:", value: branch?.servicePinCode || "N/A" },
+    { label: "Service Pin Code:", value: branch?.servicePinCode || "N/A" }
     // Access delivery boy email from the correct location
-    {
-      label: "Email:",
-      value: availableDeliveryBoys?.[0]?.emailAddress || "N/A"
-    },
-    { label: "Service Pin Code:", value: branch?.servicePinCode || "N/A" },
-    { label: "Total Staff:", value: branch?.totalStaff || "N/A" },
-    { label: "Open Since:", value: branch?.openSince || "N/A" }
+    // {
+    //   label: "Email:",
+    //   value: availableDeliveryBoys?.[0]?.emailAddress || "N/A"
+    // },
+    // { label: "Service Pin Code:", value: branch?.servicePinCode || "N/A" },
+    // { label: "Total Staff:", value: branch?.totalStaff || "N/A" },
+    // { label: "Open Since:", value: branch?.openSince || "N/A" }
   ];
 
   if (!branch) {

@@ -171,7 +171,7 @@ const AvailableProductDetails = ({
             rowClass="text-sm border-b border-[#EEEEEE]"
             renderRow={(row, i) => (
               <>
-                <td className="py-3 px-6 text-[#262626]">{row.id}</td>
+                <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.productCode}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.brand}</td>
                 <td className="py-3 px-6 text-[#262626]">{row.productName}</td>
