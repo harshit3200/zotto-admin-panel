@@ -1,21 +1,44 @@
+import { useParams } from "react-router-dom";
 import Navigator from "../../../components/Navigator";
 import PagePath from "../../../components/PagePath";
 import Table from "../../../components/Table";
-
-const productColumns = [
-  "Sr.No",
-  "Product Name",
-  "Customer Name",
-  "Total Amount",
-];
-
-const productRows = [
-  { id: "1", name: "Product A", customer: "John Doe", amount: "$100" },
-  { id: "2", name: "Product B", customer: "Jane Smith", amount: "$150" },
-  { id: "3", name: "Product C", customer: "Alice Johnson", amount: "$200" },
-];
+import usePayments from "../../../hooks/payments/usePayments";
+import { useEffect } from "react";
 
 const ViewPayment = () => {
+
+  const {fetchPaymentDetails, paymentDetails} = usePayments();
+  const { id } = useParams();
+  
+  useEffect(() => {
+    if(id)
+    fetchPaymentDetails(id);
+  },[id]);
+  console.log(id,paymentDetails);
+
+  const productColumns = [
+    "SR.No",
+    "Product Name",
+    "Customer Name",
+    "Total Amount",
+  ]
+
+  const productRows = paymentDetails?.paymentHistory?.map((payments,index) => ({
+    id: index +1,
+    name: payments.productName,
+    customer: payments.customerName,
+    amount: payments.totalAmount
+  }))
+  
+  
+  
+  /* [
+    { id: "1", name: "Product A", customer: "John Doe", amount: "$100" },
+    { id: "2", name: "Product B", customer: "Jane Smith", amount: "$150" },
+    { id: "3", name: "Product C", customer: "Alice Johnson", amount: "$200" },
+  ] */
+
+  
   return (
     <div className="">
     <PagePath text="View Payment" path="/payments" />
@@ -29,14 +52,14 @@ const ViewPayment = () => {
           Delivery Boy Name:
         </span>
         <span className="font-normal text-xl font-poppins text-[#262626]">
-          Aditya Nikam
+          {paymentDetails?.deliveryBoy?.fullName}
         </span>
 
         <span className="font-medium text-xl font-poppins text-[#262626]">
           Date:
         </span>
         <span className="font-normal text-xl font-poppins text-[#262626]">
-          08/05/2024
+          {paymentDetails?.deliveryBoy?.Date}
         </span>
       </div>
 
@@ -83,7 +106,7 @@ const ViewPayment = () => {
               Grand Total
             </h1>
             <p className="h-[65px] flex items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
-              32000
+             {paymentDetails?.grandTotal}
             </p>
           </div>
         </div>

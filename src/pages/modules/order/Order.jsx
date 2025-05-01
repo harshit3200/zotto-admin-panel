@@ -37,6 +37,7 @@ const Order = () => {
 
   const handleSearch = (e) => {
     const rawDate = e.target.value;
+    console.log(rawDate);
     const formattedDate = rawDate
       ? new Date(rawDate).toLocaleDateString("en-GB")
       : "";

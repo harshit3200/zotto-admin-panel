@@ -177,7 +177,7 @@ const handleSelect = (state) => {
               id="feedback"
               placeholder="Enter Feeback"
              {...formik.getFieldProps("feedback")}
-              className="w-full p-4 border lg:text-lg md:text-lg text-sm border-gray-300 rounded"
+              className="w-full p-4 border lg:text-lg md:text-lg text-sm border-gray-300 rounded h-[20vh]"
             >
             </textarea>
             {formik.touched.feedback && formik.errors.feedback && (
