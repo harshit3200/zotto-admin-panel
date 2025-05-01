@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import useOrder from "../../../hooks/order/useOrder";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
 import Pagination from "../../../components/Pagination";
+import PagePath2 from "../../../components/PagePath2";
 
 const Order = () => {
   const { fetchOrders, orders } = useOrder();
@@ -56,21 +57,14 @@ const Order = () => {
 
   return (
     <div className="p-2 relative">
-      <div className="flex items-center px-5 py-4">
-        <h1 className="text-2xl font-[500] mr-20">Order</h1>
-        <div className="flex justify-between items-center ">
-          <div className="flex gap-2 items-center ">
-            <label>Search:</label>
-            <input
-              type="date"
-              className="border p-2 rounded-lg h-8"
-              placeholder="Search products..."
-              value={search}
-              onChange={handleSearch}
-            />
-          </div>
-        </div>
-      </div>
+      <PagePath2
+        title="Order"
+        showSearch={true}
+        searchTerm={search}
+        handleSearchTerm={handleSearch}
+        inputType="date"
+        showAddButton={false}
+      />
       <div className="bg-white my-3  gap-4 text-gray-600 font-semibold p-5">
         <h1 className="ml-1">Select Branch</h1>
         <div className="mx-auto mt-6 border rounded-md border-zinc-200 bg-white">

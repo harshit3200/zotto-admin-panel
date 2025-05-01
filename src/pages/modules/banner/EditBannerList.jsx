@@ -11,6 +11,9 @@ const EditBannerList = () => {
   const { fetchBannerById, bannerById, updateBannerById,  resetBannerdetails } = useBanner();
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState(null);
+  const [ previewurl, setPreviewUrl ] = useState(null);
+
+  
 
   useEffect(() => {
     if (id) {
@@ -40,6 +43,17 @@ const EditBannerList = () => {
       navigate("/banner");
     },
   });
+
+  useEffect(() => {
+    if (formik.values.image instanceof File) {
+      const tempUrl = URL.createObjectURL(formik.values.image);
+      setPreviewUrl(tempUrl);
+  
+      return () => URL.revokeObjectURL(tempUrl);
+    } else {
+      setPreviewUrl(null); 
+    }
+  }, [formik.values.image]);
 
   const handleFileChange = (e) => {
     setSelectedFile(e.currentTarget.files[0]);
@@ -99,11 +113,15 @@ const EditBannerList = () => {
                 />
               ))}
           </div> */}
-          <img
-            src={formik.values.image}
-            alt=""
-            className="lg:size-40 md:size-30 size-25 my-5 mx-4"
-          />
+        <img
+  src={
+    formik.values.image instanceof File
+      ? previewurl
+      : bannerById?.image || banneroner
+  }
+  alt="Selected"
+  className="lg:size-40 md:size-30 size-25 my-5 mx-4"
+/>
         </div>
 
         {/* Title */}

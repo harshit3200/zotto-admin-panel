@@ -19,6 +19,7 @@ const useCustomer = () => {
     useRecoilState(customerGenderAtom);
 
   const fetchCustomers = async (limit, page, search, branch,sortOrder) => {
+    setCustomerDetails(null);
     setLoading(true);
     try {
       const params = new URLSearchParams({
