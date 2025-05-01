@@ -39,7 +39,7 @@ const AssignProductToBranch = () => {
     "getAvailableQuantityOfProductById",
     getAvailableQuantityOfProductById
   );
-
+  
   console.log("Branches:", branches);
   console.log("Available Product By Id:", availableProductById);
 

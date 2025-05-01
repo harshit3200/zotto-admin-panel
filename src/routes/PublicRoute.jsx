@@ -397,7 +397,7 @@ const PublicRoute = () => {
 
         {/* Settings  */}
         <Route
-          path="/payments/viewpayments"
+          path="/payments/viewpayments/:id"
           element={
             <Layout>
               <ViewPayment />
