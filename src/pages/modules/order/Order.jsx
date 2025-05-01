@@ -40,6 +40,7 @@ const Order = () => {
     const formattedDate = rawDate
       ? new Date(rawDate).toLocaleDateString("en-GB")
       : "";
+      console.log("formattedDate", formattedDate);
     setSearch(formattedDate);
     fetchOrders(limit, page, selectedBranch, formattedDate, sortOrder);
   };
