@@ -88,7 +88,7 @@ const onItemsPerPageChange = (data) => {
     const formattedDate = date
       ? new Date(date).toLocaleDateString("en-GB")
       : "";
-   setDate(formattedDate);
+   setDate(date);
    fetchPaymentList(limit,paymentMethod,formattedDate);
   }
 
