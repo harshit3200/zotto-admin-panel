@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
-import { Link } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
 import useProduct from "../../../hooks/product/useProduct";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -10,6 +8,17 @@ import PagePath from "../../../components/PagePath";
 
 const AddProduct = () => {
   const [imageInputs, setImageInputs] = useState([null]);
+  const [isBrandOpen, setIsBrandOpen] = useState(false);
+  const [isSizeOpen, setIsSizeOpen] = useState(false);
+
+  const { fetchAllBrands, brands, fetchAllSizes, sizes, createProduct } =
+    useProduct();
+
+  useEffect(() => {
+    fetchAllBrands();
+    fetchAllSizes();
+  }, []);
+
   const formik = useFormik({
     initialValues: {
       brand: "",
@@ -55,18 +64,6 @@ const AddProduct = () => {
       console.log(values);
     },
   });
-
-  // select brand
-  const [isBrandOpen, setIsBrandOpen] = useState(false);
-  const [isSizeOpen, setIsSizeOpen] = useState(false);
-
-  const { fetchAllBrands, brands, fetchAllSizes, sizes, createProduct } =
-    useProduct();
-
-  useEffect(() => {
-    fetchAllBrands();
-    fetchAllSizes();
-  }, []);
 
   const handleAddImageInput = () => {
     setImageInputs([...imageInputs, null]);

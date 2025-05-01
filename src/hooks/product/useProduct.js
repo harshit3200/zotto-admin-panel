@@ -9,7 +9,7 @@ import {
   getProductByIdAtom,
   getBranchesAtom,
   getAvailableProductQuantityByIdAtom,
-  getAvailableQuantityOfProductByIdAtom,
+  availableQuantityOfProductAtom,
 } from "../../state/productState/productState";
 import { toast } from "react-toastify";
 
@@ -25,15 +25,14 @@ export const useProduct = () => {
   const [availableProductById, setAvailableProductById] = useRecoilState(
     getAvailableProductQuantityByIdAtom
   );
-  const [
-    getAvailableQuantityOfProductById,
-    setGetAvailableQuantityOfProductById,
-  ] = useRecoilState(getAvailableQuantityOfProductByIdAtom);
+  const [availableQuantityOfProduct, setAvailableQuantityOfProduct] =
+    useRecoilState(availableQuantityOfProductAtom);
 
   // All Products
   const fetchAllProducts = async (limit, page, search) => {
     setLoading(true);
     setProductById([]);
+    setAvailableQuantityOfProduct(null);
     try {
       const params = new URLSearchParams({
         limit: limit,
@@ -237,7 +236,7 @@ export const useProduct = () => {
   };
 
   // Get Available Quantity of Branch By Id
-  const getAvailableQuantityOfBranchById = async (branchId, productId) => {
+  const fetchAvailableQuantityOfBranch = async (branchId, productId) => {
     setLoading(true);
     const params = new URLSearchParams({
       branchId: branchId,
@@ -250,7 +249,8 @@ export const useProduct = () => {
       });
       console.log("params", params);
       if (res) {
-        setGetAvailableQuantityOfProductById(res);
+        setAvailableQuantityOfProduct(res);
+        return res;
       }
     } catch (error) {
       console.error(
@@ -284,6 +284,29 @@ export const useProduct = () => {
     }
   };
 
+  const assignProductToBranch = async (data) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "PUT",
+        url: `${conf.apiBaseUrl}products/assignProductToBranch`,
+        data,
+      });
+
+      if (res?.success) {
+        toast.success(res.message);
+      } else {
+        console.error("Update failed:", res);
+        toast.error(res.message || "Update failed");
+      }
+    } catch (error) {
+      console.error("Error updating:", error);
+      toast.error(error?.response?.data?.error || "Update failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     fetchAllProducts,
     fetchAllBrands,
@@ -292,8 +315,8 @@ export const useProduct = () => {
     getAvailableProductById,
     addProductQuantityById,
     removeProductQuantityById,
-    getAvailableQuantityOfBranchById,
-    getAvailableQuantityOfProductById,
+    fetchAvailableQuantityOfBranch,
+    availableQuantityOfProduct,
     availableProductById,
     branches,
     updateProduct,
@@ -301,6 +324,7 @@ export const useProduct = () => {
     productById,
     createProduct,
     deleteProductById,
+    assignProductToBranch,
     sizes,
     brands,
     allProducts,
