@@ -59,7 +59,7 @@ const Payments = () => {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [selectedBranch, setSelectedBranch] = useState("Select");
   const [isOpen, setIsOpen] = useState(false);
-const {fetchPaymentList, loading, paymentList, fetchPaymentStatus, paymentStatus} = usePayments();
+const {fetchPaymentList, loading, paymentList, fetchPaymentStatus, paymentStatus,resetViewPayment} = usePayments();
 const [limit, setLimit] = useState("10");
 const [paymentMethod, setPaymentMethod] = useState("");
 const [date, setDate] = useState("");
@@ -77,29 +77,22 @@ const onItemsPerPageChange = (data) => {
 };
 
   const handleSelect = (status) => {
+    setPaymentMethod(status);
     fetchPaymentList(limit,status,date);
     setSelectedBranch(status);
     setIsOpen(false);
   };
 
-  const handlePageChange = (newPage) => {
-    if (newPage > 0 && newPage <= totalPages) setPage(newPage);
-  };
+  const handleDate = (date) => {
+    console.log(date);
+    const formattedDate = date
+      ? new Date(date).toLocaleDateString("en-GB")
+      : "";
+   setDate(formattedDate);
+   fetchPaymentList(limit,paymentMethod,formattedDate);
+  }
 
-  // Filter rows based on date and selected payment mode
-  const filteredRows = rows.filter((row) => {
-    const matchesDate = row.date.includes(search);
-    const matchesPayment =
-      selectedBranch === "Select" || row.paymentMode === selectedBranch;
-    return matchesDate && matchesPayment;
-  });
 
-  const paginatedRows = filteredRows.slice(
-    (page - 1) * rowsPerPage,
-    page * rowsPerPage
-  );
-
-  const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
 
   return (
     <div className="w-full">
@@ -145,8 +138,8 @@ const onItemsPerPageChange = (data) => {
               </h2>
               <input
                 type="date"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                value={date}
+                onChange={(e) => handleDate(e.target.value)}
                 className="w-full px-4 py-4 border rounded-md border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
               />
             </div>
@@ -179,7 +172,12 @@ const onItemsPerPageChange = (data) => {
                     <td className="py-3 px-4 text-center font-[500]">{payment?.deliveryBoyName}</td>
                     <td className="py-3 px-4 text-center font-[500]">{payment?.status}</td>
                     <td className="py-3 px-4 text-center font-[500] flex items-center justify-center"> 
-                      <button onClick={() => {navigate(`/payments/viewpayments/${payment._id}`)}}>
+                      <button
+                      className=""
+                      onClick={() => {
+                        navigate(`/payments/viewpayments/${payment.deliveryBoyId}`)
+                        resetViewPayment()
+                        }}>
                         <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
                       </button>
                        

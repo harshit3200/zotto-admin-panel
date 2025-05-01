@@ -24,7 +24,7 @@ const AssignProductToBranch = () => {
   const [isBranchOpenSecond, setIsBranchOpenSecond] = useState(false);
   const [selectedBranchSecond, setSelectedBranchSecond] =
     useState("Select Branch");
-
+  const [branchId, setBranchId] = useState(null);
   useEffect(() => {
     fetchAllBranches();
   }, []);
@@ -34,23 +34,23 @@ const AssignProductToBranch = () => {
       getAvailableProductById(id);
     }
   }, [id]);
+  console.log(getAvailableQuantityOfProductById);
 
-  console.log(
-    "getAvailableQuantityOfProductById",
-    getAvailableQuantityOfProductById
-  );
-  
   console.log("Branches:", branches);
   console.log("Available Product By Id:", availableProductById);
 
-  const handleSelectBranch = (branchName) => {
+  const handleSelectBranch = (branchName, branch) => {
     setSelectedBranch(branchName);
+    setBranchId(branch._id);
     setIsBranchOpen(false);
+    // getAvailableQuantityOfBranchById(branchId, id);
   };
 
-  const handleSelectBranchSecond = (branchName) => {
+  const handleSelectBranchSecond = (branchName, branch) => {
     setSelectedBranchSecond(branchName);
+    setBranchId(branch._id);
     setIsBranchOpenSecond(false);
+    // getAvailableQuantityOfBranchById(branchId, id);
   };
 
   return (
@@ -92,7 +92,9 @@ const AssignProductToBranch = () => {
                   <p
                     key={branch.branchId || branch.branchName}
                     className="hover:text-blue-600 cursor-pointer"
-                    onClick={() => handleSelectBranch(branch.branchName)}
+                    onClick={() =>
+                      handleSelectBranch(branch.branchName, branch)
+                    }
                   >
                     {branch.branchName}
                   </p>
@@ -109,6 +111,7 @@ const AssignProductToBranch = () => {
             id="alreadyAvailable"
             className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-full"
             placeholder="100"
+            // value={getAvailableQuantityOfProductById?.availableQuantity}
           />
         </div>
 
@@ -148,7 +151,9 @@ const AssignProductToBranch = () => {
                   <p
                     key={branch.branchId || branch.branchName}
                     className="hover:text-blue-600 cursor-pointer"
-                    onClick={() => handleSelectBranchSecond(branch.branchName)}
+                    onClick={() =>
+                      handleSelectBranchSecond(branch.branchName, branch)
+                    }
                   >
                     {branch.branchName}
                   </p>
@@ -165,6 +170,7 @@ const AssignProductToBranch = () => {
             id="alreadyAvailableSecond"
             className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-full"
             placeholder="0"
+            // value={getAvailableQuantityOfProductById?.availableQuantity}
           />
         </div>
 

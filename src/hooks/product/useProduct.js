@@ -248,6 +248,7 @@ export const useProduct = () => {
         method: "GET",
         url: `${conf.apiBaseUrl}products/getAvailableQuantityOfProduct?${params}`,
       });
+      console.log("params", params);
       if (res) {
         setGetAvailableQuantityOfProductById(res);
       }
@@ -255,6 +256,28 @@ export const useProduct = () => {
       console.error(
         "Error fetching get Available Product Quantity by ID:",
         error
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateProduct = async (id, data) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "PUT",
+        url: `${conf.apiBaseUrl}products/updateProduct/${id}`,
+        data,
+      });
+      if (res) {
+        setLoading(false);
+        toast.success(res?.message);
+      }
+    } catch (error) {
+      console.error("Error updating product:", error);
+      toast.error(
+        error.response?.data?.message || "An unexpected error occurred."
       );
     } finally {
       setLoading(false);
@@ -273,6 +296,7 @@ export const useProduct = () => {
     getAvailableQuantityOfProductById,
     availableProductById,
     branches,
+    updateProduct,
     getProductById,
     productById,
     createProduct,

@@ -69,8 +69,12 @@ const usePayments = () => {
     }
   };
 
+  const resetViewPayment = () => {
+    setPaymentDetails([]);
+  }
+
   return {
     fetchPaymentDetails, fetchPaymentList, fetchPaymentStatus, loading, paymentList, paymentDetails,
-    paymentStatus };
+    paymentStatus, resetViewPayment };
 };
 export default usePayments;

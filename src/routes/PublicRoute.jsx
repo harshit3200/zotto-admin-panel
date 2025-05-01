@@ -247,7 +247,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/products/editProduct"
+          path="/products/editProduct/:id"
           element={
             <Layout>
               <EditProductDetails />

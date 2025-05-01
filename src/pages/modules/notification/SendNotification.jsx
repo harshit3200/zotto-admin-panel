@@ -78,7 +78,7 @@ const SendNotification = () => {
     }
     
     return (
-        <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
+        <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 ">
             <PagePath text="Send Notification" />
             <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
                 {/* First row */}
@@ -144,7 +144,7 @@ const SendNotification = () => {
                     </div>
                 </div>
 
-                <div className="bg-white p-4 gap-4 text-gray-600 font-semibold">
+                <div className="bg-white p-6 gap-4 text-gray-600 font-semibold">
                     {/* <h1 className="ml-1">Select Branch</h1> */}
                     <h2 className="font-medium text-lg text-black capitalize">Select User Type</h2>
 
