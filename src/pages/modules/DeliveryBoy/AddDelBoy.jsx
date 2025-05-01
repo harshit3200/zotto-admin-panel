@@ -252,7 +252,6 @@ const AddDelBoy = () => {
                   type="button"
                   id="Branch"
                   name="Branch"
-
                   onClick={() => setIsOpen(!isOpen)}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -297,6 +296,7 @@ const AddDelBoy = () => {
                   onChange={handleFileChange}
                   onBlur={formik.handleBlur}
                 />
+                
                 {formik.errors.Image && formik.touched.Image && (
                   <p className="text-red-500">{formik.errors.Image}</p>
                 )}
@@ -312,10 +312,10 @@ const AddDelBoy = () => {
           <button
             type="submit"
             className="bg-[#FF6584] hover:bg-red-600 text-white font-semibold py-3 px-10 rounded-md"
-          
-             disabled={formik.isSubmitting}
-            >
-              {formik.isSubmitting ? "Submitting..." : "Add Delivery Boy"}
+
+            disabled={formik.isSubmitting}
+          >
+            {formik.isSubmitting ? "Submitting..." : "Add Delivery Boy"}
           </button>
         </div>
       </form>

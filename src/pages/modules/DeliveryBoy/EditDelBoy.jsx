@@ -24,7 +24,7 @@ const EditDelBoy = () => {
     const [limit, setLimit] = useState(10);
     const [branch, setBranch] = useState("")
 
-    const { fetchDeliveryBoyDetails, deliveryBoyDetails, updateDeliveryBoy, resetSuppliers } = useDeliveryBoy()
+    const { fetchDeliveryBoyDetails, deliveryBoyDetails, updateDeliveryBoy, resetDeliveryBoys } = useDeliveryBoy()
     const { id } = useParams();
     const formik = useFormik({
         enableReinitialize: true,
@@ -99,7 +99,7 @@ const EditDelBoy = () => {
                 <Link to="/deliveryboy">
                     <img
                         onClick={() => {
-                            resetSuppliers();
+                           resetDeliveryBoys();
                         }}
                         src={LeftArrow}
                         alt=""

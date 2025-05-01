@@ -35,7 +35,7 @@ const useDeliveryBoy = () => {
         
       }
     } catch (error) {
-      toast.error("An error occurred while fetching the suppliers.");
+      toast.error("An error occurred while fetching the Delivery Boys.");
     } finally {
       setLoading(false);
     }
@@ -111,7 +111,7 @@ const useDeliveryBoy = () => {
     setLoading(true);
     try {
       const res = await fetchData({
-        method: "DELETE",
+        method: "PUT",
         url: `${conf.apiBaseUrl}deliveryBoy/deleteDeliveryBoy/${id}`,
       });
       if (res) {
@@ -127,7 +127,7 @@ const useDeliveryBoy = () => {
     }
   };
 
-  const resetSuppliers = () => {
+  const resetDeliveryBoys = () => {
     return setdeliveryBoyDetails(null);
   };
   return {
@@ -138,7 +138,7 @@ const useDeliveryBoy = () => {
     deliveryBoyDetails,
     updateDeliveryBoy,
     deleteDeliveryBoy,
-    resetSuppliers  
+    resetDeliveryBoys  
   };
 };
 

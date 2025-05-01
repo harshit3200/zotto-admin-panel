@@ -199,7 +199,7 @@ const DelBoyList = () => {
                 of {deliveryBoys?.totalDeliveryBoys} Entries
               </>
             ) : (
-              "Delivery Boy Not Found"
+              "Loading..... "
             )}
           </p>
 

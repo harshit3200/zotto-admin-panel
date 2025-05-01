@@ -6,7 +6,7 @@ import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
 
 const ViewDelInfo = () => {
   // Sample customer data from the AddDelBoy component
-  const { fetchDeliveryBoyDetails, resetSuppliers, deliveryBoyDetails } = useDeliveryBoy()
+  const { fetchDeliveryBoyDetails, resetDeliveryBoys, deliveryBoyDetails } = useDeliveryBoy()
 
 
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ const ViewDelInfo = () => {
             alt="Back Arrow"
             className="size-10 font-bold cursor-pointer"
             onClick={() => {
-              resetSuppliers();
+              resetDeliveryBoys();
             }} />
         </Link>
         <h1 className="text-2xl my-4 font-[500]">View Delivery Boy Info</h1>
