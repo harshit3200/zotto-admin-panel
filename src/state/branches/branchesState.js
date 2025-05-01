@@ -9,7 +9,10 @@ export const Allbranches = atom({
 });
 
 export const branchByIdAtom = atom({
-  key: "branchesById",
-  default: [],
-  effects_UNSTABLE: [persistAtom]
+  key: "branchByIdAtom",
+  default: {
+    branch: {},
+    availableDeliveryBoys: [],
+    availableProductDetails: []
+  }
 });
