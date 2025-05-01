@@ -296,7 +296,16 @@ const AddDelBoy = () => {
                   onChange={handleFileChange}
                   onBlur={formik.handleBlur}
                 />
-                
+                <div className="flex items-center my-3  gap-2">
+                  {formik.values.Image && (
+                    <img
+                      src={typeof formik.values.Image === "string" ? formik.values.Image : URL.createObjectURL(formik.values.Image)}
+                      alt="Delivery Boy"
+                      className="size-28 font-bold cursor-pointer"
+                    />
+                  )}
+                </div>
+
                 {formik.errors.Image && formik.touched.Image && (
                   <p className="text-red-500">{formik.errors.Image}</p>
                 )}

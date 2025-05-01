@@ -99,7 +99,7 @@ const EditDelBoy = () => {
                 <Link to="/deliveryboy">
                     <img
                         onClick={() => {
-                           resetDeliveryBoys();
+                            resetDeliveryBoys();
                         }}
                         src={LeftArrow}
                         alt=""
@@ -109,227 +109,227 @@ const EditDelBoy = () => {
                 <h1 className="text-2xl my-4 font-[500]">Edit Delivery Boy</h1>
             </div>
             {deliveryBoyDetails ? (
-            <form onSubmit={formik.handleSubmit}>
-                <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">Image (Optional)</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="file"
-                                    id="Image"
-                                    name="Image"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    onChange={(event) => {
-                                        formik.setFieldValue("Image", event.currentTarget.files[0]);
-                                    }}
-                                    onBlur={formik.handleBlur}
-                                />
-                            </div>
-                            <div className="flex items-center my-3  gap-2">
-                                {formik.values.Image && (
-                                    <img
-                                        src={typeof formik.values.Image === "string" ? formik.values.Image : URL.createObjectURL(formik.values.Image)}
-                                        alt="Delivery Boy"
-                                        className="size-28 font-bold cursor-pointer"
+                <form onSubmit={formik.handleSubmit}>
+                    <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">Image (Optional)</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="file"
+                                        id="Image"
+                                        name="Image"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        onChange={(event) => {
+                                            formik.setFieldValue("Image", event.currentTarget.files[0]);
+                                        }}
+                                        onBlur={formik.handleBlur}
                                     />
+                                </div>
+                                <div className="flex items-center my-3  gap-2">
+                                    {formik.values.Image && (
+                                        <img
+                                            src={typeof formik.values.Image === "string" ? formik.values.Image : URL.createObjectURL(formik.values.Image)}
+                                            alt="Delivery Boy"
+                                            className="size-28 font-bold cursor-pointer"
+                                        />
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                        {/* Full Name */}
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">Full Name</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="text"
+                                        id="FullName"
+                                        name="FullName"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        placeholder="Enter Full Name"
+                                        value={formik.values.FullName}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+
+                                    />
+                                </div>
+                                {formik.touched.FullName && formik.errors.FullName && (
+                                    <div className="text-red-500">{formik.errors.FullName}</div>
                                 )}
                             </div>
                         </div>
-                    </div>
-                    {/* Full Name */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">Full Name</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="text"
-                                    id="FullName"
-                                    name="FullName"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    placeholder="Enter Full Name"
-                                    value={formik.values.FullName}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
 
-                                />
-                            </div>
-                            {formik.touched.FullName && formik.errors.FullName && (
-                                <div className="text-red-500">{formik.errors.FullName}</div>
-                            )}
-                        </div>
-                    </div>
+                        {/* Email Address */}
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">Email Address</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="text"
+                                        id="Email"
+                                        name="Email"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        placeholder="Enter Email Address"
+                                        value={formik.values.Email}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
 
-                    {/* Email Address */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">Email Address</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="text"
-                                    id="Email"
-                                    name="Email"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    placeholder="Enter Email Address"
-                                    value={formik.values.Email}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-
-                                />
-                            </div>
-                            {formik.touched.Email && formik.errors.Email && (
-                                <div className="text-red-500">{formik.errors.Email}</div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Phone Number */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">Phone Number</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="text"
-                                    id="PhoneNumber"
-                                    name="PhoneNumber"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    placeholder="Enter Phone Number"
-                                    value={formik.values.PhoneNumber}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-                                />
-                            </div>
-                            {formik.touched.PhoneNumber && formik.errors.PhoneNumber && (
-                                <div className="text-red-500">{formik.errors.PhoneNumber}</div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* User ID */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">User ID</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="text"
-                                    id="UserId"
-                                    name="UserId"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    placeholder="Enter User ID"
-                                    value={formik.values.UserId}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-
-                                />
-                            </div>
-                            {formik.touched.UserId && formik.errors.UserId && (
-                                <div className="text-red-500">{formik.errors.UserId}</div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Password */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">Password</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="password"
-                                    id="Password"
-                                    name="Password"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    placeholder="Enter Password"
-                                    value={formik.values.Password}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-
-                                />
-                            </div>
-                            {formik.touched.Password && formik.errors.Password && (
-                                <div className="text-red-500">{formik.errors.Password}</div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Address */}
-                    <div className="flex flex-wrap items-center justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="font-medium text-lg capitalize">Address</h2>
-                            <div className="relative w-full">
-                                <input
-                                    type="text"
-                                    id="Address"
-                                    name="Address"
-                                    className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
-                                    placeholder="Enter Address"
-                                    value={formik.values.Address}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-
-                                />
-                            </div>
-                            {formik.touched.Address && formik.errors.Address && (
-                                <div className="text-red-500">{formik.errors.Address}</div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Select Branch */}
-                    <div className="flex flex-wrap items-center w-full justify-between gap-11 px-6">
-                        <div className="flex flex-col gap-2 w-full">
-                            <h2 className="font-medium text-lg capitalize">Select Branch</h2>
-                            <div className="relative w-full border border-gray-400">
-                                <button
-                                    type="button"
-                                    id="Branch"
-                                    name="Branch"
-
-                                    onClick={() => setIsOpen(!isOpen)}
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-                                    className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
-                                >
-                                    {selectedBranch || formik.values.Branch}
-                                    <span className="text-lg">
-                                        {isOpen ? (
-                                            <MdOutlineKeyboardArrowUp className="size-6" />
-                                        ) : (
-                                            <IoIosArrowDown />
-                                        )}
-                                    </span>
-                                </button>
-                                {isOpen && (
-                                    <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-                                        {branchNameDetails?.map((branch) => (
-                                            <p
-                                                key={branch._id}
-                                                className="hover:text-pink-500 cursor-pointer"
-                                                onClick={() => handleSelect(branch.branchName)}
-                                            >
-                                                {branch.branchName}
-                                            </p>
-                                        ))}
-                                    </div>
+                                    />
+                                </div>
+                                {formik.touched.Email && formik.errors.Email && (
+                                    <div className="text-red-500">{formik.errors.Email}</div>
                                 )}
                             </div>
                         </div>
-                    </div>
 
-                    {/* Submit Button */}
-                    <div className="flex gap-24 my-2 items-center w-full mx-6">
-                        <button
-                            type="submit"
-                            className="bg-[#FF6584] text-[#ffffff] px-20 py-2 rounded-md font-[500] text-lg"
-                            disabled={formik.isSubmitting}
-                        >
-                            {formik.isSubmitting ? "Updating..." : "Update Delivery Boy"}
-                        </button>
+                        {/* Phone Number */}
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">Phone Number</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="text"
+                                        id="PhoneNumber"
+                                        name="PhoneNumber"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        placeholder="Enter Phone Number"
+                                        value={formik.values.PhoneNumber}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+                                    />
+                                </div>
+                                {formik.touched.PhoneNumber && formik.errors.PhoneNumber && (
+                                    <div className="text-red-500">{formik.errors.PhoneNumber}</div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* User ID */}
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">User ID</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="text"
+                                        id="UserId"
+                                        name="UserId"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        placeholder="Enter User ID"
+                                        value={formik.values.UserId}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+
+                                    />
+                                </div>
+                                {formik.touched.UserId && formik.errors.UserId && (
+                                    <div className="text-red-500">{formik.errors.UserId}</div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Password */}
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">Password</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="password"
+                                        id="Password"
+                                        name="Password"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        placeholder="Enter Password"
+                                        value={formik.values.Password}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+
+                                    />
+                                </div>
+                                {formik.touched.Password && formik.errors.Password && (
+                                    <div className="text-red-500">{formik.errors.Password}</div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Address */}
+                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="font-medium text-lg capitalize">Address</h2>
+                                <div className="relative w-full">
+                                    <input
+                                        type="text"
+                                        id="Address"
+                                        name="Address"
+                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        placeholder="Enter Address"
+                                        value={formik.values.Address}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+
+                                    />
+                                </div>
+                                {formik.touched.Address && formik.errors.Address && (
+                                    <div className="text-red-500">{formik.errors.Address}</div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Select Branch */}
+                        <div className="flex flex-wrap items-center w-full justify-between gap-11 px-6">
+                            <div className="flex flex-col gap-2 w-full">
+                                <h2 className="font-medium text-lg capitalize">Select Branch</h2>
+                                <div className="relative w-full border border-gray-400">
+                                    <button
+                                        type="button"
+                                        id="Branch"
+                                        name="Branch"
+
+                                        onClick={() => setIsOpen(!isOpen)}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+                                        className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
+                                    >
+                                        {selectedBranch || formik.values.Branch}
+                                        <span className="text-lg">
+                                            {isOpen ? (
+                                                <MdOutlineKeyboardArrowUp className="size-6" />
+                                            ) : (
+                                                <IoIosArrowDown />
+                                            )}
+                                        </span>
+                                    </button>
+                                    {isOpen && (
+                                        <div className="px-4 py-2 border-t text-gray-700 space-y-2">
+                                            {branchNameDetails?.map((branch) => (
+                                                <p
+                                                    key={branch._id}
+                                                    className="hover:text-pink-500 cursor-pointer"
+                                                    onClick={() => handleSelect(branch.branchName)}
+                                                >
+                                                    {branch.branchName}
+                                                </p>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Submit Button */}
+                        <div className="flex gap-24 my-2 items-center w-full mx-6">
+                            <button
+                                type="submit"
+                                className="bg-[#FF6584] text-[#ffffff] px-20 py-2 rounded-md font-[500] text-lg"
+                                disabled={formik.isSubmitting}
+                            >
+                                {formik.isSubmitting ? "Updating..." : "Update Delivery Boy"}
+                            </button>
+                        </div>
                     </div>
-                </div>
-            </form>
-           ) : (
+                </form>
+            ) : (
                 <p>Loading...</p>
-              )}
+            )}
         </div>
     );
 };
