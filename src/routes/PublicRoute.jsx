@@ -199,7 +199,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/deliveryBoy/editDelBoy"
+          path="/deliveryBoy/editDelBoy/:id"
           element={
             <Layout>
               <EditDelBoy />
@@ -215,7 +215,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/deliveryBoy/viewDelInfo"
+          path="/deliveryBoy/viewDelInfo/:id"
           element={
             <Layout>
               <ViewDelInfo />
