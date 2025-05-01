@@ -11,7 +11,7 @@ import Pagination from "../../../components/Pagination";
 const CustomerTestimonial = () => {
     const [searchTerm, setSearchTerm] = useState('');
   const [searchQuery, setSearchQuery] = useState("");
-  const { fetchTestimonial, testimonial, deleteTestimonial } = UseTestimonial();
+  const { fetchTestimonial, testimonial, deleteTestimonial, resetTestimonial } = UseTestimonial();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const navigate= useNavigate();
@@ -120,7 +120,8 @@ const CustomerTestimonial = () => {
                   <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
                     <button
                       onClick={() => {
-                        navigate(`/customer-testimonial/edit/${customer._id}`)
+                        navigate(`/customer-testimonial/edit/${customer._id}`);
+                        resetTestimonial();
                       }}
                       className="text-red-500 cursor-pointer hover:text-red-700"
                     >

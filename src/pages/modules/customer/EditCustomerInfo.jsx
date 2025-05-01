@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
+import PagePath from "../../../components/PagePath";
 import useCustomer from "../../../hooks/customer/useCustomer";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
@@ -14,6 +14,7 @@ const EditCustomerInfo = () => {
     updateCustomer,
     fetchCustomerGender,
     customerGender,
+    
   } = useCustomer();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -95,15 +96,7 @@ const EditCustomerInfo = () => {
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <img
-          onClick={() => navigate("/customers")}
-          src={LeftArrow}
-          alt="Back"
-          className="size-8 font-bold cursor-pointer"
-        />
-        <h1 className="text-2xl my-4 font-[500]">Edit Customer Info</h1>
-      </div>
+      <PagePath text="Edit Customer Info" path={"/customers"} />
       <form
         onSubmit={formik.handleSubmit}
         className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6"

@@ -39,6 +39,7 @@ const UseNotification = () => {
                 limit: limit,
                 page: page,
                 search: search,
+                sortOrder: "desc"
               });
             const res = await fetchData({
                 method: "GET",
