@@ -6,6 +6,7 @@ import {
   Allbranches,
   branchByIdAtom
 } from "../../state/branches/branchesState";
+import conf from "../../config/index";
 
 function useAllBranch() {
   const [fetchData] = useFetch();
@@ -17,12 +18,19 @@ function useAllBranch() {
   const [branchById, setBrancheId] = useRecoilState(branchByIdAtom);
 
   // ✅ Fetch all branches
-  const fetchBranches = async () => {
+  const fetchBranches = async (limit, page, search, sortOrder) => {
     setLoading(true);
     try {
+      const params = new URLSearchParams({
+        limit: limit,
+        page: page,
+        search: search,
+
+        sortOrder: sortOrder
+      });
       const res = await fetchData({
         method: "GET",
-        url: `https://womens-care-be.onrender.com/api/branch/getAllBranches?page=1&limit=10&sortBy=createdAt&sortOrder=desc`
+        url: `${conf.apiBaseUrl}branch/getAllBranches?${params}`
       });
       if (res) {
         setBranches(res?.branches || []);
