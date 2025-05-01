@@ -2,6 +2,8 @@ import React, { useEffect } from "react";
 import PagePath from "../../../components/PagePath";
 import useProduct from "../../../hooks/product/useProduct";
 import { useParams } from "react-router-dom";
+import productImg from "../../../assets/product.png";
+
 const ViewProductDetails = () => {
   const { id } = useParams();
   const { getProductById, productById } = useProduct();
@@ -31,7 +33,11 @@ const ViewProductDetails = () => {
               />
             ))
           ) : (
-            <p>No images available</p>
+            <img
+            src={productImg}
+            alt="Default Product"
+            className="w-40 h-auto"
+          />
           )}
         </div>
         {/* First row */}
@@ -46,6 +52,18 @@ const ViewProductDetails = () => {
             <h2 className="font-medium text-2xl capitalize ">Product Name:</h2>
             <p className="text-md flex items-center font-[400]">
               {productById.productName}
+            </p>
+          </div>
+          <div className="flex gap-7 my-10">
+            <h2 className="font-medium text-2xl capitalize ">Product Code:</h2>
+            <p className="text-md flex items-center font-[400]">
+              {productById.productCode}
+            </p>
+          </div>
+          <div className="flex gap-7 my-10">
+            <h2 className="font-medium text-2xl capitalize ">Product Sub Type:</h2>
+            <p className="text-md flex items-center font-[400]">
+              {productById.productSubType}
             </p>
           </div>
           <div className="flex flex-col gap-4 my-10">

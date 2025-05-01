@@ -90,6 +90,7 @@ const CustomerList = () => {
         showSearch={true}
         searchTerm={search}
         handleSearchTerm={handleSearch}
+        showAddButton={false}
       />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
         <h1 className="ml-1">Select Branch</h1>

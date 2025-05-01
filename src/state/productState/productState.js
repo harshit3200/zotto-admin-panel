@@ -29,3 +29,24 @@ export const getProductByIdAtom = atom({
   default: {},
   effects_UNSTABLE: [persistAtom],
 });
+
+// get Branches
+export const getBranchesAtom = atom({
+  key: "getBranches",
+  default: [],
+  effects_UNSTABLE: [persistAtom],
+});
+
+// get Available Product By Id
+export const getAvailableProductQuantityByIdAtom = atom({
+  key: "getAvailableProductQuantityById",
+  default: {},
+  effects_UNSTABLE: [persistAtom],
+});
+
+// get Available Quantity  of Product By Id
+export const availableQuantityOfProductAtom = atom({
+  key: "availableQuantityOfProduct",
+  default: {},
+  effects_UNSTABLE: [persistAtom],
+});

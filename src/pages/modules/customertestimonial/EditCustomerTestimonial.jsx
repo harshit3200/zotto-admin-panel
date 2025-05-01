@@ -15,7 +15,7 @@ const EditCustomerTestimonial = () => {
   const { loading, fetchTestimonialById, testimonialDetails, updateTestimonial,
      testimonialStatus, status, resetTestimonial } = UseTestimonial();
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedfile, setSelectedFile] = useState(testimonialDetails?.image[0] || "");
+  const [selectedfile, setSelectedFile] = useState("");
   const [previewUrls, setPreviewUrls] = useState({  image: null  });
 
   useEffect(() => {
@@ -25,11 +25,9 @@ const EditCustomerTestimonial = () => {
     testimonialStatus();
   },[id])
 
-  console.log(id);
-  console.log(testimonialDetails);
-
   const formHandleSubmit = async(values) => {
     console.log("submitting");
+    console.log(selectedfile);
     try{
       const formData = new FormData();
       formData.append("name", values.name);
@@ -41,12 +39,12 @@ const EditCustomerTestimonial = () => {
         }catch (error) {
           console.log("Error submitting form:", error);
         }
-        navigate("/customer-testimonial"); 
+        navigate("/customer-testimonial");  
   }
-
+  
   const formik = useFormik({
             initialValues: {
-                image:id ? testimonialDetails?.image[0] : "",
+                image:id ? testimonialDetails?.image : "",
                 name: id ? testimonialDetails?.name : "",
                 subtitle: testimonialDetails?.subtitle || "",
                 feedback : testimonialDetails?.feedback || "",
@@ -75,6 +73,7 @@ const EditCustomerTestimonial = () => {
       formik.setFieldValue("image",file);
       console.log(formik.values.image)
       setSelectedFile(file);
+      console.log(selectedfile)
     }
   // Create preview URL
     const reader = new FileReader();
