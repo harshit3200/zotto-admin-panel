@@ -45,8 +45,8 @@ export const getAvailableProductQuantityByIdAtom = atom({
 });
 
 // get Available Quantity  of Product By Id
-export const getAvailableQuantityOfProductByIdAtom = atom({
-  key: "getAvailableQuantityOfProductById",
+export const availableQuantityOfProductAtom = atom({
+  key: "availableQuantityOfProduct",
   default: {},
   effects_UNSTABLE: [persistAtom],
 });
