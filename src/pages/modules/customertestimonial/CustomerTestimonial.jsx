@@ -46,7 +46,7 @@ const CustomerTestimonial = () => {
       console.log("selectedCustomer", selectedCustomer);
       try {
         await deleteTestimonial(selectedCustomer._id);
-        fetchTestimonial();
+        fetchTestimonial(limit, page, search);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }
