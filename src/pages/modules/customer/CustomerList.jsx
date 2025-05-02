@@ -212,7 +212,7 @@ const CustomerList = () => {
                 of {customers?.totalCustomers} Entries
               </>
             ) : (
-              "Loading..."
+              "N/A"
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">

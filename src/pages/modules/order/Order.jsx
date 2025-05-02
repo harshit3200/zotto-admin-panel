@@ -37,7 +37,6 @@ const Order = () => {
 
   const handleSearch = (e) => {
     const rawDate = e.target.value;
-    console.log(rawDate);
     const formattedDate = rawDate
       ? new Date(rawDate).toLocaleDateString("en-GB")
       : "";
@@ -61,7 +60,6 @@ const Order = () => {
       <PagePath2
         title="Order"
         showSearch={true}
-        searchTerm={search}
         handleSearchTerm={handleSearch}
         inputType="date"
         showAddButton={false}

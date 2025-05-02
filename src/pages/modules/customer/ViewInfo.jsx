@@ -78,24 +78,24 @@ const ViewInfo = () => {
                   <th className="py-3 px-4 text-center">SL.No</th>
                   <th className="py-3 px-4 text-center">Date</th>
                   <th className="py-3 px-4 text-center">Product Name</th>
-                  <th className="py-3 px-4 tetext-center">Quantity</th>
+                  <th className="py-3 px-4 text-center">Quantity</th>
                   <th className="py-3 px-4 text-center">Price</th>
                   <th className="py-3 px-4 text-center">Total Price</th>
                 </tr>
               </thead>
               <tbody>
-                {previousOrders?.map((item) => (
+                {previousOrders?.map((item, index) => (
                   <tr
                     key={item.id}
                     className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   >
-                    <td className="py-3 px-4 text-center">{item.id}</td>
+                    <td className="py-3 px-4 text-center">{index + 1}</td>
                     <td className="py-3 px-4 text-center">{item.date}</td>
-                    <td className="py-3 px-4 text-center">{item.product}</td>
-                    <td className="py-3 px-4 text-center">{item.quantity}</td>
+                    <td className="py-3 px-4 text-center">{item.productName}</td>
+                    <td className="py-3 px-4 text-center">{item.Quantity}</td>
                     <td className="py-3 px-4 text-center">{item.price}</td>
                     <td className="py-3 px-4 text-center">
-                      ${item.totalPrice}
+                      ₹{item.totalPrice}
                     </td>
                   </tr>
                 ))}
