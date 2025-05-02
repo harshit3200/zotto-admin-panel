@@ -106,12 +106,12 @@ import { branchByIdAtom } from "../../../state/branches/branchesState";
 
 const ViewBranchInfo = () => {
   const { id } = useParams();
-  const { SearchByBranch } = useAllBranch();
+  const { getBranchById } = useAllBranch();
   const [branchData, setBranchData] = useRecoilState(branchByIdAtom);
 
   useEffect(() => {
     if (id) {
-      SearchByBranch(id);
+      getBranchById(id);
     }
   }, [id]);
 

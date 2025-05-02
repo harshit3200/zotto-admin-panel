@@ -103,12 +103,12 @@ const AvailableDeliveryBoy = ({
 }) => {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { SearchByBranch } = useAllBranch();
+  const { getBranchById } = useAllBranch();
   const [branchData] = useRecoilState(branchByIdAtom);
 
   useEffect(() => {
     if (id) {
-      SearchByBranch(id);
+      getBranchById(id);
     }
   }, [id]);
 
@@ -175,7 +175,7 @@ const AvailableDeliveryBoy = ({
                 : deliveryRows
             }
             tableClass="text-start"
-            headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
+            headerRowClass="bg-gray-300 text-[#262626] border-b border-[#EEEEEE]"
             thClass="py-3 px-6"
             thTypoClass="text-base text-start"
             rowClass="text-sm border-b border-[#EEEEEE]"

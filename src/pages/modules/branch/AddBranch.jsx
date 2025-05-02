@@ -166,9 +166,18 @@ const AddBranch = () => {
     newPincodes[index] = value;
     setServicePincodes(newPincodes);
   };
-
+  const removePincode = () => {
+    setFormData((prev) => ({
+      ...prev,
+      servicePinCode: prev.servicePinCode.slice(0, -1)
+    }));
+  };
   const handleAddPincode = () => {
     setServicePincodes([...servicePinCode, ""]);
+  };
+
+  const handleremovePincode = () => {
+    setServicePincodes(servicePinCode.slice(0, -1));
   };
 
   const handleSubmit = (e) => {
@@ -297,6 +306,23 @@ const AddBranch = () => {
             >
               + Add More Pin Code
             </p>
+            {servicePinCode.length > 1 && (
+              <p
+                className="h-6 text-base font-normal font-poppins text-[#FF6584] cursor-pointer"
+                onClick={handleremovePincode}
+              >
+                - Remove
+              </p>
+            )}
+
+            {/* {formData.servicePinCode.length > 1 && (
+              <p
+                className="h-6 text-base font-normal font-poppins text-[#FF6584] cursor-pointer"
+                onClick={removePincode}
+              >
+                - Remove
+              </p>
+            )} */}
           </div>
 
           {/* Submit Button */}
