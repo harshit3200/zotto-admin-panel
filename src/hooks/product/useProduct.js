@@ -125,7 +125,7 @@ export const useProduct = () => {
     setLoading(true);
     try {
       const res = await fetchData({
-        method: "DELETE",
+        method: "PUT",
         url: `${conf.apiBaseUrl}products/deleteProductById/${id}`,
       });
       if (res) {

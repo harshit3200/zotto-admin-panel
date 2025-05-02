@@ -161,7 +161,8 @@ const onItemsPerPageChange = (data) => {
                 </tr>
               </thead>
               <tbody>
-                {paymentList?.paymentHistory?.map((payment,index) => (
+                {paymentList?.paymentHistory.length == 0 ? "List Empty" :
+                 paymentList?.paymentHistory?.map((payment,index) => (
                   <tr
                     key={payment.id}
                     className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-md"

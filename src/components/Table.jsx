@@ -28,7 +28,8 @@ const Table = ({
           </tr>
         </thead>
         <tbody>
-          {rows?.map((row, i) => (
+          {rows.length == 0 ? "list empty" : 
+          rows?.map((row, i) => (
             <tr key={i} className={`${rowClass} font-normal odd:bg-[#FFFAFB]`}>
               {renderRow(row, i)}
             </tr>

@@ -98,7 +98,7 @@ const UseNotification = () => {
         setLoading(true);
         try{
             const res = await fetchData({
-                method: "DELETE",
+                method: "PUT",
                 url: `${conf.apiBaseUrl}testimonial/deleteTestimonial/${id}`,
             });
             if(res.success){
