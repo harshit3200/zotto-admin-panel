@@ -72,35 +72,41 @@ const ViewInfo = () => {
             Previous Order Details :
           </h3>
           <div className="overflow-x-auto">
-            <table className="min-w-full rounded-lg border">
-              <thead>
-                <tr className="bg-[#D9D9D9]">
-                  <th className="py-3 px-4 text-center">SL.No</th>
-                  <th className="py-3 px-4 text-center">Date</th>
-                  <th className="py-3 px-4 text-center">Product Name</th>
-                  <th className="py-3 px-4 text-center">Quantity</th>
-                  <th className="py-3 px-4 text-center">Price</th>
-                  <th className="py-3 px-4 text-center">Total Price</th>
-                </tr>
-              </thead>
-              <tbody>
-                {previousOrders?.map((item, index) => (
-                  <tr
-                    key={item.id}
-                    className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
-                  >
-                    <td className="py-3 px-4 text-center">{index + 1}</td>
-                    <td className="py-3 px-4 text-center">{item.date}</td>
-                    <td className="py-3 px-4 text-center">{item.productName}</td>
-                    <td className="py-3 px-4 text-center">{item.Quantity}</td>
-                    <td className="py-3 px-4 text-center">{item.price}</td>
-                    <td className="py-3 px-4 text-center">
-                      ₹{item.totalPrice}
-                    </td>
+            {previousOrders && previousOrders.length > 0 ? (
+              <table className="min-w-full rounded-lg border">
+                <thead>
+                  <tr className="bg-[#D9D9D9]">
+                    <th className="py-3 px-4 text-center">SL.No</th>
+                    <th className="py-3 px-4 text-center">Date</th>
+                    <th className="py-3 px-4 text-center">Product Name</th>
+                    <th className="py-3 px-4 text-center">Quantity</th>
+                    <th className="py-3 px-4 text-center">Price</th>
+                    <th className="py-3 px-4 text-center">Total Price</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {previousOrders.map((item, index) => (
+                    <tr
+                      key={item.id}
+                      className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
+                    >
+                      <td className="py-3 px-4 text-center">{index + 1}</td>
+                      <td className="py-3 px-4 text-center">{item.date}</td>
+                      <td className="py-3 px-4 text-center">
+                        {item.productName}
+                      </td>
+                      <td className="py-3 px-4 text-center">{item.Quantity}</td>
+                      <td className="py-3 px-4 text-center">{item.price}</td>
+                      <td className="py-3 px-4 text-center">
+                        ₹{item.totalPrice}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className="text-center text-gray-500">No Details Found</p>
+            )}
           </div>
         </div>
       </div>

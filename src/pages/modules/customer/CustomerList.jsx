@@ -57,7 +57,7 @@ const CustomerList = () => {
       console.log("selectedCustomer", selectedCustomer);
       try {
         await deleteCustomer(selectedCustomer._id);
-        fetchCustomers(limit, page, search);
+        fetchCustomers(limit, page, search, selectedBranch, sortOrder);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }

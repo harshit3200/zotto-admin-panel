@@ -19,7 +19,7 @@ const Order = () => {
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState("");
-  const [sortOrder, setSortOrder] = useState("asc");
+  const [sortOrder, setSortOrder] = useState("")
 
   useEffect(() => {
     fetchBranchNames();
@@ -182,7 +182,7 @@ const Order = () => {
                 {orders?.total} Entries
               </>
             ) : (
-              "Loading..."
+              "No Entries Found"
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
