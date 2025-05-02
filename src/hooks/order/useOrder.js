@@ -12,6 +12,7 @@ const useOrder = () => {
   const [orderDetails, setOrderDetails] = useRecoilState(orderDetailsAtom);
 
   const fetchOrders = async (limit, page, branch,search,sortOrder) => {
+    setOrderDetails(null);
     setLoading(true);
     try {
       const params = new URLSearchParams({
