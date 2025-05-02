@@ -91,21 +91,12 @@ const ViewPayment = () => {
           />
         </div>
         {/* Status and Grand Total Section */}
-        <div className="w-full flex flex-col md:flex-row gap-6 justify-between mt-6 sm:mt-11">
-          <div className="h-auto md:h-[103px] w-full md:w-[310px] flex flex-col gap-2">
-            <h1 className="text-lg sm:text-xl font-medium font-poppins text-[#262626]">
-              Status
-            </h1>
-            <p className="h-[65px] flex items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
-              Not Given By Delivery Boy Yet
-            </p>
-          </div>
-
-          <div className="h-auto md:h-[103px] w-full md:w-[310px] flex flex-col gap-2">
+        <div className="w-full flex flex-col md:flex-row gap-6 justify-end mt-6 sm:mt-11">
+          <div className="h-auto  md:h-[103px] w-full  md:w-[310px] flex flex-col gap-2">
             <h1 className="text-lg sm:text-xl font-medium font-poppins text-[#262626]">
               Grand Total
             </h1>
-            <p className="h-[65px] flex items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
+            <p className="h-[65px] flex w-full items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
              {paymentDetails?.grandTotal}
             </p>
           </div>

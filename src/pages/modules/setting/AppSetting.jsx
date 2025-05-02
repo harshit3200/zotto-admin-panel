@@ -56,7 +56,7 @@ const AppSetting = () => {
       {/* <div className="flex gap-4 items-center bg-white py-4 px-4 my-2"> */}
       <div className="w-full">
         {/* <h1 className="text-3xl font-semibold my-4">Setting</h1> */}
-        <PagePath text="App Setting" />
+        <PagePath text="Settings" />
       </div>
 
       <div className="bg-white my-3 py-4 flex flex-col gap-4">
@@ -115,7 +115,7 @@ const AppSetting = () => {
                   ) : (
                     <button
                       onClick={() => setIsEditing(true)}
-                      className="border-2 border-gray-300 mt-2 rounded-md font-[500] px-20 py-2 bg-[#FF6584] text-white"
+                      className="border-2  mt-2 rounded-md font-[500] px-20 py-2 bg-[#FF6584] text-white"
                     >
                       Edit
                     </button>
@@ -150,7 +150,7 @@ const AppSetting = () => {
               <div className="space-x-2">
                 <button
                   onClick={goToEditTerm}
-                  className=" border-2 border-gray-400 mt-2 rounded-md font-[500] px-20 py-2 "
+                  className="border-[#FF6584] text-[#FF6584] border-2 mt-2 rounded-md font-[500] px-20 py-2 "
                 >
                   Edit
                 </button>
@@ -183,7 +183,7 @@ const AppSetting = () => {
               <div className="space-x-2">
                 <button
                   onClick={goToEditPrivacy}
-                  className=" border-2 border-gray-400 mt-2 rounded-md font-[500] px-20 py-2 "
+                  className=" border-2 border-[#FF6584] text-[#FF6584] mt-2 rounded-md font-[500] px-20 py-2 "
                 >
                   Edit
                 </button>
@@ -216,7 +216,7 @@ const AppSetting = () => {
               <div className="space-x-2">
                 <button
                   onClick={goToEditAboutUs}
-                  className=" border-2 border-gray-400 mt-2 rounded-md font-[500] px-20 py-2 "
+                  className=" border-2 border-[#FF6584] text-[#FF6584] mt-2 rounded-md font-[500] px-20 py-2 "
                 >
                   Edit
                 </button>

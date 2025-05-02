@@ -191,9 +191,9 @@ const AboutUs = () => {
             <button
               onClick={handleUpdate}
               disabled={isUpdating}
-              className="bg-[#FF6584] text-white rounded-md px-14 text-md tracking-wide py-3"
+              className="bg-[#FF6584] text-white rounded-md px-17 text-md tracking-wide py-2"
             >
-              {isUpdating ? "Updating..." : "Update"}
+              {isUpdating ? "Updating..." : "Save"}
             </button>
           </div>
         </div>
