@@ -96,7 +96,8 @@ const CustomerTestimonial = () => {
               </tr>
             </thead>
             <tbody>
-              {filteredCustomers?.map((customer, index) => (
+              {filteredCustomers.length == 0 ? <tr>List Empty</tr> :
+              filteredCustomers?.map((customer, index) => (
                 <tr
                   key={customer?._id}
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] "
