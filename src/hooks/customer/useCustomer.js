@@ -103,7 +103,7 @@ const useCustomer = () => {
     setLoading(true);
     try {
       const res = await fetchData({
-        method: "DELETE",
+        method: "PUT",
         url: `${conf.apiBaseUrl}customer/deleteCustomer/${id}`,
       });
       if (res) {
