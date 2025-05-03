@@ -49,7 +49,7 @@ export default function Login() {
     <div className="min-h-screen w-full flex items-center justify-center bg-white">
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
-        <div className="w-[50%] lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
+        <div className="w-[90%] lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
           <img
             src={logo}
             alt="Logo"
@@ -58,15 +58,15 @@ export default function Login() {
           <img
             src={pana}
             alt="Illustration"
-            className="w-full lg:block md:block hidden size-100 lg:ml-20 "
+            className="w-[90%] lg:block md:block hidden size-100 lg:ml-20 "
           />
         </div>
 
         {/* Right Side - Form */}
-        <form onSubmit={adminLoginFormik.handleSubmit} className="w-[50%]">
-          <div className="w-full lg:w-1/2 p-8 ml-24 mt-24 lg:p-16 flex flex-col justify-center items-center bg-white text-center">
+        <form onSubmit={adminLoginFormik.handleSubmit} className="w-[60%]">
+          <div className="w-full lg:w-1/2 p-8 ml-24 mt-24 flex flex-col justify-center items-center bg-white text-center">
             <h1 className="text-3xl lg:text-4xl font-bold mb-8  ">Welcome</h1>
-            <h2 className="text-lg lg:text-xl font-semibold mb-4 lg:mb-6">
+            <h2 className="text-lg lg:text-xl font-bold mb-4 lg:mb-6">
               Super Admin Login
             </h2>
             <p className="mb-6 text-gray-600 text-sm lg:text-base lg:mb-7">
@@ -78,8 +78,8 @@ export default function Login() {
                 <input
                   type="email"
                   name="email"
-                  placeholder="Enter Your Email Address"
-                  className="w-full p-3 mb-4 border border-rose-400 rounded-full focus:outline-none lg:mb-7"
+                  placeholder="Email"
+                  className="w-full p-2.5 mb-4 border text-center  border-rose-400 rounded-full focus:outline-none lg:mb-7"
                   value={adminLoginFormik.values.email}
                   onChange={adminLoginFormik.handleChange}
                   onBlur={adminLoginFormik.handleBlur}
@@ -102,7 +102,7 @@ export default function Login() {
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Password"
-                  className="w-full p-3 mb-7 border border-rose-400 rounded-full focus:outline-none pr-10" // Added pr-10 for icon padding
+                  className="w-full p-3 text-center px-10  mb-7 border border-rose-400 rounded-full focus:outline-none pr-10" // Added pr-10 for icon padding
                   name="password"
                   value={adminLoginFormik.values.password}
                   onChange={adminLoginFormik.handleChange}

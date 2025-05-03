@@ -78,7 +78,10 @@ const onItemsPerPageChange = (data) => {
 
   const handleSelect = (status) => {
     setPaymentMethod(status);
-    fetchPaymentList(limit,status,date);
+    const formattedDate = date
+      ? new Date(date).toLocaleDateString("en-GB")
+      : "";
+    fetchPaymentList(limit,status,formattedDate);
     setSelectedBranch(status);
     setIsOpen(false);
   };

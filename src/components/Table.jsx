@@ -28,7 +28,7 @@ const Table = ({
           </tr>
         </thead>
         <tbody>
-          {rows.length == 0 ? "No Data Found" : 
+          {
           rows?.map((row, i) => (
             <tr key={i} className={`${rowClass} font-normal odd:bg-[#FFFAFB]`}>
               {renderRow(row, i)}
