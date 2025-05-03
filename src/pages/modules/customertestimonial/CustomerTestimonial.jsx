@@ -150,7 +150,7 @@ const CustomerTestimonial = () => {
                 of {testimonial?.totalTestimonials} Entries
               </>
             ) : (
-              "Loading..."
+              ""
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">

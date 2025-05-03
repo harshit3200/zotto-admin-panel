@@ -152,12 +152,12 @@ export default function Login() {
                   </div>
                 ) : null}
               </div>
-              <div className="w-[90%] flex justify-end mb-6">
+              <div className="w-full flex justify-end mb-6">
                 <Link to="/forgetpassword">
                   {" "}
-                  <button className="text-sm text-rose-400 lg:mb-7">
+                  <div className="text-sm text-rose-400 lg:mb-7">
                     Forget your password ?
-                  </button>
+                  </div>
                 </Link>
               </div>{" "}
               <button

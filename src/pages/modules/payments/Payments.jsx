@@ -206,7 +206,7 @@ const onItemsPerPageChange = (data) => {
                 of {paymentList?.totalRecords} Entries
               </>
             ) : (
-              "Loading..."
+              ""
             )}
           </p>
           {/* <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
