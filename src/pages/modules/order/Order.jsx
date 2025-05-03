@@ -182,7 +182,7 @@ const Order = () => {
                 {orders?.total} Entries
               </>
             ) : (
-              "No Entries Found"
+              "No Entries Found !"
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
