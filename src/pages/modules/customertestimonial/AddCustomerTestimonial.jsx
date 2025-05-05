@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 
-
 const AddCustomerTestimonial = () => {
   const { addTestimonial, status, testimonialStatus, loading } = useTestimonial();
   const [isOpen, setIsOpen] = useState(false);

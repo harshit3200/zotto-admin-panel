@@ -6,7 +6,6 @@ import usePayments from "../../../hooks/payments/usePayments";
 import { useEffect } from "react";
 
 const ViewPayment = () => {
-
   const {fetchPaymentDetails, paymentDetails} = usePayments();
   const { id } = useParams();
   
@@ -21,30 +20,20 @@ const ViewPayment = () => {
     "Product Name",
     "Customer Name",
     "Total Amount",
-  ]
+  ];
 
   const productRows = paymentDetails?.paymentHistory?.map((payments,index) => ({
     id: index +1,
     name: payments.productName,
     customer: payments.customerName,
     amount: payments.totalAmount
-  }))
-  
-  
-  
-  /* [
-    { id: "1", name: "Product A", customer: "John Doe", amount: "$100" },
-    { id: "2", name: "Product B", customer: "Jane Smith", amount: "$150" },
-    { id: "3", name: "Product C", customer: "Alice Johnson", amount: "$200" },
-  ] */
-
+  }));
   
   return (
     <div className="">
     <PagePath text="View Payment" path="/payments" />
     <div className="p-4 grid gap-6 sm:p-6 space-y-6 bg-[#FFFFFF] mt-4">
       
-      {/* <Navigator to="/payments" title="View Payment" /> */}
 
       {/* Delivery Info */}
       <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-y-3 gap-x-6">

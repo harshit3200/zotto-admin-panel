@@ -11,54 +11,8 @@ import Pagination from "../../../components/Pagination";
 
 const Payments = () => {
   const navigate=useNavigate()
-  const [rows, setRows] = useState([
-    {
-      id: '01',
-      date: "12/04/2025",
-      product: "Whisper Ultra Soft",
-      delBoy: "John Doe",
-      status: "Paid",
-      paymentMode: "UPI", 
-    },
-    {
-      id: '02',
-      date: "14/04/2025",
-      product: "Whisper Ultra Soft",
-      delBoy: "Suraj Kumar",
-      status: "Paid",
-      paymentMode: "Cash on Delivery", 
-    },
-    {
-      id: '03',
-      date: "14/04/2025",
-      product: "Whisper Ultra Soft",
-      delBoy: "Rahul Sharma",
-      status: "Not Paid",
-      paymentMode: "Cash on Delivery", 
-    },
-    {
-      id: '04',
-      date: "14/04/2025",
-      product: "Whisper Ultra Soft",
-      delBoy: "Aditya Singh",
-      status: "Paid",
-      paymentMode: "Cash on Delivery", 
-    },
-    {
-      id: '05',
-      date: "14/04/2025",
-      product: "Whisper Ultra Soft",
-      delBoy: "Jane Smith",
-      status: "Not Paid",
-      paymentMode: "Cash on Delivery", 
-    },
-  ]);
-
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [selectedBranch, setSelectedBranch] = useState("Select");
-  const [isOpen, setIsOpen] = useState(false);
+const [selectedBranch, setSelectedBranch] = useState("Select");
+const [isOpen, setIsOpen] = useState(false);
 const {fetchPaymentList, loading, paymentList, fetchPaymentStatus, paymentStatus,resetViewPayment} = usePayments();
 const [limit, setLimit] = useState("10");
 const [paymentMethod, setPaymentMethod] = useState("");
@@ -70,11 +24,6 @@ useEffect(() => {
 },[]);
 
 console.log(paymentList,paymentStatus);
-
-const onItemsPerPageChange = (data) => {
-  setLimit(data);
-  fetchPaymentList(data, page, search);
-};
 
   const handleSelect = (status) => {
     setPaymentMethod(status);
@@ -93,15 +42,12 @@ const onItemsPerPageChange = (data) => {
       : "";
    setDate(date);
    fetchPaymentList(limit,paymentMethod,formattedDate);
-  }
-
-
+  };
 
   return (
     <div className="w-full">
        <PagePath text="Payment" />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        {/* <h1 className="text-2xl font-semibold">Payments</h1> */}
         <div className="mx-auto mt-3 bg-white">
           <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
             <div className="relative w-[48%]">
@@ -209,14 +155,6 @@ const onItemsPerPageChange = (data) => {
               ""
             )}
           </p>
-          {/* <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
-          <Pagination
-                currentPage={paymentList?.currentPage}
-                totalPage={paymentList?.totalRecords}
-                onPageChange={onPageChange}
-                onItemsPerPageChange={onItemsPerPageChange}
-              />
-          </div> */}
         </div>
       </div>
     </div>
