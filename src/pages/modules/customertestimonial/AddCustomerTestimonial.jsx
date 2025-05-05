@@ -76,13 +76,12 @@ const AddCustomerTestimonial = () => {
             setPreviewUrls(prev => ({ ...prev, ["image"]: reader.result }));
           };
           reader.readAsDataURL(file);
-          console.log(previewUrls);
       };
 
       const handleSelect = (state) => {
         formik.setFieldValue("status",state);
         setIsOpen(!isOpen);
-      }
+      };
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
@@ -172,7 +171,7 @@ const AddCustomerTestimonial = () => {
               <textarea
                 type="text"
                 id="feedback"
-                className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                className="px-4 py-3 h-[20vh] placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                 placeholder="Enter Feedback"
                 {...formik.getFieldProps('feedback')}
               />
