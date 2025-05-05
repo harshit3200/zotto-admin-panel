@@ -3,7 +3,7 @@ import Navigator from "../../../components/Navigator";
 import Table from "../../../components/Table";
 import { useNavigate } from "react-router-dom";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { branchByIdAtom } from "../../../state/branches/branchesState";
+import { deliveryboyListAtom } from "../../../state/branches/branchesState";
 import { useEffect } from "react";
 import { useRecoilState } from "recoil";
 import { toast } from "react-toastify";
@@ -103,17 +103,24 @@ const AvailableDeliveryBoy = ({
 }) => {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { getBranchById } = useAllBranch();
-  const [branchData] = useRecoilState(branchByIdAtom);
+  const { getBranchById, getAvailableDeliveryBoys } = useAllBranch();
+  const [deliveryboys, setDeliveryboys] = useRecoilState(deliveryboyListAtom);
+
+  // useEffect(() => {
+  //   if (id) {
+  //     getBranchById(id);
+  //   }
+  // }, [id]);
 
   useEffect(() => {
     if (id) {
       getBranchById(id);
+      getAvailableDeliveryBoys(id).then((data) => {
+        setDeliveryboys(data); // Store only the array, not an object
+      });
     }
   }, [id]);
 
-  const { branch, availableDeliveryBoys, availableProductDetails } =
-    branchData || {};
   return (
     <div className="grid gap-6 bg-[#FFFFFF]">
       {NavigatorWrapperClass !== "hidden" && (
@@ -145,53 +152,40 @@ const AvailableDeliveryBoy = ({
         <div
           className={`${tableContainerClass} border border-[#262626] w-full`}
         >
-          {/* <Table
-            columns={deliveryColumns}
-            rows={availableDeliveryBoys}
-            tableClass="text-start"
-            headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
-            thClass="py-3 px-6"
-            thTypoClass="text-base text-start"
-            rowClass="text-sm border-b border-[#EEEEEE]"
-            renderRow={(row, i) => (
-              <>
-                <td className="py-3 px-6 text-[#262626]">{row.id}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
-                <td className="py-3 px-6 text-[#262626]">
-                  {row.deliveryBoyName}
-                </td>
-                <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.address}</td>
-              </>
-            )}
-          /> */}
-
-          <Table
-            columns={deliveryColumns}
-            rows={
-              availableDeliveryBoys?.length > 0
-                ? availableDeliveryBoys
-                : deliveryRows
-            }
-            tableClass="text-start"
-            headerRowClass="bg-gray-300 text-[#262626] border-b border-[#EEEEEE]"
-            thClass="py-3 px-6"
-            thTypoClass="text-base text-start"
-            rowClass="text-sm border-b border-[#EEEEEE]"
-            renderRow={(row, i) => (
-              <>
-                <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
-                <td className="py-3 px-6 text-[#262626]">
-                  {row.deliveryBoyName}
-                </td>
-                <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.Address}</td>
-              </>
-            )}
-          />
+          {deliveryboys?.length > 0 && (
+            <Table
+              columns={deliveryColumns}
+              rows={deliveryboys?.length > 0 ? deliveryboys : deliveryRows}
+              tableClass="text-start"
+              headerRowClass="bg-gray-300 text-[#262626] border-b border-[#EEEEEE]"
+              thClass="py-3 px-6"
+              thTypoClass="text-base text-start"
+              rowClass="text-sm border-b border-[#EEEEEE]"
+              renderRow={(row, i) => (
+                <>
+                  <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
+                  <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
+                  <td className="py-3 px-6 text-[#262626]">
+                    {row.deliveryBoyName}
+                  </td>
+                  <td className="py-3 px-6 text-[#262626]">
+                    {row.emailAddress}
+                  </td>
+                  <td className="py-3 px-6 text-[#262626]">
+                    {row.phoneNumber}
+                  </td>
+                  <td className="py-3 px-6 text-[#262626]">{row.address}</td>
+                </>
+              )}
+            />
+          )}
+          {deliveryboys?.length === 0 && (
+            <div className="flex justify-center items-center h-[100px]">
+              <h1 className="text-xl font-medium font-poppins">
+                No Delivery Boy Found
+              </h1>
+            </div>
+          )}
         </div>
         <div>
           {/* <Pagination/> */}
