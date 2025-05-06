@@ -89,7 +89,7 @@ const Header = () => {
           // onClick={() => handleNavigation("/notification/all")}
           onClick={()=>sethandleNotification(!handleNotification)}
           className="text-black cursor-pointer mr-6"
-          size={20}
+          size={28}
         />
          {handleNotification && <NotificationPopUp Notifications={{sethandleNotification}} />}
         {/* Full-Height Divider */}
