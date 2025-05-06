@@ -27,12 +27,9 @@ const DelBoyList = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [selectedBranch, setSelectedBranch] = useState("");
-
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedDelBoy, setSelectedDelBoy] = useState(null);
 
-  
-  
   useEffect(() => {
     fetchDeliveryBoyList(limit, page, search, branch);
     fetchBranchNames()
@@ -57,8 +54,7 @@ const DelBoyList = () => {
       console.log("selectedDelBoy", selectedDelBoy);
       try {
         await deleteDeliveryBoy(selectedDelBoy._id);
-        // fetchCustomers(limit, page, search);
-        fetchDeliveryBoyList();
+        fetchDeliveryBoyList(limit, page, search,branch);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }
@@ -99,11 +95,9 @@ const DelBoyList = () => {
         showSearch={true}
         searchTerm={search}
         handleSearchTerm={handleSearch}
-        addButtonLink="/deliveryBoy/addDelBoy"
+        addButtonLink="/deliveryboy/addDelBoy"
         addButtonText="Add "
       />
-
-
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
@@ -156,11 +150,11 @@ const DelBoyList = () => {
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
                   <td className="p-4 text-center">{ ((page-1) * 10)+(index+1) }</td>
                   <td className="py-4">
-                    <div className="flex justify-center items-center gap-4 ">
+                    <div className="flex  items-center gap-4 ">
                       <img
                         src={deliveryBoy?.image}
                         alt={deliveryBoy?.fullName}
-                        className="w-16 h-16 rounded-full"
+                        className="w-16 h-16 rounded-full object-cover"
                       />
                       <span className="flex items-center">{deliveryBoy?.fullName}</span>
                     </div>
@@ -168,10 +162,10 @@ const DelBoyList = () => {
                   <td className="p-4 text-center">{deliveryBoy?.email}</td>
                   <td className="p-4 truncate max-w-xs text-center">{deliveryBoy?.phoneNumber}</td>
                   <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
-                    <button onClick={() => { navigate(`/deliveryBoy/viewDelInfo/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
+                    <button onClick={() => { navigate(`/deliveryboy/viewDelInfo/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
                       <VscEye />
                     </button>
-                    <button onClick={() => { navigate(`/deliveryBoy/editDelBoy/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
+                    <button onClick={() => { navigate(`/deliveryboy/editDelBoy/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
                       <FaEdit />
                     </button>
                     <button className="text-red-500 cursor-pointer hover:text-red-700"
@@ -199,7 +193,7 @@ const DelBoyList = () => {
                 of {deliveryBoys?.totalDeliveryBoys} Entries
               </>
             ) : (
-              "Loading..... "
+              "Data Not Found"
             )}
           </p>
 

@@ -181,7 +181,7 @@ const PublicRoute = () => {
         />
 
         <Route
-          path="/deliveryBoy"
+          path="/deliveryboy"
           element={
             <Layout>
               <DeliveryBoy />
@@ -189,7 +189,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/deliveryBoy/addDelBoy"
+          path="/deliveryboy/addDelBoy"
           element={
             <Layout>
               <AddDelBoy />
@@ -197,7 +197,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/deliveryBoy/editDelBoy/:id"
+          path="/deliveryboy/editDelBoy/:id"
           element={
             <Layout>
               <EditDelBoy />
@@ -213,7 +213,7 @@ const PublicRoute = () => {
           }
         />
         <Route
-          path="/deliveryBoy/viewDelInfo/:id"
+          path="/deliveryboy/viewDelInfo/:id"
           element={
             <Layout>
               <ViewDelInfo />
