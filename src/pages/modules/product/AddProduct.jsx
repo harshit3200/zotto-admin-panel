@@ -283,7 +283,7 @@ const AddProduct = () => {
           <div className="flex gap-24 my-2 items-center w-full mx-6">
             <button
               type="submit"
-              className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg"
+              className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg cursor-pointer"
             >
               Add Product
             </button>

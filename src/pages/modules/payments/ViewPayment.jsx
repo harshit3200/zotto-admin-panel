@@ -6,7 +6,6 @@ import usePayments from "../../../hooks/payments/usePayments";
 import { useEffect } from "react";
 
 const ViewPayment = () => {
-
   const {fetchPaymentDetails, paymentDetails} = usePayments();
   const { id } = useParams();
   
@@ -21,30 +20,20 @@ const ViewPayment = () => {
     "Product Name",
     "Customer Name",
     "Total Amount",
-  ]
+  ];
 
   const productRows = paymentDetails?.paymentHistory?.map((payments,index) => ({
     id: index +1,
     name: payments.productName,
     customer: payments.customerName,
     amount: payments.totalAmount
-  }))
-  
-  
-  
-  /* [
-    { id: "1", name: "Product A", customer: "John Doe", amount: "$100" },
-    { id: "2", name: "Product B", customer: "Jane Smith", amount: "$150" },
-    { id: "3", name: "Product C", customer: "Alice Johnson", amount: "$200" },
-  ] */
-
+  }));
   
   return (
     <div className="">
     <PagePath text="View Payment" path="/payments" />
     <div className="p-4 grid gap-6 sm:p-6 space-y-6 bg-[#FFFFFF] mt-4">
       
-      {/* <Navigator to="/payments" title="View Payment" /> */}
 
       {/* Delivery Info */}
       <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-y-3 gap-x-6">
@@ -91,21 +80,12 @@ const ViewPayment = () => {
           />
         </div>
         {/* Status and Grand Total Section */}
-        <div className="w-full flex flex-col md:flex-row gap-6 justify-between mt-6 sm:mt-11">
-          <div className="h-auto md:h-[103px] w-full md:w-[310px] flex flex-col gap-2">
-            <h1 className="text-lg sm:text-xl font-medium font-poppins text-[#262626]">
-              Status
-            </h1>
-            <p className="h-[65px] flex items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
-              Not Given By Delivery Boy Yet
-            </p>
-          </div>
-
-          <div className="h-auto md:h-[103px] w-full md:w-[310px] flex flex-col gap-2">
+        <div className="w-full flex flex-col md:flex-row gap-6 justify-end mt-6 sm:mt-11">
+          <div className="h-auto  md:h-[103px] w-full  md:w-[310px] flex flex-col gap-2">
             <h1 className="text-lg sm:text-xl font-medium font-poppins text-[#262626]">
               Grand Total
             </h1>
-            <p className="h-[65px] flex items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
+            <p className="h-[65px] flex w-full items-center px-4 border border-[#BABABA] text-base font-normal font-poppins text-[#262626] rounded">
              {paymentDetails?.grandTotal}
             </p>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
@@ -8,7 +8,7 @@ import { useParams } from "react-router-dom";
 
 const AssignProductToBranch = () => {
   const { id } = useParams();
-
+  const dropdownRefs = useRef([]);
   const [branchAssignments, setBranchAssignments] = useState([
     {
       branchId: null,
@@ -26,6 +26,7 @@ const AssignProductToBranch = () => {
     fetchAvailableQuantityOfBranch,
     availableQuantityOfProduct,
     assignProductToBranch,
+    loading,
   } = useProduct();
 
   const navigate = useNavigate();
@@ -37,24 +38,51 @@ const AssignProductToBranch = () => {
     fetchAllBranches();
   }, [id]);
 
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const updatedAssignments = [...branchAssignments];
+      let changed = false;
+
+      branchAssignments.forEach((_, i) => {
+        if (
+          dropdownRefs.current[i] &&
+          !dropdownRefs.current[i].contains(event.target) &&
+          branchAssignments[i].isBranchOpen
+        ) {
+          updatedAssignments[i].isBranchOpen = false;
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        setBranchAssignments(updatedAssignments);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [branchAssignments]);
+
   const handleSelectBranch = async (index, branchName, branch) => {
     try {
       const updatedAssignments = [...branchAssignments];
       updatedAssignments[index].selectedBranch = branchName;
       updatedAssignments[index].branchId = branch._id;
-  
+
       const response = await fetchAvailableQuantityOfBranch(branch._id, id);
-  
+
       updatedAssignments[index].availableQuantity =
         response?.availableQuantity ?? "null";
-  
+
       setBranchAssignments(updatedAssignments);
     } catch (error) {
       console.error("Error fetching available quantity:", error);
       alert("Failed to fetch available quantity. Please try again.");
     }
   };
-  
 
   const handleQuantityToAdd = (index, value) => {
     if (isNaN(value)) {
@@ -97,7 +125,7 @@ const AssignProductToBranch = () => {
   };
 
   return (
-    <div>
+    <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
       <PagePath text="Assign Product To Branch" path="/products" />
 
       {/* heading */}
@@ -114,7 +142,8 @@ const AssignProductToBranch = () => {
       {branchAssignments.map((assignment, index) => (
         <div
           key={index}
-          className="lg:flex md:flex flex-col lg:flex-row md:flex-row gap-4 px-2 mb-4"
+          ref={(el) => (dropdownRefs.current[index] = el)}
+          className="lg:flex md:flex flex-col lg:flex-row md:flex-row gap-4 px-2 mb-4 mt-4"
         >
           <div className="w-full">
             <h2 className="font-medium text-lg capitalize">Select Branch</h2>
@@ -160,10 +189,15 @@ const AssignProductToBranch = () => {
           </div>
 
           <div className="w-full">
-            <h2 className="font-medium text-lg capitalize">Already Available</h2>
-            <span className="px-4 py-4">
-              {assignment.availableQuantity ?? "null"}
-            </span>
+            <h2 className="font-medium text-lg capitalize">
+              Already Available
+            </h2>
+            <div className="px-5 py-4">
+              {assignment.availableQuantity &&
+              assignment.availableQuantity !== "null"
+                ? assignment.availableQuantity
+                : "N/A"}
+            </div>
           </div>
 
           <div className="w-full">
@@ -173,7 +207,7 @@ const AssignProductToBranch = () => {
               name={`quantityToAdd-${index}`}
               value={assignment.quantityToAdd}
               id={`quantityToAdd-${index}`}
-              className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-full"
+              className="px-4 py-4 placeholder-gray-300 border border-gray-400 rounded-sm w-full"
               placeholder="1500"
               onChange={(e) => handleQuantityToAdd(index, e.target.value)}
             />
@@ -182,20 +216,23 @@ const AssignProductToBranch = () => {
       ))}
 
       {/* Add More */}
-      <p
-        className="text-[#FF6584] font-medium text-sm cursor-pointer my-4 ml-2"
-        onClick={handleAddMore}
-      >
-        + Add More
-      </p>
+      <div className="flex items-start">
+        <button
+          type="button"
+          onClick={handleAddMore}
+          className="text-[#FF6584] font-medium text-sm cursor-pointer my-2 ml-2 inline-block w-fit bg-transparent border-none p-0"
+        >
+          + Add More
+        </button>
+      </div>
 
-      {/* Buttons */}
-      <div className="flex gap-8 my-6 items-center w-full px-2">
+      <div className="flex gap-8 items-center w-full px-2">
         <button
           onClick={handleAssign}
-          className="bg-[#FF6584] text-white px-10 py-3 rounded-md font-[500] text-lg hover:bg-rose-500 transition-all cursor-pointer"
+          disabled = {loading}
+          className="bg-[#FF6584] text-[#ffffff] px-16 py-1 rounded-md font-[500] text-lg cursor-pointer"
         >
-          Assign
+          {loading ? "Assigning..." : "Assign"}
         </button>
       </div>
     </div>

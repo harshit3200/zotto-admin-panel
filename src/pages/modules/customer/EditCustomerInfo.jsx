@@ -63,7 +63,7 @@ const EditCustomerInfo = () => {
       address: Yup.string().required("Address is required"),
       phoneNumber: Yup.string()
         .required("Phone Number is required")
-        .matches(/^\+?\d{10,15}$/, "Phone number is not valid"),
+        .matches(/^\+?\d{10}$/, "Phone number is not valid"),
       //   image: Yup.mixed().required("Image is required"),
       gender: Yup.string().required("Gender is required"),
     }),

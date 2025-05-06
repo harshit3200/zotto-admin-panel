@@ -57,7 +57,7 @@ const CustomerList = () => {
       console.log("selectedCustomer", selectedCustomer);
       try {
         await deleteCustomer(selectedCustomer._id);
-        fetchCustomers(limit, page, search);
+        fetchCustomers(limit, page, search, selectedBranch, sortOrder);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }
@@ -212,7 +212,7 @@ const CustomerList = () => {
                 of {customers?.totalCustomers} Entries
               </>
             ) : (
-              "Loading..."
+              "N/A"
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">

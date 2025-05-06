@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 
-
 const AddCustomerTestimonial = () => {
   const { addTestimonial, status, testimonialStatus, loading } = useTestimonial();
   const [isOpen, setIsOpen] = useState(false);
@@ -182,7 +181,7 @@ const AddCustomerTestimonial = () => {
           </div>
         </div>
 
-         <div className="bg-white p-4 gap-4 text-gray-600 font-semibold p-5">
+         <div className="bg-white p-4 gap-4 text-gray-600 font-semibold p-6">
               <h2 className="font-medium text-lg text-black capitalize">Status</h2>
 
               <div className="max-w-full my-2 border-gray-400 border rounded-md bg-white">
