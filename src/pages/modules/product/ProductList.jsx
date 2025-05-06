@@ -161,7 +161,7 @@ const ProductList = () => {
                           alt={product?.name}
                           className="w-12 h-12 rounded-full object-cover"
                         />
-                        <span>{product?.productName}</span>
+                        <span className="text-left">{product?.productName}</span>
                       </div>
                     </td>
                   </td>

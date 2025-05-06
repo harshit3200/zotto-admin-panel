@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
-import profileImg from "../../../assets/profileImg.png";
 import { IoArrowBackCircleOutline } from "react-icons/io5";
 import UseTestimonial from "../../../hooks/testimonial/useTestimonial";
 import { useFormik } from "formik";

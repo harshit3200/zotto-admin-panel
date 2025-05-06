@@ -15,7 +15,6 @@ import { toast } from "react-toastify";
 
 export const useProduct = () => {
   const [fetchData] = useFetch();
-
   const [loading, setLoading] = useState(false);
   const [allProducts, setAllProducts] = useRecoilState(productsAtom);
   const [brands, setBrands] = useRecoilState(brandsAtom);
@@ -28,7 +27,6 @@ export const useProduct = () => {
   const [availableQuantityOfProduct, setAvailableQuantityOfProduct] =
     useRecoilState(availableQuantityOfProductAtom);
 
-  // All Products
   const fetchAllProducts = async (limit, page, search) => {
     setLoading(true);
     setProductById([]);
@@ -53,7 +51,6 @@ export const useProduct = () => {
     }
   };
 
-  // Brands
   const fetchAllBrands = async () => {
     setLoading(true);
     try {
@@ -71,7 +68,6 @@ export const useProduct = () => {
     }
   };
 
-  // Sizes
   const fetchAllSizes = async () => {
     setLoading(true);
     try {
@@ -89,7 +85,6 @@ export const useProduct = () => {
     }
   };
 
-  // Create Product
   const createProduct = async (data) => {
     setLoading(true);
     try {
@@ -109,7 +104,6 @@ export const useProduct = () => {
     }
   };
 
-  // Product By ID
   const getProductById = async (id) => {
     setLoading(true);
     try {
@@ -127,12 +121,11 @@ export const useProduct = () => {
     }
   };
 
-  // Delete Product
   const deleteProductById = async (id) => {
     setLoading(true);
     try {
       const res = await fetchData({
-        method: "DELETE",
+        method: "PUT",
         url: `${conf.apiBaseUrl}products/deleteProductById/${id}`,
       });
       if (res) {
@@ -148,7 +141,6 @@ export const useProduct = () => {
     }
   };
 
-  // Get All Branches
   const fetchAllBranches = async () => {
     setLoading(true);
     try {
@@ -166,7 +158,6 @@ export const useProduct = () => {
     }
   };
 
-  // Get Available Product By Id
   const getAvailableProductById = async (id) => {
     setLoading(true);
     try {
@@ -187,7 +178,6 @@ export const useProduct = () => {
     }
   };
 
-  // Add Product Quantity By Id
   const addProductQuantityById = async (id, data) => {
     setLoading(true);
     try {
@@ -211,7 +201,6 @@ export const useProduct = () => {
     }
   };
 
-  // Remove Product Quantity By Id
   const removeProductQuantityById = async (id, data) => {
     setLoading(true);
     try {
@@ -235,7 +224,6 @@ export const useProduct = () => {
     }
   };
 
-  // Get Available Quantity of Branch By Id
   const fetchAvailableQuantityOfBranch = async (branchId, productId) => {
     setLoading(true);
     const params = new URLSearchParams({
@@ -296,12 +284,12 @@ export const useProduct = () => {
       if (res?.success) {
         toast.success(res.message);
       } else {
-        console.error("Update failed:", res);
-        toast.error(res.message || "Update failed");
+        console.error("failed to assign:", res);
+        toast.error(res.message || "failed to assign");
       }
     } catch (error) {
-      console.error("Error updating:", error);
-      toast.error(error?.response?.data?.error || "Update failed");
+      console.error("Error assigning product to branch:", error);
+      toast.error(error?.response?.data?.error || "failed to assign");
     } finally {
       setLoading(false);
     }
@@ -316,15 +304,15 @@ export const useProduct = () => {
     addProductQuantityById,
     removeProductQuantityById,
     fetchAvailableQuantityOfBranch,
-    availableQuantityOfProduct,
-    availableProductById,
-    branches,
     updateProduct,
     getProductById,
-    productById,
     createProduct,
     deleteProductById,
     assignProductToBranch,
+    availableQuantityOfProduct,
+    availableProductById,
+    productById,
+    branches,
     sizes,
     brands,
     allProducts,

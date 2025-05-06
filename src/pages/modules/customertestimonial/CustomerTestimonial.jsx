@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { FiEdit, FiTrash2 } from "react-icons/fi";
-import { FaEdit, FaPlus } from "react-icons/fa";
+import { FiTrash2 } from "react-icons/fi";
+import { FaEdit} from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import UseTestimonial from "../../../hooks/testimonial/useTestimonial";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
@@ -9,44 +9,42 @@ import profileImg from "../../../assets/profileImg.png";
 import Pagination from "../../../components/Pagination";
 
 const CustomerTestimonial = () => {
-    const [searchTerm, setSearchTerm] = useState('');
   const [searchQuery, setSearchQuery] = useState("");
   const { fetchTestimonial, testimonial, deleteTestimonial, resetTestimonial } = UseTestimonial();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const navigate= useNavigate();
-
-   const [page, setPage] = useState(1);
-    const [search, setSearch] = useState("");
-    const [limit, setLimit] = useState(10);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(10);
 
   useEffect(() => {
     fetchTestimonial(limit, page, search);
   },[limit, page, search]);
   console.log(testimonial);
 
-  
   const onPageChange = (data) => {
     setPage(data);
     fetchCustomers(limit, data, search);
   };
+
   const onItemsPerPageChange = (data) => {
     setLimit(data);
     fetchCustomers(data, page, search);
   };
+
   const handleSearch = (e) => {
     const newSearch = e.target.value;
     setSearch(newSearch);
     fetchCustomers(limit, page, search);
   };
 
-
   const confirmDelete = async () => {
     if (selectedCustomer) {
       console.log("selectedCustomer", selectedCustomer);
       try {
         await deleteTestimonial(selectedCustomer._id);
-        fetchTestimonial();
+        fetchTestimonial(limit, page, search);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }
@@ -96,7 +94,8 @@ const CustomerTestimonial = () => {
               </tr>
             </thead>
             <tbody>
-              {filteredCustomers?.map((customer, index) => (
+              {filteredCustomers.length == 0 ? <tr>No Data Found</tr> :
+              filteredCustomers?.map((customer, index) => (
                 <tr
                   key={customer?._id}
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] "
@@ -149,7 +148,7 @@ const CustomerTestimonial = () => {
                 of {testimonial?.totalTestimonials} Entries
               </>
             ) : (
-              "Loading..."
+              ""
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">

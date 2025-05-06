@@ -19,7 +19,7 @@ const Order = () => {
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState("");
-  const [sortOrder, setSortOrder] = useState("asc");
+  const [sortOrder, setSortOrder] = useState("")
 
   useEffect(() => {
     fetchBranchNames();
@@ -37,7 +37,6 @@ const Order = () => {
 
   const handleSearch = (e) => {
     const rawDate = e.target.value;
-    console.log(rawDate);
     const formattedDate = rawDate
       ? new Date(rawDate).toLocaleDateString("en-GB")
       : "";
@@ -61,7 +60,6 @@ const Order = () => {
       <PagePath2
         title="Order"
         showSearch={true}
-        searchTerm={search}
         handleSearchTerm={handleSearch}
         inputType="date"
         showAddButton={false}
@@ -184,7 +182,7 @@ const Order = () => {
                 {orders?.total} Entries
               </>
             ) : (
-              "Loading..."
+              "No Entries Found !"
             )}
           </p>
           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
