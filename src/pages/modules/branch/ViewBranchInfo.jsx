@@ -103,20 +103,23 @@ import AvailableDeliveryBoy from "./AvailableDeliveryBoy";
 import AvailableProductDetails from "./AvailableProductDetails";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
 import { branchByIdAtom } from "../../../state/branches/branchesState";
+import { deliveryboyListAtom } from "../../../state/branches/branchesState";
 
 const ViewBranchInfo = () => {
   const { id } = useParams();
-  const { SearchByBranch } = useAllBranch();
+  const { getBranchById, getAvailableDeliveryBoys } = useAllBranch();
   const [branchData, setBranchData] = useRecoilState(branchByIdAtom);
 
   useEffect(() => {
     if (id) {
-      SearchByBranch(id);
+      getBranchById(id);
     }
   }, [id]);
 
-  const { branch, availableDeliveryBoys, availableProductDetails } =
-    branchData || {};
+  const [availableDeliveryBoys, setAvailableDeliveryBoys] =
+    useRecoilState(deliveryboyListAtom);
+
+  const { branch, availableProductDetails } = branchData || {};
 
   // const infoData = [
   //   { label: "Phone Number:", value: branch?.phoneNumber || "N/A" },

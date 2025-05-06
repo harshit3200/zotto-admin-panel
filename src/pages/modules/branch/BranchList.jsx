@@ -7,6 +7,7 @@ import { useRecoilState } from "recoil";
 import { branchByIdAtom } from "../../../state/branches/branchesState";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import PagePath2 from "../../../components/PagePath2";
+import Pagination from "../../../components/Pagination";
 
 const branchColumns = [
   "Sr.No",
@@ -16,44 +17,20 @@ const branchColumns = [
   "Action"
 ];
 
-// const brancheRows = [
-//   {
-//     id: "01",
-//     name: "Supply Wing",
-//     manager: "Wade Warren",
-//     pincode: "39495, 21548"
-//   },
-//   {
-//     id: "02",
-//     name: "Supply Wing",
-//     manager: "Wade Warren",
-//     pincode: "39495, 21548"
-//   },
-//   { id: "03", name: "Supply Wing", manager: "Wade Warren", pincode: "39495" },
-//   {
-//     id: "04",
-//     name: "Supply Wing",
-//     manager: "Wade Warren",
-//     pincode: "39495, 21548"
-//   },
-//   { id: "05", name: "Supply Wing", manager: "Wade Warren", pincode: "39495" }
-// ];
-
 const BranchList = () => {
   const navigate = useNavigate();
 
   const [sortOrder, setSortOrder] = useState("asc");
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(15);
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
-  // const { branches, SearchByBranch, deleteBranch, loading, error } =
-  //   useAllBranch();
-  const [branchById, setBrancheId] = useRecoilState(branchByIdAtom);
+
   const [isDialogOpen, setDialogOpen] = useState(false);
-  const [search, setSearch] = useState();
+  const [selectedBranchId, setSelectedBranchId] = useState(null);
+
   const {
-    branches,
-    SearchByBranch,
+    allBranches,
+    getBranchById,
     deleteBranch,
     fetchBranches,
     loading,
@@ -63,8 +40,8 @@ const BranchList = () => {
   const rowsPerPage = 8;
 
   // Search filter
-  const filteredRows = branches.filter((row) =>
-    row.branchName.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredRows = allBranches.filter((row) =>
+    row.branchName?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   // Pagination logic
@@ -74,27 +51,37 @@ const BranchList = () => {
     page * rowsPerPage
   );
 
-  // useEffect(() => {
-  //   branches(limit, page, search, sortOrder);
-  // }, [limit, page, search, sortOrder]);
-
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       setPage(newPage);
     }
   };
+
+  const onPageChange = (data) => {
+    setPage(data);
+    fetchBranches(limit, data, searchTerm, sortOrder);
+  };
+
   const handleSearch = (e) => {
     const newSearch = e.target.value;
     setSearchTerm(newSearch);
     fetchBranches(limit, page, newSearch, sortOrder);
   };
 
+  const handleDelete = async () => {
+    if (selectedBranchId) {
+      await deleteBranch(selectedBranchId);
+      setDialogOpen(false);
+      setSelectedBranchId(null);
+    }
+  };
+
   return (
-    <div className="p-6 grid gap-6  rounded-md shadow-2xl ">
+    <div className=" grid gap-6 rounded-md shadow-2xl">
       <PagePath2
         title="Branch List"
         showSearch={true}
-        searchTerm={search}
+        searchTerm={searchTerm}
         addButtonText="Add"
         showAddButton={true}
         handleSearchTerm={handleSearch}
@@ -102,68 +89,78 @@ const BranchList = () => {
       />
 
       {/* Table */}
-      <div className="lg:h-[680px] overflow-auto border border-[#262626]">
-        <Table
-          columns={branchColumns}
-          rows={paginatedRows}
-          tableClass="text-center"
-          headerRowClass="bg-[#FF6584] text-[#FFFFFF]"
-          thClass="p-4"
-          thTypoClass="text-xl font-medium text-center"
-          rowClass="text-base font-normal"
-          renderRow={(row) => {
-            const index =
-              branches.findIndex((branch) => branch.id === row.id) + 1;
-            const handleDelete = () => {
-              // Perform delete action here
-              deleteBranch(row.id);
-              setDialogOpen(false); // Close the dialog after confirming
-            };
 
-            return (
-              <>
-                <td className="p-4 text-[#262626] text-base">{index}</td>
-                <td className="p-4 text-[#262626] text-base">
-                  {row.branchName}
-                </td>
-                <td className="p-4 text-[#262626] text-base">
-                  {row.branchManagerName}
-                </td>
-                <td className="p-4 text-[#262626] text-base">
-                  {row.servicePinCode}
-                </td>
-                <td className="bg-blue-gray-50/50">
-                  <div className="flex justify-center items-center gap-3 text-pink-500">
-                    <Eye
-                      onClick={() =>
-                        navigate(`/branch/viewbranchinfo/${row.id}`)
-                      }
-                      className="w-5 h-5 cursor-pointer"
-                    />
-                    <Edit
-                      onClick={() =>
-                        navigate(`/branch/editbranchinfo/${row.id}`)
-                      }
-                      className="w-5 h-5 cursor-pointer"
-                    />
-                    <Trash2
-                      onClick={() => setDialogOpen(true)}
-                      className="w-5 h-5 cursor-pointer"
-                    />
-                    <ConfirmationDialog
-                      isOpen={isDialogOpen}
-                      onClose={() => setDialogOpen(false)} // Close dialog when clicking cancel or backdrop
-                      onConfirm={handleDelete} // Handle confirmation (delete action)
-                      title="Are you sure you want to delete this branch?"
-                      confirmText="Delete"
-                      cancelText="Cancel"
-                    />
-                  </div>
-                </td>
-              </>
-            );
-          }}
-        />
+      <div className="lg:h-[680px] overflow-auto border border-[#262626]">
+        {filteredRows?.length > 0 ? (
+          <Table
+            columns={branchColumns}
+            rows={paginatedRows}
+            tableClass="text-center"
+            headerRowClass="bg-[#FF6584] text-[#FFFFFF]"
+            thClass="p-4"
+            thTypoClass="text-xl font-medium text-center"
+            rowClass="text-base bg-pink-50 font-normal"
+            renderRow={(row) => {
+              const index =
+                allBranches.findIndex((branch) => branch.id === row.id) + 1;
+
+              return (
+                <>
+                  <td className="p-4 text-[#262626] text-base">{index}</td>
+                  <td className="p-4 text-[#262626] text-base">
+                    {row.branchName}
+                  </td>
+                  <td className="p-4 text-[#262626] text-base">
+                    {row.branchManagerName}
+                  </td>
+                  <td className="p-4 text-[#262626] text-base">
+                    {row.servicePinCode}
+                  </td>
+                  <td className="bg-blue-gray-50/50">
+                    <div className="flex justify-center items-center gap-3 text-pink-500">
+                      <Eye
+                        onClick={() =>
+                          navigate(`/branch/viewbranchinfo/${row.id}`)
+                        }
+                        className="w-5 h-5 cursor-pointer"
+                      />
+                      <Edit
+                        onClick={() =>
+                          navigate(`/branch/editbranchinfo/${row.id}`)
+                        }
+                        className="w-5 h-5 cursor-pointer"
+                      />
+                      <Trash2
+                        onClick={() => {
+                          setSelectedBranchId(row.id);
+                          setDialogOpen(true);
+                        }}
+                        className="w-5 h-5 cursor-pointer"
+                      />
+                      <ConfirmationDialog
+                        isOpen={isDialogOpen}
+                        onClose={() => {
+                          setDialogOpen(false);
+                          setSelectedBranchId(null);
+                        }}
+                        onConfirm={handleDelete}
+                        title="Are you sure you want to delete this branch?"
+                        confirmText="Delete"
+                        cancelText="Cancel"
+                      />
+                    </div>
+                  </td>
+                </>
+              );
+            }}
+          />
+        ) : (
+          <div className="flex justify-center items-center h-[100px]">
+            <h1 className="text-xl font-medium font-poppins">
+              No Results Found
+            </h1>
+          </div>
+        )}
       </div>
 
       {/* Pagination */}

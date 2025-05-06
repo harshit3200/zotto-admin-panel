@@ -12,7 +12,28 @@ export const branchByIdAtom = atom({
   key: "branchByIdAtom",
   default: {
     branch: {},
-    availableDeliveryBoys: [],
+
     availableProductDetails: []
+  }
+});
+
+export const deliveryboyListAtom = atom({
+  key: "deliveryboyList",
+  default: {
+    deliveryBoys: []
+  }
+});
+
+export const ProductDetailsAtom = atom({
+  key: "ProductDetailsAtom",
+  default: {
+    ProductDetails: []
+  }
+});
+
+export const productByIdAtom = atom({
+  key: "productByIdAtom",
+  default: {
+    product: []
   }
 });

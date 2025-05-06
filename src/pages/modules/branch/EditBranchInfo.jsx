@@ -7,7 +7,7 @@ import { branchByIdAtom } from "../../../state/branches/branchesState";
 
 const EditBranchInfo = () => {
   const { id } = useParams();
-  const { SearchByBranch, updateBranch } = useAllBranch();
+  const { getBranchById, updateBranch } = useAllBranch();
   const [branchData, setBranchData] = useRecoilState(branchByIdAtom);
   const [formData, setFormData] = useState({
     branchName: "",
@@ -25,7 +25,7 @@ const EditBranchInfo = () => {
 
     const fetchBranch = async () => {
       try {
-        const data = await SearchByBranch(id);
+        const data = await getBranchById(id);
         if (data) {
           setBranchData(data);
         }
