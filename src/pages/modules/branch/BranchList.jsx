@@ -86,6 +86,7 @@ const BranchList = () => {
         showAddButton={true}
         handleSearchTerm={handleSearch}
         addButtonLink="/branch/addbranch"
+        placeholder="Search by branch name"
       />
 
       {/* Table */}
@@ -99,7 +100,7 @@ const BranchList = () => {
             headerRowClass="bg-[#FF6584] text-[#FFFFFF]"
             thClass="p-4"
             thTypoClass="text-xl font-medium text-center"
-            rowClass="text-base bg-pink-50 font-normal"
+            rowClass="text-base font-normal"
             renderRow={(row) => {
               const index =
                 allBranches.findIndex((branch) => branch.id === row.id) + 1;
@@ -117,7 +118,7 @@ const BranchList = () => {
                     {row.servicePinCode}
                   </td>
                   <td className="bg-blue-gray-50/50">
-                    <div className="flex justify-center items-center gap-3 text-pink-500">
+                    <div className="flex justify-center items-center gap-3 text-[#FF6584]">
                       <Eye
                         onClick={() =>
                           navigate(`/branch/viewbranchinfo/${row.id}`)

@@ -7,6 +7,7 @@ import { useFormik } from "formik";
 import * as Yup from 'yup';
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
+import PagePath from "../../../components/PagePath";
 
 const EditCustomerTestimonial = () => {
   const navigate = useNavigate();
@@ -90,22 +91,8 @@ const handleSelect = (state) => {
 
   return (
     <div className="">
-      {/* Header */}
-      <div className="p-4 bg-white shadow-xs rounded-sm  items-center mb-3 flex gap-2 py-3">
-        
-          <Link to="/customer-testimonial">
-          <button onClick={() => resetTestimonial()}>
-            <IoArrowBackCircleOutline
-              className="mr-2 cursor-pointer"
-              size={36}
-            />
-            </button>
-          </Link>
-
-        <p className="lg:text-2xl md:text-xl text-sm font-semibold">
-          Edit Customer Testimonial
-        </p>
-      </div>
+        <PagePath text="Edit Customer Testimonial" path="/customer-testimonial" />
+  
       <div className="bg-white p-4">
         <form onSubmit={formik.handleSubmit} className="space-y-4">
           <div>

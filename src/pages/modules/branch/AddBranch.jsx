@@ -4,7 +4,7 @@ import useAllBranch from "../../../hooks/Branch/useAllBranch";
 import { toast } from "react-toastify";
 
 const AddBranch = () => {
-  const { addBranch } = useAllBranch();
+  const { addBranch,loading } = useAllBranch();
 
   const [servicePinCode, setServicePincodes] = useState([""]);
 
@@ -216,9 +216,10 @@ const AddBranch = () => {
           <div>
             <button
               type="submit"
-              className="bg-[#FF6584] text-white px-6 py-3 rounded"
+              disabled ={loading}
+              className="bg-[#FF6584] text-white px-14 py-2 rounded-lg"
             >
-              Submit
+              {loading ? "Loading.." : "Add"}
             </button>
           </div>
         </form>

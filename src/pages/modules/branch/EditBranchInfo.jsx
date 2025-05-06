@@ -35,7 +35,7 @@ const EditBranchInfo = () => {
     };
 
     fetchBranch();
-    // ❗ Only depend on id, not SearchByBranch
+    //  Only depend on id, not SearchByBranch
   }, [id]);
 
   useEffect(() => {
@@ -198,9 +198,9 @@ const EditBranchInfo = () => {
           <div>
             <button
               type="submit"
-              className="bg-[#FF6584] text-white font-medium px-6 py-3 rounded font-poppins transition duration-200"
+              className="bg-[#FF6584] text-white font-medium px-14 py-2 rounded font-poppins transition duration-200"
             >
-              Submit
+              Save
             </button>
           </div>
         </form>
