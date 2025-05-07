@@ -90,6 +90,7 @@ const ProductList = () => {
         addButtonLink="/products/addProduct"
         addButtonText="Add"
       />
+      
       {/* Delete Confirmation Dialog */}
       <ConfirmationDialog
         isOpen={showDeleteDialog}
