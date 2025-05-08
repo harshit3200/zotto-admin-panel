@@ -155,7 +155,7 @@ const CustomerList = () => {
                     <td className="p-4 text-center">
                       {(customers?.currentPage - 1) * limit + (index + 1)}
                     </td>
-                    <td className="py-4 text-center">
+                    <td className="py-4 ">
                       <div className="flex items-center gap-4">
                         <img
                           src={customer?.image || profileImg}

@@ -38,7 +38,7 @@ const EditDelBoy = () => {
             UserId: deliveryBoyDetails?.data?.userId || "",
             Branch: deliveryBoyDetails?.data?.branch || "",
             PhoneNumber: deliveryBoyDetails?.data?.phoneNumber || "",
-            Password: "**********" || ""
+            Password: deliveryBoyDetails?.data?.password || ""
 
         },
         validationSchema: Yup.object({
@@ -101,7 +101,7 @@ const EditDelBoy = () => {
             {deliveryBoyDetails ? (
                 <form onSubmit={formik.handleSubmit}>
                     <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">Image (Optional)</h2>
                                 <div className="relative w-full">
@@ -109,7 +109,7 @@ const EditDelBoy = () => {
                                         type="file"
                                         id="Image"
                                         name="Image"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3  placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         onChange={(event) => {
                                             formik.setFieldValue("Image", event.currentTarget.files[0]);
                                         }}
@@ -121,14 +121,14 @@ const EditDelBoy = () => {
                                         <img
                                             src={typeof formik.values.Image === "string" ? formik.values.Image : URL.createObjectURL(formik.values.Image)}
                                             alt="Delivery Boy"
-                                            className="size-28 font-bold cursor-pointer"
+                                            className="size-28 rounded-[10vw] font-bold cursor-pointer"
                                         />
                                     )}
                                 </div>
                             </div>
                         </div>
                         {/* Full Name */}
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">Full Name</h2>
                                 <div className="relative w-full">
@@ -136,7 +136,7 @@ const EditDelBoy = () => {
                                         type="text"
                                         id="FullName"
                                         name="FullName"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         placeholder="Enter Full Name"
                                         value={formik.values.FullName}
                                         onChange={formik.handleChange}
@@ -151,7 +151,7 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* Email Address */}
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">Email Address</h2>
                                 <div className="relative w-full">
@@ -159,7 +159,7 @@ const EditDelBoy = () => {
                                         type="text"
                                         id="Email"
                                         name="Email"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         placeholder="Enter Email Address"
                                         value={formik.values.Email}
                                         onChange={formik.handleChange}
@@ -174,7 +174,7 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* Phone Number */}
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11 ">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">Phone Number</h2>
                                 <div className="relative w-full">
@@ -182,7 +182,7 @@ const EditDelBoy = () => {
                                         type="text"
                                         id="PhoneNumber"
                                         name="PhoneNumber"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         placeholder="Enter Phone Number"
                                         value={formik.values.PhoneNumber}
                                         onChange={formik.handleChange}
@@ -196,7 +196,7 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* User ID */}
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11 ">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">User ID</h2>
                                 <div className="relative w-full">
@@ -204,7 +204,7 @@ const EditDelBoy = () => {
                                         type="text"
                                         id="UserId"
                                         name="UserId"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         placeholder="Enter User ID"
                                         value={formik.values.UserId}
                                         onChange={formik.handleChange}
@@ -219,15 +219,15 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* Password */}
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11 ">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">Password</h2>
                                 <div className="relative">
                                     <input
-                                        type={"password"} // Toggle visibility
+                                        /* type={"password"}  */// Toggle visibility
                                         id="Password"
                                         name="Password"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         placeholder="Enter Password"
                                         value={formik.values.Password}
                                         onChange={formik.handleChange}
@@ -247,7 +247,7 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* Address */}
-                        <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center justify-between gap-11 ">
                             <div className="flex flex-col gap-2">
                                 <h2 className="font-medium text-lg capitalize">Address</h2>
                                 <div className="relative w-full">
@@ -255,7 +255,7 @@ const EditDelBoy = () => {
                                         type="text"
                                         id="Address"
                                         name="Address"
-                                        className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                                        className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                                         placeholder="Enter Address"
                                         value={formik.values.Address}
                                         onChange={formik.handleChange}
@@ -270,7 +270,7 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* Select Branch */}
-                        <div className="flex flex-wrap items-center w-full justify-between gap-11 px-6">
+                        <div className="flex flex-wrap items-center w-full justify-between gap-11 ">
                             <div className="flex flex-col gap-2 w-full">
                                 <h2 className="font-medium text-lg capitalize">Select Branch</h2>
                                 <div className="relative w-[70vw] border border-gray-400">
@@ -314,13 +314,13 @@ const EditDelBoy = () => {
                         </div>
 
                         {/* Submit Button */}
-                        <div className="flex gap-24 my-2 items-center w-full mx-6">
+                        <div className="flex gap-24 my-2 items-center w-full">
                             <button
                                 type="submit"
-                                className="bg-[#FF6584] text-[#ffffff] px-20 py-2 rounded-md font-[500] text-lg"
+                                className="bg-[#FF6584] text-[#ffffff] px-18 py-2 rounded-md font-[500] text-lg"
                                 disabled={formik.isSubmitting}
                             >
-                                {formik.isSubmitting ? "Updating..." : "Update Delivery Boy"}
+                                {formik.isSubmitting ? "Updating..." : "Save"}
                             </button>
                         </div>
                     </div>

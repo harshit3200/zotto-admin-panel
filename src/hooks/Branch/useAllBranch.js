@@ -1,4 +1,3 @@
-// export default useAllBranch;
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -6,7 +5,7 @@ import { useRecoilState } from "recoil";
 import useFetch from "../useFetch";
 import conf from "../../config/index";
 import {
-  Allbranches,
+  allBranches,
   branchByIdAtom,
   deliveryboyListAtom,
   ProductDetailsAtom
@@ -17,26 +16,22 @@ function useAllBranch() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [allBranches, setAllBranches] = useRecoilState(Allbranches);
+  const [branches, setBranches] = useRecoilState(allBranches);
   const [branchById, setBranchById] = useRecoilState(branchByIdAtom);
   const [deliveryBoys, setDeliveryBoys] = useRecoilState(deliveryboyListAtom);
   const [productDetails, setProductDetails] =
     useRecoilState(ProductDetailsAtom);
 
   // ✅ Fetch all branches with optional query parameters
-  const fetchBranches = async (
-    limit = 15,
-    page = 1,
-    search = "",
-    sortOrder = "desc"
-  ) => {
+  const fetchBranches = async ( limit,page, search) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
-        limit: limit.toString(),
-        page: page.toString(),
-        search,
-        sortOrder
+        searchQuery: search || "",
+        limit : limit,
+        page: page,
+        sortBy: "createdAt",
+        sortOrder: "desc",
       });
 
       const res = await fetchData({
@@ -45,8 +40,8 @@ function useAllBranch() {
       });
 
       if (res) {
-        setAllBranches(res?.branches || []);
-        console.log("Branches:", res?.branches);
+        setBranches(res);
+        console.log(branches);
       }
     } catch (error) {
       console.error("Error fetching branches:", error);
@@ -64,28 +59,14 @@ function useAllBranch() {
   const addBranch = async (data) => {
     setLoading(true);
     try {
-      const servicePincodeArray = Array.isArray(data.servicePinCode)
-        ? data.servicePinCode
-        : data.servicePinCode.split(",").map((p) => p.trim());
-
       const res = await fetchData({
         method: "POST",
         url: `${conf.apiBaseUrl}branch/createBranch`,
-        data: {
-          id: data.newBranch?._id,
-          branchName: data.branchName,
-          branchManagerName: data.branchManagerName,
-          email: data.email,
-          password: data.password,
-          phoneNumber: data.phoneNumber,
-          fullAddress: data.fullAddress,
-          servicePinCode: servicePincodeArray
-        }
+        data
       });
 
       if (res) {
         toast.success(res?.message || "Branch added successfully!");
-
         const newBranchId = res?.newBranch?._id;
         if (newBranchId) {
           setBranchById(newBranchId);
@@ -338,7 +319,7 @@ function useAllBranch() {
     }
   };
   return {
-    allBranches,
+    branches,
     branchById,
     fetchBranches,
     addBranch,

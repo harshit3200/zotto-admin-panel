@@ -2,91 +2,83 @@ import React, { useState } from "react";
 import Navigator from "../../../components/Navigator";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
 import { toast } from "react-toastify";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const AddBranch = () => {
   const { addBranch,loading } = useAllBranch();
-
   const [servicePinCode, setServicePincodes] = useState([""]);
+  
+  const handleFormSubmit = async() => {
+    console.log("form submitting");
+    const formdata = {
+      branchName : formik.values.name || "",
+      branchManagerName : formik.values.managerName || "",
+      email : formik.values.email || "",
+      password : formik.values.password || "",
+      phoneNumber : formik.values.phone || "",
+      fullAddress : formik.values.address || "",
+      servicePinCode : formik.values.pincode || ""
+    };
+    console.log(formdata);
+    try{
+      await addBranch(formdata);
+    }catch(err){
+      console.log(err);
+    }
 
-  const handlePincodeChange = (index, value) => {
-    const newPincodes = [...servicePinCode];
-    newPincodes[index] = value;
-    setServicePincodes(newPincodes);
-  };
-  const removePincode = () => {
-    setFormData((prev) => ({
-      ...prev,
-      servicePinCode: prev.servicePinCode.slice(0, -1)
-    }));
-  };
+  }
+
+ const formik = useFormik({
+  initialValues: {
+    name: "",
+    managerName: "",
+    email: "",
+    password: "",
+    phone: "",
+    address: "",
+    pincode: []
+  },
+  validationSchema : Yup.object({
+    name: Yup.string().required("Branch Name is Required"),
+    managerName: Yup.string().required("Branch Manager Name"),
+    email: Yup.string().email("Invalid Email").required("Email is required"),
+    password: Yup.string().min(8, "Password must be at least 8 characters")
+      .required("Password is required"),
+    phone: Yup.string().matches(/^[1-9]\d{9}$/, "It must be 10 Digits, No Character  and Cannot start with 0")
+      .required("Mobile number is required"),
+    address: Yup.string().required("Address is required"),
+    pincode: Yup.array()
+    .of(
+      Yup.string()
+        .matches(/^\d{6}$/, 'Must be a 6-digit number')
+        .required('Required')
+    )
+    .min(1, 'At least one 6-digit number is required'),
+  }),
+  onSubmit: handleFormSubmit
+ })
+
   const handleAddPincode = () => {
     setServicePincodes([...servicePinCode, ""]);
   };
 
   const handleremovePincode = () => {
+    console.log(servicePinCode.length);
+    formik.setFieldValue(`pincode[${servicePinCode.length - 1}]`,"");
     setServicePincodes(servicePinCode.slice(0, -1));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const data = new FormData(e.target);
-    const branchData = {};
-
-    data.forEach((value, key) => {
-      branchData[key] = value;
-    });
-
-    branchData.servicePinCode = servicePinCode.filter((p) => p.trim() !== "");
-
-    if (!branchData.branchName) {
-      toast.error("Branch Name is required");
-      return;
-    }
-
-    if (!branchData.branchManagerName) {
-      toast.error("Branch Manager Name is required");
-      return;
-    }
-
-    if (!/^\d{10}$/.test(branchData.phoneNumber)) {
-      toast.error("Phone Number must be 10 digits");
-      return;
-    }
-
-    if (
-      !branchData.email ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(branchData.email)
-    ) {
-      toast.error("Enter a valid Email");
-      return;
-    }
-
-    if (!branchData.password || branchData.password.length < 6) {
-      toast.error("Password must be at least 6 characters");
-      return;
-    }
-
-    // if (branchData.servicePinCode.length === 0) {
-    //   toast.error("Please add at least one Service Pin Code");
-    //   return;
-    // }
-
-    for (let pin of branchData.servicePinCode) {
-      if (!/^\d{6}$/.test(pin)) {
-        toast.error("Each Service Pin Code must be a 6-digit number");
-        return;
-      }
-    }
-
-    console.log("Form Data to submit:", branchData);
-    addBranch(branchData);
+  const handlePincodeChange = (index, value) => {
+    console.log(formik.values.pincode);
+    formik.setFieldValue(`pincode[${index}]`,value);
   };
 
   return (
     <div className="grid gap-6">
       <Navigator to="/branch" title="Add Branch" />
       <div className="w-full p-6 rounded-lg mx-auto overflow-y-auto bg-[#FFFFFF]">
-        <form onSubmit={handleSubmit} className="rounded-md grid gap-6">
+        <form onSubmit={formik.handleSubmit} className="rounded-md grid gap-6">
           {/* Branch Name */}
           <div className="grid gap-2">
             <label className="text-base md:text-lg lg:text-xl font-medium text-[#262626]">
@@ -94,11 +86,14 @@ const AddBranch = () => {
             </label>
             <input
               type="text"
-              name="branchName"
-              required
+              id="name"
               placeholder="Enter Branch Name"
+              {...formik.getFieldProps('name')}
               className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
             />
+            {formik.touched.name && formik.errors.name && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.name}</span>
+             )}
           </div>
 
           {/* Branch Manager Name */}
@@ -108,11 +103,14 @@ const AddBranch = () => {
             </label>
             <input
               type="text"
-              name="branchManagerName"
-              required
+              id="managerName"
               placeholder="Enter Full Name"
+              {...formik.getFieldProps('managerName')}
               className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
             />
+            {formik.touched.managerName && formik.errors.managerName && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.managerName}</span>
+            )}
           </div>
 
           {/* Email Address */}
@@ -122,11 +120,14 @@ const AddBranch = () => {
             </label>
             <input
               type="email"
-              name="email"
-              required
+              id="email"
+              {...formik.getFieldProps('email')}
               placeholder="Enter Email"
               className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
             />
+            {formik.touched.email && formik.errors.email && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.email}</span>
+            )}
           </div>
 
           {/* Password */}
@@ -136,11 +137,14 @@ const AddBranch = () => {
             </label>
             <input
               type="password"
-              name="password"
-              required
+              id="password"
+              {...formik.getFieldProps('password')}
               placeholder="Create Password"
               className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
             />
+            {formik.touched.password && formik.errors.password && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.password}</span>
+             )}
           </div>
 
           {/* Phone Number */}
@@ -150,11 +154,14 @@ const AddBranch = () => {
             </label>
             <input
               type="text"
-              name="phoneNumber"
-              required
+              id="phone"
+              {...formik.getFieldProps('phone')}
               placeholder="Enter Phone Number"
               className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
             />
+            {formik.touched.phone && formik.errors.phone && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.phone}</span>
+            )}
           </div>
 
           {/* Full Address */}
@@ -164,13 +171,16 @@ const AddBranch = () => {
             </label>
             <input
               type="text"
-              name="fullAddress"
-              required
+              id="address"
+              {...formik.getFieldProps('address')}
               placeholder="Enter Full Address"
               className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
             />
+            {formik.touched.address && formik.errors.address && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.address}</span>
+               )}
           </div>
-
+            
           {/* Service Pin Codes - Dynamic */}
           <div className="grid gap-2">
             <label className="text-base md:text-lg lg:text-xl font-medium text-[#262626]">
@@ -180,11 +190,11 @@ const AddBranch = () => {
               <input
                 key={index}
                 type="text"
-                value={code}
-                onChange={(e) => handlePincodeChange(index, e.target.value)}
+                id="pincode"
+                value={formik.values.pincode[index]}
+                onChange={(e) =>handlePincodeChange(index,e.target.value)}
                 placeholder="Enter Pin Code"
                 className="w-full border border-[#EEEEEE] p-3 lg:p-5 font-poppins text-sm md:text-base text-[#262626] focus:outline-none focus:ring-2 focus:ring-pink-500 rounded"
-                required
               />
             ))}
             <p
@@ -196,20 +206,14 @@ const AddBranch = () => {
             {servicePinCode.length > 1 && (
               <p
                 className="h-6 text-base font-normal font-poppins text-[#FF6584] cursor-pointer"
-                onClick={handleremovePincode}
+                onClick={() => handleremovePincode()}
               >
                 - Remove
               </p>
             )}
-
-            {/* {formData.servicePinCode.length > 1 && (
-              <p
-                className="h-6 text-base font-normal font-poppins text-[#FF6584] cursor-pointer"
-                onClick={removePincode}
-              >
-                - Remove
-              </p>
-            )} */}
+                {formik.touched.pincode && formik.errors.pincode && (
+                  <span className="text-red-400 text-sm">{formik?.errors?.pincode}</span>
+               )}
           </div>
 
           {/* Submit Button */}

@@ -2,8 +2,8 @@ import { atom } from "recoil";
 import { recoilPersist } from "recoil-persist";
 const { persistAtom } = recoilPersist();
 
-export const Allbranches = atom({
-  key: "allbranches",
+export const allBranches = atom({
+  key: "allBranches",
   default: [],
   effects_UNSTABLE: [persistAtom]
 });

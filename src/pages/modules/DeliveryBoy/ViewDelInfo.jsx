@@ -21,7 +21,7 @@ const ViewDelInfo = () => {
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
-      <PagePath text="Edit Delivery Boy" path="/deliveryboy" />
+      <PagePath text="View Delivery Boy Info" path="/deliveryboy" />
 
       {deliveryBoyDetails ? (
         <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
@@ -72,7 +72,7 @@ const ViewDelInfo = () => {
               <div className="flex items-center gap-4">
                 <h2 className="font-semibold text-xl capitalize">Password :</h2>
                 <div className="relative">
-                  <p className="text-lg my-4 font-[400] mx-4">*********</p>
+                  <p className="text-lg my-4 font-[400] mx-4">{deliveryBoyDetails?.data?.password}</p>
                 </div>
               </div>
 

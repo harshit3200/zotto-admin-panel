@@ -97,17 +97,18 @@ const DelBoyList = () => {
         handleSearchTerm={handleSearch}
         addButtonLink="/deliveryboy/addDelBoy"
         addButtonText="Add "
+        placeholder="Search by full name"
       />
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-        <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
-          <h1 className="ml-1">Select Branch</h1>
+        <div className="bg-white my-3 gap-4 text-black font-semibold p-5 rounded-md shadow">
+          <h1 className="ml-1 text-lg">Select Branch</h1>
           <div className="mx-auto mt-6 border rounded-md border-gray-200 bg-white">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
+              className="w-full px-4 py-3 text-left  text-gray-800 flex justify-between items-center hover:bg-gray-100"
             >
-             {selectedBranch || "Select Branch"}
+             {selectedBranch || "Supply Wing"}
               <span className="text-lg">
                 {isOpen ? (
                   <MdOutlineKeyboardArrowUp className="size-6" />
