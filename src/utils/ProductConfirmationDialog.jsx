@@ -31,8 +31,8 @@ const ProductConfirmationDialog = ({
       />
 
       {/* Dialog Box */}
-      <div className="relative z-50 bg-white w-[480px] h-[200px] rounded-2xl shadow-lg p-6 flex flex-col items-center gap-6">
-        <h1 className="font-semibold text-2xl text-pink-500">{title}</h1>
+      <div className="relative z-50 bg-white w-[470px] h-[205px] rounded-2xl shadow-lg p-6 flex flex-col items-center gap-6">
+        <h1 className="font-semibold text-2xl text-[#FF6584]">{title}</h1>
 
         {/* Quantity Inputs */}
         <div className="flex items-center gap-4 w-full justify-center">
@@ -52,24 +52,24 @@ const ProductConfirmationDialog = ({
             type="number"
             value={inputQuantity}
             onChange={(e) => setInputQuantity(e.target.value)}
-            placeholder="Enter Qty"
+            placeholder="Enter Qn"
             className="w-24 px-2 py-1 border rounded-md text-center"
           />
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-center gap-6 mt-2">
+        <div className="flex justify-center gap-6 mt-2 ">
           <button
             onClick={onClose}
             style={{ color: cancelColor, borderColor: cancelColor }}
-            className="px-8 py-2 border-2 rounded-md font-medium hover:bg-gray-50 transition-colors"
+            className="px-18 py-1.5  border-2 rounded-xl font-medium hover:bg-gray-50 transition-colors"
           >
             {cancelText}
           </button>
           <button
             onClick={handleConfirm}
             style={{ backgroundColor: confirmColor }}
-            className="px-8 py-2 text-white rounded-md font-medium hover:bg-opacity-90 transition-colors"
+            className="px-20 py-1.5 text-white rounded-xl font-medium hover:bg-opacity-90 transition-colors"
           >
             {confirmText}
           </button>
