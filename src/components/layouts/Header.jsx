@@ -65,7 +65,7 @@ const Header = () => {
     <div className="bg-white  p-2 flex justify-between items-center w-full h-14 px-6 border-gray-200 border-b-2 ">
       {/* Left Section - Search Bar */}
       <div className="relative lg:w-96 w-[50%]">
-        <div className="relative">
+       {/*  <div className="relative">
           <input
             type="text"
             placeholder="Search"
@@ -80,7 +80,7 @@ const Header = () => {
             className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-900"
             size={20}
           />
-        </div>
+        </div> */}
       </div>
       {/* Right Section - Notification & User Profile */}
       <div className="flex items-center">

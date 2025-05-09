@@ -3,12 +3,10 @@ import Navigator from "../../../components/Navigator";
 import Table from "../../../components/Table";
 import { useNavigate } from "react-router-dom";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { branchByIdAtom } from "../../../state/branches/branchesState";
 import { useEffect } from "react";
-import { useRecoilState } from "recoil";
-import { toast } from "react-toastify";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import Pagination from "../../../components/Pagination";
 
 const deliveryColumns = [
   "Sr.No",
@@ -19,80 +17,6 @@ const deliveryColumns = [
   "Address"
 ];
 
-const deliveryRows = [
-  {
-    id: 1,
-    userId: "UK_RIDER",
-    name: "Kamal Verma",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "4517 Washington Ave. M..."
-  },
-  {
-    id: 2,
-    userId: "B_Kumar",
-    name: "Bijak Kumar",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "2118 Thornridge Cir. Syracuse, Connecticut"
-  },
-  {
-    id: 3,
-    userId: "Akash_s",
-    name: "Akash Sharma",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "6391 Elgin St. Celina, Delaware"
-  },
-  {
-    id: 4,
-    userId: "UK_RIDER",
-    name: "Kamal Verma",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "4517 Washington Ave. Manchester, Kentucky 39495"
-  },
-  {
-    id: 5,
-    userId: "B_Kumar",
-    name: "Bijak Kumar",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "2118 Thornridge Cir. Syracuse, Connecticut"
-  },
-  {
-    id: 6,
-    userId: "Akash_s",
-    name: "Akash Sharma",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "6391 Elgin St. Celina, Delaware"
-  },
-  {
-    id: 7,
-    userId: "UK_RIDER",
-    name: "Kamal Verma",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "4517 Washington Ave. Manchester, Kentucky 39495"
-  },
-  {
-    id: 8,
-    userId: "B_Kumar",
-    name: "Bijak Kumar",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "2118 Thornridge Cir. Syracuse, Connecticut"
-  },
-  {
-    id: 9,
-    userId: "Akash_s",
-    name: "Akash Sharma",
-    email: "example@gmail.com",
-    phone: "+919876543210",
-    address: "6391 Elgin St. Celina, Delaware"
-  }
-];
 
 const AvailableDeliveryBoy = ({
   containerClass = "",
@@ -103,17 +27,28 @@ const AvailableDeliveryBoy = ({
 }) => {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { SearchByBranch } = useAllBranch();
-  const [branchData] = useRecoilState(branchByIdAtom);
+  const { getBranchById, getAvailableDeliveryBoys,deliveryBoys } = useAllBranch();
+  const [page, setPage] = useState("1");
+  const [limit, setLimit] = useState("10");
 
   useEffect(() => {
     if (id) {
-      SearchByBranch(id);
+      getBranchById(id);
+      getAvailableDeliveryBoys(id);
     }
   }, [id]);
+console.log(deliveryBoys);
 
-  const { branch, availableDeliveryBoys, availableProductDetails } =
-    branchData || {};
+  const onPageChange = (data) => {
+    setPage(data);
+    getAvailableDeliveryBoys(id,limit, data);
+  };
+
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    getAvailableDeliveryBoys(id,data, page);
+  };
+
   return (
     <div className="grid gap-6 bg-[#FFFFFF]">
       {NavigatorWrapperClass !== "hidden" && (
@@ -145,74 +80,69 @@ const AvailableDeliveryBoy = ({
         <div
           className={`${tableContainerClass} border border-[#262626] w-full`}
         >
-          {/* <Table
-            columns={deliveryColumns}
-            rows={availableDeliveryBoys}
-            tableClass="text-start"
-            headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
-            thClass="py-3 px-6"
-            thTypoClass="text-base text-start"
-            rowClass="text-sm border-b border-[#EEEEEE]"
-            renderRow={(row, i) => (
-              <>
-                <td className="py-3 px-6 text-[#262626]">{row.id}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
-                <td className="py-3 px-6 text-[#262626]">
-                  {row.deliveryBoyName}
-                </td>
-                <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.address}</td>
-              </>
-            )}
-          /> */}
-
-          <Table
-            columns={deliveryColumns}
-            rows={
-              availableDeliveryBoys?.length > 0
-                ? availableDeliveryBoys
-                : deliveryRows
-            }
-            tableClass="text-start"
-            headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
-            thClass="py-3 px-6"
-            thTypoClass="text-base text-start"
-            rowClass="text-sm border-b border-[#EEEEEE]"
-            renderRow={(row, i) => (
-              <>
-                <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
-                <td className="py-3 px-6 text-[#262626]">
-                  {row.deliveryBoyName}
-                </td>
-                <td className="py-3 px-6 text-[#262626]">{row.emailAddress}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.PhoneNumber}</td>
-                <td className="py-3 px-6 text-[#262626]">{row.Address}</td>
-              </>
-            )}
-          />
+          {deliveryBoys?.deliveryBoys?.length > 0 && (
+            <Table
+              columns={deliveryColumns}
+              rows={deliveryBoys?.deliveryBoys}
+              tableClass="text-start"
+              headerRowClass="bg-gray-300 text-[#262626] border-b border-[#EEEEEE]"
+              thClass="py-3 px-6"
+              thTypoClass="text-base text-start"
+              rowClass="text-sm border-b border-[#EEEEEE]"
+              renderRow={(row, i) => (
+                <>
+                  <td className="py-3 px-6 text-[#262626]">{i + 1}</td>
+                  <td className="py-3 px-6 text-[#262626]">{row.userId}</td>
+                  <td className="py-3 px-6 text-[#262626]">
+                    {row?.deliveryBoyName}
+                  </td>
+                  <td className="py-3 px-6 text-[#262626]">
+                    {row?.emailAddress}
+                  </td>
+                  <td className="py-3 px-6 text-[#262626]">
+                    {row?.phoneNumber}
+                  </td>
+                  <td className="py-3 px-6 text-[#262626]">{row?.address}</td>
+                </>
+              )}
+            />
+          )}
+          {deliveryBoys?.deliveryBoys?.length === 0 && (
+            <div className="flex justify-center items-center h-[100px]">
+              <h1 className="text-xl font-medium font-poppins">
+                No Delivery Boy Found
+              </h1>
+            </div>
+          )}
         </div>
         <div>
           {/* <Pagination/> */}
-          {paginationWrapperClass !== "hidden" && (
-            <div className="flex justify-between items-center text-xl text-gray-700 mt-10">
-              <span>Showing 1 to 10 of 100 entries</span>
-              <div className="flex flex-wrap gap-2 text-[#FF6584] text-lg">
-                <button
-                  className="px-4 py-2 border border-[#FF6584] rounded-lg"
-                  disabled
-                >
-                  Previous
-                </button>
-                <button className="p-2 border rounded-lg bg-[#FF6584] text-white w-[40px]">
-                  1
-                </button>
-                <button className="px-4 py-2 border border-[#FF6584] rounded-lg">
-                  Next
-                </button>
-              </div>
-            </div>
+          {paginationWrapperClass !== "hidden" && 
+          (
+           <div className="flex justify-between items-center text-lg text-gray-700 mt-10">
+          <p className="whitespace-nowrap">
+            {deliveryBoys?.currentPage && deliveryBoys?.totalCount ? (
+              <>
+                Showing {(deliveryBoys?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(
+                  deliveryBoys?.currentPage * limit,
+                  deliveryBoys?.totalCount
+                )}{" "}
+                of {deliveryBoys?.totalCount} Entries
+              </>
+            ) : (
+              "result not found"
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={deliveryBoys?.currentPage}
+              totalPage={deliveryBoys?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
+          </div>
+        </div>
           )}
         </div>
       </div>

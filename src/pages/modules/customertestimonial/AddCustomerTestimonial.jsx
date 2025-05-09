@@ -6,6 +6,7 @@ import * as Yup from 'yup';
 import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
+import PagePath from "../../../components/PagePath";
 
 const AddCustomerTestimonial = () => {
   const { addTestimonial, status, testimonialStatus, loading } = useTestimonial();
@@ -84,20 +85,9 @@ const AddCustomerTestimonial = () => {
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <button className="flex items-center text-gray-700 hover:text-gray-900 transition-colors">
-          <Link to="/customer-testimonial">
-            <IoArrowBackCircleOutline
-              className="mr-2 cursor-pointer"
-              size={36}
-            />
-          </Link>
+      <PagePath text="Add Customer Testimonail" path="/customer-testimonial" />
 
-          <span className="text-2xl font-bold">Add Customer Testimonial</span>
-        </button>
-      </div>
-
-      <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
+      <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs  py-4 flex flex-col gap-6">
         {/* First row */}
     <form onSubmit={formik.handleSubmit}>
         <div className="flex flex-wrap items-center justify-between gap-4 px-6">
@@ -181,7 +171,7 @@ const AddCustomerTestimonial = () => {
           </div>
         </div>
 
-         <div className="bg-white p-4 gap-4 text-gray-600 font-semibold p-6">
+         <div className="bg-white p-6 pe-12 gap-4 text-gray-600 font-semibold ">
               <h2 className="font-medium text-lg text-black capitalize">Status</h2>
 
               <div className="max-w-full my-2 border-gray-400 border rounded-md bg-white">

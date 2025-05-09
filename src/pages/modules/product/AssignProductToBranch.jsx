@@ -130,7 +130,7 @@ const AssignProductToBranch = () => {
 
       {/* heading */}
       <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <h1 className="text-3xl my-4 font-[500]">
+        <h1 className="text-2xl my-4 font-[500]">
           Available Product Quantity:
           <span className="text-[#FF6584] ml-2">
             {availableProductById?.availableProductQuantity}

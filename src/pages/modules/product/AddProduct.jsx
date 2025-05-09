@@ -5,12 +5,13 @@ import useProduct from "../../../hooks/product/useProduct";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import PagePath from "../../../components/PagePath";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const AddProduct = () => {
   const [imageInputs, setImageInputs] = useState([null]);
   const [isBrandOpen, setIsBrandOpen] = useState(false);
   const [isSizeOpen, setIsSizeOpen] = useState(false);
-
+  const navigate = useNavigate();
   const { fetchAllBrands, brands, fetchAllSizes, sizes, createProduct } =
     useProduct();
 
@@ -43,27 +44,34 @@ const AddProduct = () => {
       quantityInEachPack: Yup.string().required(
         "Quantity In Each Pack is required"
       ),
+      image: Yup.array().of(Yup.mixed()).required("Image is required"),
       availableProductQuantity: Yup.string().required(
         "Available  Quantity is required"
       ),
     }),
-    onSubmit: (values) => {
-      const formData = new FormData();
-      Object.entries(values).forEach(([key, value]) => {
-        if (Array.isArray(value)) {
-          value.forEach((file) => {
-            if (file) {
-              formData.append("image", file);
-            }
-          });
-        } else {
-          formData.append(key, value);
-        }
-      });
-      createProduct(formData);
-      console.log(values);
-    },
-  });
+    onSubmit: async (values) => {
+      try {
+        const formData = new FormData();
+        Object.entries(values).forEach(([key, value]) => {
+          if (Array.isArray(value)) {
+            value.forEach((file) => {
+              if (file) {
+                formData.append("image", file);
+              }
+            });
+          } else {
+            formData.append(key, value);
+          }
+        });
+    
+        await createProduct(formData);
+        console.log(values);
+        navigate("/products");
+      } catch (error) {
+        throw new Error("Something went wrong: " + error.message);
+      }
+    }
+    });
 
   const handleAddImageInput = () => {
     setImageInputs([...imageInputs, null]);
@@ -95,6 +103,7 @@ const AddProduct = () => {
             </h2>
             <div className="border w-full rounded-md border-zinc-200 bg-white">
               <button
+                type="button"
                 onClick={() => setIsBrandOpen(!isBrandOpen)}
                 className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
               >
@@ -116,14 +125,19 @@ const AddProduct = () => {
                       className="hover:text-blue-600 cursor-pointer"
                       onClick={() => {
                         formik.setFieldValue("brand", brand);
+                        setIsBrandOpen(false);
                       }}
                     >
                       {brand}
                     </p>
                   ))}
+
                 </div>
               )}
             </div>
+            {formik.errors.brand && formik.touched.brand && (
+              <p className="text-red-500">{formik.errors.brand}</p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
@@ -138,9 +152,15 @@ const AddProduct = () => {
                   value={formik.values.productName}
                   onChange={formik.handleChange}
                 />
+                {formik.errors.productName && formik.touched.productName && (
+                  <p className="text-red-500">{formik.errors.productName}</p>
+                )}
               </div>
             </div>
           </div>
+
+
+
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
             <div className="flex flex-col gap-2 w-full">
               <h2 className="font-medium text-lg capitalize">
@@ -155,6 +175,9 @@ const AddProduct = () => {
                   value={formik.values.productSubType}
                   onChange={formik.handleChange}
                 />
+                {formik.errors.productSubType && formik.touched.productSubType && (
+                  <p className="text-red-500">{formik.errors.productSubType}</p>
+                )}
               </div>
             </div>
           </div>
@@ -172,6 +195,9 @@ const AddProduct = () => {
                   value={formik.values.productDescription}
                   onChange={formik.handleChange}
                 />
+                {formik.errors.productDescription && formik.touched.productDescription && (
+                  <p className="text-red-500">{formik.errors.productDescription}</p>
+                )}
               </div>
             </div>
           </div>
@@ -210,6 +236,9 @@ const AddProduct = () => {
                 </div>
               )}
             </div>
+            {formik.errors.size && formik.touched.size && (
+              <p className="text-red-500">{formik.errors.size}</p>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
             <div className="flex flex-col gap-2 w-full">
@@ -223,6 +252,9 @@ const AddProduct = () => {
                   value={formik.values.price}
                   onChange={formik.handleChange}
                 />
+                {formik.errors.price && formik.touched.price && (
+                  <p className="text-red-500">{formik.errors.price}</p>
+                )}
               </div>
             </div>
           </div>
@@ -240,6 +272,9 @@ const AddProduct = () => {
                   value={formik.values.quantityInEachPack}
                   onChange={formik.handleChange}
                 />
+                {formik.errors.quantityInEachPack && formik.touched.quantityInEachPack && (
+                  <p className="text-red-500">{formik.errors.quantityInEachPack}</p>
+                )}
               </div>
             </div>
           </div>
@@ -260,6 +295,9 @@ const AddProduct = () => {
             >
               + Add more Images
             </button>
+            {formik.errors.image && formik.touched.image && (
+              <p className="text-red-500">{formik.errors.image}</p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-11 px-6">
@@ -276,16 +314,21 @@ const AddProduct = () => {
                   value={formik.values.availableProductQuantity}
                   onChange={formik.handleChange}
                 />
+                {formik.errors.availableProductQuantity && formik.touched.availableProductQuantity && (
+                  <p className="text-red-500">{formik.errors.availableProductQuantity}</p>
+                )}
               </div>
             </div>
           </div>
+
           {/* Buttons Here */}
           <div className="flex gap-24 my-2 items-center w-full mx-6">
             <button
               type="submit"
               className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg cursor-pointer"
+              disabled={formik.isSubmitting}
             >
-              Add Product
+              {formik.isSubmitting ? "Submitting..." : "Add"}
             </button>
           </div>
         </div>

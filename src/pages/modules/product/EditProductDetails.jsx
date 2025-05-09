@@ -117,7 +117,6 @@ const EditProductDetails = () => {
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 py-4">
       <PagePath text="Edit Product Details" path="/products" />
-
       <form
         onSubmit={formik.handleSubmit}
         className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6"
@@ -288,6 +287,7 @@ const EditProductDetails = () => {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-11 px-6">
           <div className="flex flex-col gap-2">
+            <h2 className="font-medium text-lg capitalize">Images</h2>
             <div
               className="flex cursor-pointer"
               onClick={() => document.getElementById("hiddenFileInput").click()}
@@ -322,8 +322,8 @@ const EditProductDetails = () => {
                 )}
               </div>
             )}
-            <h2 className="font-medium text-lg capitalize">Product Images</h2>
             <div className="flex gap-4 flex-wrap">
+            
               {prevImages && prevImages.length > 0 ? (
                 prevImages.map((img, index) => (
                   <div key={index} className="relative">
@@ -380,7 +380,7 @@ const EditProductDetails = () => {
             className="bg-[#FF6584] text-white px-14 py-2 rounded-md font-medium text-lg cursor-pointer"
             disabled={formik.isSubmitting}
           >
-            {formik.isSubmitting ? "Submitting..." : "Update Product"}
+            {formik.isSubmitting ? "Submitting..." : "Save"}
           </button>
         </div>
       </form>

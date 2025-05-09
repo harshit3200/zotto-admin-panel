@@ -141,6 +141,7 @@ const Sidebar = () => {
           },
         ].map((item, index) => {
           const isActive = location.pathname.startsWith(item.path);
+          
           return (
             <div
               key={index}

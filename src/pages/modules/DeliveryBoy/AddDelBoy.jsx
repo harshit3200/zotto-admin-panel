@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
-import dropDown from "../../../assets/dropDown.svg";
-import NextProfile from "../../../assets/NextProfile.svg";
 import useDeliveryBoy from "../../../hooks/deliveryBoy/deliveryBoy";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
+import PagePath from "../../../components/PagePath";
+import { FiEye, FiEyeOff } from "react-icons/fi"; // Eye icon from react-icons
+
 
 const AddDelBoy = () => {
   const navigate = useNavigate();
@@ -16,6 +16,7 @@ const AddDelBoy = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState("");
   const { fetchBranchNames, branchNameDetails } = useDashboard();
+  const [showPassword, setShowPassword] = useState(false);
 
 
   const [page, setPage] = useState(1);
@@ -40,15 +41,17 @@ const AddDelBoy = () => {
     validationSchema: Yup.object({
       FullName: Yup.string().required("Name is required"),
       PhoneNumber: Yup.string()
-        .matches(/^[1-9][0-9]{9}$/, "Mobile number must be 10 digits and cannot start from 0")
+        .matches(/^[1-9]\d{9}$/, "It must be 10 Digits, No Character  and Cannot start with 0")
         .required("Mobile number is required"),
       Email: Yup.string().email("Invalid email").required("Email is required"),
       UserID: Yup.string().required("UserId is required"),
-      Password: Yup.string().required("Password is required"),
+      Password: Yup.string()
+        .min(8, "Password must be at least 8 characters")
+        .required("Password is required"),
       Address: Yup.string()
         .min(10, "Address must be at least 10 characters")
         .required("Address is required"),
-      Image: Yup.mixed().required("Image is required")
+      Branch: Yup.string().required("Branch is required"),
     }),
     onSubmit: async (values) => {
       try {
@@ -70,7 +73,6 @@ const AddDelBoy = () => {
       } catch (error) {
         throw new Error("Something went wrong: " + error.message);
       }
-
     },
   });
 
@@ -100,19 +102,11 @@ const AddDelBoy = () => {
 
   return (
     <div className="min-w-[75vw] container mx-auto flex flex-col gap-4">
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4">
-        <img
-          onClick={() => navigate("/deliveryBoy")}
-          src={LeftArrow}
-          alt=""
-          className="size-8 font-bold cursor-pointer"
-        />
-        <h1 className="text-2xl my-4 font-[500]">Add Delivery Boy</h1>
-      </div>
+      <PagePath text="Add Delivery Boy" path="/deliveryboy" />
       <form onSubmit={formik.handleSubmit}>
         <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
           {/* Full Name */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11">
             <div className="flex flex-col gap-2">
               <h2 className="font-medium text-lg capitalize">Full Name</h2>
               <div className="relative w-full">
@@ -120,7 +114,7 @@ const AddDelBoy = () => {
                   type="text"
                   id="FullName"
                   name="FullName"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   placeholder="Enter Full Name"
                   value={formik.values.FullName}
                   onChange={formik.handleChange}
@@ -134,7 +128,7 @@ const AddDelBoy = () => {
           </div>
 
           {/* Email Address */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11">
             <div className="flex flex-col gap-2">
               <h2 className="font-medium text-lg capitalize">Email Address</h2>
               <div className="relative w-full">
@@ -142,7 +136,7 @@ const AddDelBoy = () => {
                   type="text"
                   id="Email"
                   name="Email"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   placeholder="Enter Email Address"
                   value={formik.values.Email}
                   onChange={formik.handleChange}
@@ -156,7 +150,7 @@ const AddDelBoy = () => {
           </div>
 
           {/* Phone Number */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11">
             <div className="flex flex-col gap-2">
               <h2 className="font-medium text-lg capitalize">Phone Number</h2>
               <div className="relative w-full">
@@ -164,7 +158,7 @@ const AddDelBoy = () => {
                   type="text"
                   id="PhoneNumber"
                   name="PhoneNumber"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   placeholder="Enter Phone Number"
                   value={formik.values.PhoneNumber}
                   onChange={formik.handleChange}
@@ -178,7 +172,7 @@ const AddDelBoy = () => {
           </div>
 
           {/* User ID */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11">
             <div className="flex flex-col gap-2">
               <h2 className="font-medium text-lg capitalize">User ID</h2>
               <div className="relative w-full">
@@ -186,7 +180,7 @@ const AddDelBoy = () => {
                   type="text"
                   id="UserID"
                   name="UserID"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   placeholder="Enter User ID"
                   value={formik.values.UserID}
                   onChange={formik.handleChange}
@@ -200,29 +194,40 @@ const AddDelBoy = () => {
           </div>
 
           {/* Password */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11">
             <div className="flex flex-col gap-2">
               <h2 className="font-medium text-lg capitalize">Password</h2>
-              <div className="relative w-full">
+              <div className="relative">
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"} // Toggle visibility
                   id="Password"
                   name="Password"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   placeholder="Enter Password"
                   value={formik.values.Password}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                 />
-                {formik.errors.Password && formik.touched.Password && (
-                  <p className="text-red-500">{formik.errors.Password}</p>
+                {formik.values.Password && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500"
+                  >
+                    {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                  </button>
                 )}
               </div>
+              {formik.touched.Password && formik.errors.Password && (
+                <div className="text-red-500 text-sm mt-1">{formik.errors.Password}</div>
+              )}
+
             </div>
           </div>
 
+
           {/* Address */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11 ">
             <div className="flex flex-col gap-2">
               <h2 className="font-medium text-lg capitalize">Address</h2>
               <div className="relative w-full">
@@ -230,7 +235,7 @@ const AddDelBoy = () => {
                   type="text"
                   id="Address"
                   name="Address"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   placeholder="Enter Address"
                   value={formik.values.Address}
                   onChange={formik.handleChange}
@@ -244,10 +249,10 @@ const AddDelBoy = () => {
           </div>
 
           {/* Select Branch */}
-          <div className="flex flex-wrap  items-center w-full justify-between gap-11 px-6">
+          <div className="flex flex-wrap  items-center w-full justify-between gap-11 ">
             <div className="flex flex-col gap-2   w-full">
               <h2 className="font-medium text-lg capitalize">Select Branch</h2>
-              <div className="relative w-full border border-gray-400">
+              <div className="relative w-[70vw] border border-gray-400">
                 <button
                   type="button"
                   id="Branch"
@@ -255,7 +260,7 @@ const AddDelBoy = () => {
                   onClick={() => setIsOpen(!isOpen)}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
+                  className="w-[70vw] px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
                 >
                   {selectedBranch || "Select Branch"}
                   <span className="text-lg ">
@@ -280,19 +285,22 @@ const AddDelBoy = () => {
                   </div>
                 )}
               </div>
+              {formik.touched.Branch && formik.errors.Branch && (
+                <p className="text-red-500 text-sm mt-1">{formik.errors.Branch}</p>
+              )}
             </div>
           </div>
 
           {/* Image (Optional) */}
-          <div className="flex flex-wrap items-center justify-between gap-11 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-11 ">
             <div className="flex flex-col gap-2">
-              <h2 className="font-medium text-lg capitalize">Upload Image</h2>
+              <h2 className="font-medium text-lg capitalize">Image (Optional)</h2>
               <div className="relative w-full">
                 <input
                   type="file"
                   id="Image"
                   name="Image"
-                  className="px-4 py-5 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
+                  className="px-4 py-3 placeholder-gray-300 border border-gray-400 rounded-sm w-[70vw]"
                   onChange={handleFileChange}
                   onBlur={formik.handleBlur}
                 />
@@ -301,7 +309,7 @@ const AddDelBoy = () => {
                     <img
                       src={typeof formik.values.Image === "string" ? formik.values.Image : URL.createObjectURL(formik.values.Image)}
                       alt="Delivery Boy"
-                      className="size-28 font-bold cursor-pointer"
+                      className="size-28 font-bold rounded-full cursor-pointer"
                     />
                   )}
                 </div>
@@ -317,14 +325,14 @@ const AddDelBoy = () => {
         </div>
 
         {/* Submit Button */}
-        <div className="flex justify-end mt-6">
+        <div className="px-6">
           <button
             type="submit"
-            className="bg-[#FF6584] hover:bg-red-600 text-white font-semibold py-3 px-10 rounded-md"
+            className="bg-[#FF6584] hover:bg-red-600 text-white font-semibold py-3 px-18 rounded-md"
 
             disabled={formik.isSubmitting}
           >
-            {formik.isSubmitting ? "Submitting..." : "Add Delivery Boy"}
+            {formik.isSubmitting ? "Submitting..." : "Add"}
           </button>
         </div>
       </form>

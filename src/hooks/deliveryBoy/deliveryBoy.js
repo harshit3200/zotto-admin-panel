@@ -15,18 +15,20 @@ const useDeliveryBoy = () => {
   const [deliveryBoyDetails, setdeliveryBoyDetails] =
   useRecoilState(deliveryboyDetailsAtom);
 
-  const fetchDeliveryBoyList = async (limit, page, search , branch) => {
+  const fetchDeliveryBoyList = async (limit, page, search , branch,sortOrder) => {
+    setdeliveryBoyDetails(null);
     setLoading(true);
     try {
       const params = new URLSearchParams({
         limit: limit,
         page: page,
         search: search,
-        branch:branch
+        branch:branch,
+        sortOrder: sortOrder,
       });
       const res = await fetchData({
         method: "GET",
-        url: `${conf.apiBaseUrl}deliveryBoy/getAllDeliveryBoys?${params }`,
+        url: `${conf.apiBaseUrl}deliveryBoy/getAllDeliveryBoys?${params}`,
         
       });
       if (res) {
@@ -138,7 +140,8 @@ const useDeliveryBoy = () => {
     deliveryBoyDetails,
     updateDeliveryBoy,
     deleteDeliveryBoy,
-    resetDeliveryBoys  
+    resetDeliveryBoys  ,
+    loading
   };
 };
 

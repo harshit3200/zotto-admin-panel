@@ -17,7 +17,7 @@ const ViewInfo = () => {
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
-      <PagePath text="Customer View Info" path={"/customers"} />
+      <PagePath text="View Customer Info" path={"/customers"} />
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-2 py-4 flex flex-col gap-6">
         {/* First row */}
         <div className="flex flex-wrap items-center justify-between gap-8 px-6">
