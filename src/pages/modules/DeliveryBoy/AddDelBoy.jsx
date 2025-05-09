@@ -73,7 +73,6 @@ const AddDelBoy = () => {
       } catch (error) {
         throw new Error("Something went wrong: " + error.message);
       }
-
     },
   });
 
