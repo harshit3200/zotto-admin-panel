@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import Navigator from "../../../components/Navigator";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { toast } from "react-toastify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useNavigate } from "react-router-dom";
 
 const AddBranch = () => {
   const { addBranch,loading } = useAllBranch();
+  const navigate = useNavigate();
   const [servicePinCode, setServicePincodes] = useState([""]);
   
   const handleFormSubmit = async() => {
@@ -23,6 +24,7 @@ const AddBranch = () => {
     console.log(formdata);
     try{
       await addBranch(formdata);
+      navigate("/branch")
     }catch(err){
       console.log(err);
     }
@@ -57,7 +59,7 @@ const AddBranch = () => {
     .min(1, 'At least one 6-digit number is required'),
   }),
   onSubmit: handleFormSubmit
- })
+ });
 
   const handleAddPincode = () => {
     setServicePincodes([...servicePinCode, ""]);

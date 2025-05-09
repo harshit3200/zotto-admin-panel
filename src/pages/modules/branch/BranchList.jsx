@@ -46,7 +46,7 @@ console.log(branches);
     fetchBranches(limit, page, newSearch, sortOrder);
   };
 
-  const rows = branches.branches.map((branch,index) => ({
+  const rows = branches?.branches?.map((branch,index) => ({
     id : branch.id,
     branchName : branch.branchName,
     branchManagerName :  branch.branchManagerName,

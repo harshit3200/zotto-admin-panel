@@ -91,25 +91,6 @@ function useAllBranch() {
   const updateBranch = async (id, data) => {
     setLoading(true);
     try {
-      // Build the payload with only non-empty fields
-      const updatedData = {};
-
-      if (data.branchName) updatedData.branchName = data.branchName;
-      if (data.branchManagerName)
-        updatedData.branchManagerName = data.branchManagerName;
-      if (data.email) updatedData.email = data.email;
-      if (data.phoneNumber) updatedData.phoneNumber = data.phoneNumber;
-      if (data.fullAddress) updatedData.fullAddress = data.fullAddress;
-      if (
-        Array.isArray(data.servicePinCode) &&
-        data.servicePinCode.length > 0
-      ) {
-        // Filter out empty pin codes
-        updatedData.servicePinCode = data.servicePinCode.filter(
-          (pin) => pin.trim() !== ""
-        );
-      }
-
       const res = await fetchData({
         method: "PUT",
         url: `${conf.apiBaseUrl}branch/updateBranch/${id}`,
@@ -141,15 +122,10 @@ function useAllBranch() {
         method: "GET",
         url: `${conf.apiBaseUrl}branch/getBranchById/${id}`
       });
-
+      console.log(res);
       if (res?.success) {
-        setBranchById({
-          branch: res.branch
-        });
-
+        setBranchById(res?.branch);
         console.log("Branch details:", res.branch);
-      } else {
-        console.error("Failed to fetch branch details:", res.message);
       }
     } catch (error) {
       console.error("Error viewing branch:", error);
@@ -164,7 +140,7 @@ function useAllBranch() {
     setLoading(true);
     try {
       const res = await fetchData({
-        method: "DELETE",
+        method: "PUT",
         url: `${conf.apiBaseUrl}branch/deleteBranch/${id}`
       });
 
@@ -246,30 +222,6 @@ function useAllBranch() {
     }
   };
 
-  // const getAvailableProductDetails = async (id) => {
-  //   setLoading(true);
-  //   try {
-  //     const res = await fetchData({
-  //       method: "GET",
-  //       url: `${conf.apiBaseUrl}branch/availableProducts/${id}`
-  //     });
-
-  //     if (res?.success) {
-  //       setProductDetails(res.products || []);
-  //       console.log("Products:", res.products);
-  //       return res; // ✅ Return response to use in component
-  //     } else {
-  //       console.error("Failed to fetch products:", res.message);
-  //       return { products: [] };
-  //     }
-  //   } catch (error) {
-  //     console.error("Error fetching products:", error);
-  //     setError(error);
-  //     return { products: [] };
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
   const addProductQuantityById = async (id, data) => {
     setLoading(true);
     try {
@@ -301,7 +253,7 @@ function useAllBranch() {
     try {
       const res = await fetchData({
         method: "PUT",
-        url: `${conf.apiBaseUrl}branch/deleteBranch/${id}`,
+        url: `${conf.apiBaseUrl}branch/removeQuantity/${id}`,
         data: {
           quantity
         }
