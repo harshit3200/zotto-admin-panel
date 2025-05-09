@@ -233,7 +233,7 @@ const handlePincodeChange = (index, value) => {
               disabled ={loading}
               className="bg-[#FF6584] text-white px-14 py-2 rounded-lg"
             >
-              {loading ? "Loading.." : "Add"}
+              {loading ? "Loading.." : "Save"}
             </button>
           </div>
         </form>
