@@ -11,36 +11,32 @@ import { deliveryboyListAtom } from "../../../state/branches/branchesState";
 
 const ViewBranchInfo = () => {
   const { id } = useParams();
-  const { getBranchById, getAvailableDeliveryBoys } = useAllBranch();
-  const [branchData, setBranchData] = useRecoilState(branchByIdAtom);
+  const { getBranchById,branchById, getAvailableDeliveryBoys,getAvailableProductDetails,
+    productDetails,deliveryBoys
+   } = useAllBranch();
 
   useEffect(() => {
     if (id) {
       getBranchById(id);
+      getAvailableDeliveryBoys(id),
+      getAvailableProductDetails(id)
     }
   }, [id]);
-
-  const [availableDeliveryBoys, setAvailableDeliveryBoys] =
-    useRecoilState(deliveryboyListAtom);
-
-  const { branch, availableProductDetails } = branchData || {};
+console.log(branchById,deliveryBoys,productDetails);
 
   const infoData = [
-    { label: "Phone Number:", value: branch?.phoneNumber || "N/A" },
-    { label: "Address:", value: branch?.address || "N/A" },
-    { label: "Service Pin Code:", value: branch?.servicePinCode || "N/A" }
+    { label: "Phone Number:", value: branchById?.phoneNumber || "N/A" },
+    { label: "Address:", value: branchById?.address || "N/A" },
+    { label: "Service Pin Code:", value: branchById?.servicePinCode || "N/A" }
   ];
 
-  if (!branch) {
-    return <div>Loading branch details...</div>;
-  }
 
   return (
     <div className="grid gap-3">
       <Navigator to="/branch" title="View Branch Info" />
       <div className="w-full px-6 rounded-lg mx-auto overflow-y-auto bg-[#FFFFFF]">
         <div className="grid gap-2">
-          {infoData.map((item, index) => (
+          {infoData?.map((item, index) => (
             <dl key={index} className="flex gap-2 rounded">
               <dt className="py-4 text-xl font-medium font-poppins">
                 {item.label}
@@ -51,8 +47,8 @@ const ViewBranchInfo = () => {
             </dl>
           ))}
 
-          <AvailableDeliveryBoy
-            deliveryBoys={availableDeliveryBoys}
+         <AvailableDeliveryBoy
+            deliveryBoys=""
             containerClass="h-[233px]"
             tableContainerClass="h-48 overflow-hidden"
             paginationWrapperClass="hidden"
@@ -60,7 +56,7 @@ const ViewBranchInfo = () => {
             seeAllWrapperClass="block"
           />
           <AvailableProductDetails
-            products={availableProductDetails}
+            products=""
             containerClass="h-[233px]"
             tableContainerClass="h-48 overflow-hidden"
             paginationWrapperClass="hidden"

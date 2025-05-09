@@ -43,7 +43,7 @@ const EditBranchInfo = () => {
     };
     console.log(id,formdata);
     try{
-      await updateBranch(formdata);
+      await updateBranch(id,formdata);
       navigate("/branch")
     }catch(err){
       console.log(err);

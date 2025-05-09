@@ -19,8 +19,7 @@ function useAllBranch() {
   const [branches, setBranches] = useRecoilState(allBranches);
   const [branchById, setBranchById] = useRecoilState(branchByIdAtom);
   const [deliveryBoys, setDeliveryBoys] = useRecoilState(deliveryboyListAtom);
-  const [productDetails, setProductDetails] =
-    useRecoilState(ProductDetailsAtom);
+  const [productDetails, setProductDetails] =useRecoilState(ProductDetailsAtom);
 
   // ✅ Fetch all branches with optional query parameters
   const fetchBranches = async ( limit,page, search) => {
@@ -94,14 +93,12 @@ function useAllBranch() {
       const res = await fetchData({
         method: "PUT",
         url: `${conf.apiBaseUrl}branch/updateBranch/${id}`,
-        data: updatedData
+        data
       });
 
       if (res?.success) {
         toast.success(res?.message || "Branch updated successfully!");
         await fetchBranches();
-      } else {
-        toast.error(res?.message || "Failed to update branch.");
       }
     } catch (error) {
       console.error("Error updating branch:", error);
@@ -156,6 +153,7 @@ function useAllBranch() {
       setLoading(false);
     }
   };
+
   const getAvailableDeliveryBoys = async (id, limit = 10, page = 1) => {
     setLoading(true);
 
@@ -171,15 +169,8 @@ function useAllBranch() {
       });
 
       if (res?.success) {
-        return (
-          res.deliveryBoys ||
-          [] ||
-          console.log("Available delivery boys:", res.deliveryBoys)
-        );
-      } else {
-        console.error("Failed to fetch available delivery boys:", res.message);
-        return [];
-      }
+        setDeliveryBoys(res);
+      } 
     } catch (error) {
       console.error("Error fetching available delivery boys:", error);
       setError(error);
@@ -204,19 +195,11 @@ function useAllBranch() {
       });
 
       if (res?.success) {
-        return (
-          res.products ||
-          [] ||
-          console.log("Available products :", res.products)
-        );
-      } else {
-        console.error("Failed to fetch available products :", res.message);
-        return [];
-      }
+       setProductDetails(res);
+      } 
     } catch (error) {
       console.error("Error fetching available products :", error);
       setError(error);
-      return [];
     } finally {
       setLoading(false);
     }
@@ -282,7 +265,8 @@ function useAllBranch() {
     removeProductQuantityById,
     addProductQuantityById,
     deleteBranch,
-
+    deliveryBoys,
+    productDetails,
     loading,
     error
   };
