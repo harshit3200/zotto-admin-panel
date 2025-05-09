@@ -32,7 +32,7 @@ const ViewDelInfo = () => {
                 <img
                   src={deliveryBoyDetails?.data?.image}
                   alt="Profile Image"
-                  className="size-28 font-bold cursor-pointer"
+                  className="size-28 font-bold rounded-full cursor-pointer"
                 />
               </div>
 

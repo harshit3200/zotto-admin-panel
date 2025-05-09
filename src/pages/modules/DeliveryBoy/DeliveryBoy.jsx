@@ -11,12 +11,13 @@ import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import PagePath2 from "../../../components/PagePath2";
 import Pagination from "../../../components/Pagination";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
+import { LuArrowUpDown } from "react-icons/lu";
 
 
 const DelBoyList = () => {
 
   const { fetchDeliveryBoyList, deliveryBoys, deleteDeliveryBoy } = useDeliveryBoy()
-  const { fetchBranchNames , branchNameDetails } = useDashboard();
+  const { fetchBranchNames, branchNameDetails } = useDashboard();
 
 
   const [page, setPage] = useState(1);
@@ -25,15 +26,16 @@ const DelBoyList = () => {
   const [branch, setBranch] = useState("")
   const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false);
+  const [sortOrder, setSortOrder] = useState("asc");
 
   const [selectedBranch, setSelectedBranch] = useState("");
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedDelBoy, setSelectedDelBoy] = useState(null);
 
   useEffect(() => {
-    fetchDeliveryBoyList(limit, page, search, branch);
+    fetchDeliveryBoyList(limit, page, search, branch, sortOrder);
     fetchBranchNames()
-  }, [limit, page, search, branch]);
+  }, [limit, page, search, branch, sortOrder]);
 
 
   console.log("deliveryboys", deliveryBoys)
@@ -46,7 +48,7 @@ const DelBoyList = () => {
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
     setIsOpen(false);
-    fetchDeliveryBoyList(limit, page, search, branch);
+    fetchDeliveryBoyList(limit, page, search, branch, sortOrder);
   };
 
   const confirmDelete = async () => {
@@ -54,7 +56,7 @@ const DelBoyList = () => {
       console.log("selectedDelBoy", selectedDelBoy);
       try {
         await deleteDeliveryBoy(selectedDelBoy._id);
-        fetchDeliveryBoyList(limit, page, search,branch);
+        fetchDeliveryBoyList(limit, page, search, branch, sortOrder);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }
@@ -64,19 +66,24 @@ const DelBoyList = () => {
 
   const onPageChange = (data) => {
     setPage(data);
-    fetchDeliveryBoyList(limit, data, search, branch);
+    fetchDeliveryBoyList(limit, data, search, branch, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchDeliveryBoyList(data, page, search, branch);
+    fetchDeliveryBoyList(data, page, search, branch, sortOrder);
   };
 
   const handleSearch = (e) => {
-    console.log("hello world")
     const newSearch = e.target.value;
-    console.log("newsearch", newSearch)
     setSearch(newSearch);
-    fetchDeliveryBoyList(limit, page, search, branch);
+    fetchDeliveryBoyList(limit, page, newSearch, branch, sortOrder);
+  };
+  
+
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchDeliveryBoyList(limit, page, search, branch, newSortOrder);
   };
 
 
@@ -91,7 +98,7 @@ const DelBoyList = () => {
       />
 
       <PagePath2
-        title="Delivery Boy"
+        title="Delivery Boy List"
         showSearch={true}
         searchTerm={search}
         handleSearchTerm={handleSearch}
@@ -108,7 +115,7 @@ const DelBoyList = () => {
               onClick={() => setIsOpen(!isOpen)}
               className="w-full px-4 py-3 text-left  text-gray-800 flex justify-between items-center hover:bg-gray-100"
             >
-             {selectedBranch || "Supply Wing"}
+              {selectedBranch || "Supply Wing"}
               <span className="text-lg">
                 {isOpen ? (
                   <MdOutlineKeyboardArrowUp className="size-6" />
@@ -138,7 +145,15 @@ const DelBoyList = () => {
             <thead className="bg-[#FF6584] text-white">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="p-4 w-[20%]">Full Name</th>
+                <th className="p-4 text-left w-[20%]">
+                  <div className="flex items-center">
+                    Full Name{" "}
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
+                  </div>
+                </th>
                 <th className="p-4">Email Address</th>
                 <th className="p-4">Phone Number</th>
                 <th className="p-4">Action</th>
@@ -149,7 +164,7 @@ const DelBoyList = () => {
               {deliveryBoys?.deliveryBoys?.map((deliveryBoy, index) => (
                 <tr key={deliveryBoy?._id}
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
-                  <td className="p-4 text-center">{ ((page-1) * 10)+(index+1) }</td>
+                  <td className="p-4 text-center">{((page - 1) * 10) + (index + 1)}</td>
                   <td className="py-4">
                     <div className="flex  items-center gap-4 ">
                       <img

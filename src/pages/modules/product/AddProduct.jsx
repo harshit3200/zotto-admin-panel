@@ -285,7 +285,7 @@ const AddProduct = () => {
               type="submit"
               className="bg-[#FF6584] text-[#ffffff] px-14 py-2 rounded-md font-[500] text-lg cursor-pointer"
             >
-              Add Product
+              Add
             </button>
           </div>
         </div>

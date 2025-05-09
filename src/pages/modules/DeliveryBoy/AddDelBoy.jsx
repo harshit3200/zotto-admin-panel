@@ -52,7 +52,6 @@ const AddDelBoy = () => {
         .min(10, "Address must be at least 10 characters")
         .required("Address is required"),
       Branch: Yup.string().required("Branch is required"),
-      Image: Yup.mixed().required("Image is required")
     }),
     onSubmit: async (values) => {
       try {
@@ -311,7 +310,7 @@ const AddDelBoy = () => {
                     <img
                       src={typeof formik.values.Image === "string" ? formik.values.Image : URL.createObjectURL(formik.values.Image)}
                       alt="Delivery Boy"
-                      className="size-28 font-bold cursor-pointer"
+                      className="size-28 font-bold rounded-full cursor-pointer"
                     />
                   )}
                 </div>

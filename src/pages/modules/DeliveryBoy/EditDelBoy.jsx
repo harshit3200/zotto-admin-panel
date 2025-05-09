@@ -53,7 +53,6 @@ const EditDelBoy = () => {
                 .min(10, "Address must be at least 10 characters")
                 .required("Address is required"),
             Branch: Yup.string().required("Branch is required"),
-            Image: Yup.mixed().required("Image is required")
         }),
         onSubmit: async (values) => {
             try {
@@ -97,7 +96,7 @@ const EditDelBoy = () => {
 
     return (
         <div className="min-w-[75vw] container mx-auto flex flex-col gap-4">
-            <PagePath text="Edit Delivery Boy" path="/deliveryboy" />
+            <PagePath text="Edit Delivery Boy Info" path="/deliveryboy" />
             {deliveryBoyDetails ? (
                 <form onSubmit={formik.handleSubmit}>
                     <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
