@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useRecoilState } from "recoil";
 import Navigator from "../../../components/Navigator";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { branchByIdAtom } from "../../../state/branches/branchesState";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
@@ -13,15 +11,6 @@ const EditBranchInfo = () => {
   const { getBranchById,branchById, updateBranch,loading } = useAllBranch();
   let pincode =  branchById?.servicePinCode?.split(",");
     const [servicePinCode, setServicePincodes] = useState(pincode);
-  const [formData, setFormData] = useState({
-    branchName: "",
-    branchManagerName: "",
-    email: "",
-    password: "",
-    phoneNumber: "",
-    fullAddress: "",
-    servicePinCode: [""]
-  });
 
   useEffect(() => {
     if(id){
@@ -85,7 +74,6 @@ console.log(formik.values.pincode[0]?.length)
 };
 
 const handleremovePincode = () => {
-  console.log(servicePinCode.length);
   formik.setFieldValue(`pincode[${servicePinCode.length - 1}]`,"");
   setServicePincodes(servicePinCode.slice(0, -1));
 };
@@ -94,44 +82,6 @@ const handlePincodeChange = (index, value) => {
   console.log(formik.values.pincode);
   formik.setFieldValue(`pincode[${index}]`,value);
 };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handlePinCodeChange = (index, value) => {
-    const updatedPinCodes = [...formData.servicePinCode];
-    updatedPinCodes[index] = value;
-    setFormData((prev) => ({
-      ...prev,
-      servicePinCode: updatedPinCodes
-    }));
-  };
-
-  const removePincode = () => {
-    setFormData((prev) => ({
-      ...prev,
-      servicePinCode: prev.servicePinCode.slice(0, -1)
-    }));
-  };
-
-  const addMorePinCode = () => {
-    setFormData((prev) => ({
-      ...prev,
-      servicePinCode: [...prev.servicePinCode, ""]
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!id) return;
-    await updateBranch(id, formData);
-    // Show success message optionally
-  };
 
   return (
     <div className="grid gap-6">

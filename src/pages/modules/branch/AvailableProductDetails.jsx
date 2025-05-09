@@ -3,12 +3,6 @@ import Table from "../../../components/Table";
 import Navigator from "../../../components/Navigator";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
 import { useEffect, useState } from "react";
-import { useRecoilState } from "recoil";
-import {
-  branchByIdAtom,
-  ProductDetailsAtom,
-  productByIdAtom
-} from "../../../state/branches/branchesState";
 import ProductConfirmationDialog from "../../../utils/ProductConfirmationDialog";
 import { toast } from "react-toastify";
 import Pagination from "../../../components/Pagination";

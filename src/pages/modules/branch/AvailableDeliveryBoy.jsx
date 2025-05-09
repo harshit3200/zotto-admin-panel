@@ -3,10 +3,7 @@ import Navigator from "../../../components/Navigator";
 import Table from "../../../components/Table";
 import { useNavigate } from "react-router-dom";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { deliveryboyListAtom } from "../../../state/branches/branchesState";
 import { useEffect } from "react";
-import { useRecoilState } from "recoil";
-import { toast } from "react-toastify";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import Pagination from "../../../components/Pagination";
@@ -41,7 +38,6 @@ const AvailableDeliveryBoy = ({
     }
   }, [id]);
 console.log(deliveryBoys);
-
 
   const onPageChange = (data) => {
     setPage(data);

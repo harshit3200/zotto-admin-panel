@@ -3,8 +3,6 @@ import { useNavigate } from "react-router-dom";
 import Table from "../../../components/Table";
 import { Eye, Edit, Trash2 } from "lucide-react";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { useRecoilState } from "recoil";
-import { allBranches, branchByIdAtom } from "../../../state/branches/branchesState";
 import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import PagePath2 from "../../../components/PagePath2";
 import Pagination from "../../../components/Pagination";

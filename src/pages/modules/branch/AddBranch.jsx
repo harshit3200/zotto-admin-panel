@@ -188,7 +188,7 @@ const AddBranch = () => {
             <label className="text-base md:text-lg lg:text-xl font-medium text-[#262626]">
               Service Pin Code
             </label>
-            {servicePinCode.map((code, index) => (
+            {servicePinCode?.map((code, index) => (
               <input
                 key={index}
                 type="text"
