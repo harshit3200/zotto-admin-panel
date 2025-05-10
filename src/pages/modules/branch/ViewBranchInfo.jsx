@@ -1,13 +1,10 @@
 
 import  { useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { useRecoilState } from "recoil";
 import Navigator from "../../../components/Navigator";
 import AvailableDeliveryBoy from "./AvailableDeliveryBoy";
 import AvailableProductDetails from "./AvailableProductDetails";
 import useAllBranch from "../../../hooks/Branch/useAllBranch";
-import { branchByIdAtom } from "../../../state/branches/branchesState";
-import { deliveryboyListAtom } from "../../../state/branches/branchesState";
 
 const ViewBranchInfo = () => {
   const { id } = useParams();
