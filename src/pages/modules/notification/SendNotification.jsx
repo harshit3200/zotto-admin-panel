@@ -80,7 +80,7 @@ const SendNotification = () => {
     return (
         <div className="min-w-[75vw] container mx-auto flex flex-col gap-4 ">
             <PagePath text="Send Notification" />
-            <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
+            <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs  py-4 flex flex-col gap-6">
                 {/* First row */}
             <form onSubmit={formik.handleSubmit}>
                 <div className="flex flex-wrap items-center justify-between gap-11 px-6">

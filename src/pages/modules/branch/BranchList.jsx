@@ -17,8 +17,7 @@ const branchColumns = [
 
 const BranchList = () => {
   const navigate = useNavigate();
-
-  const [sortOrder, setSortOrder] = useState("asc");
+  const [sortOrder] = useState("asc");
   const [limit, setLimit] = useState(10);
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
@@ -30,6 +29,7 @@ const BranchList = () => {
     branches,
     deleteBranch,
     fetchBranches,
+    resetBranch
   } = useAllBranch();
 
   useEffect(() => {
@@ -111,13 +111,19 @@ console.log(branches);
                     <div className="flex justify-center items-center gap-3 text-[#FF6584]">
                       <Eye
                         onClick={() =>
-                          navigate(`/branch/viewbranchinfo/${row.id}`)
+                         {
+                           navigate(`/branch/viewbranchinfo/${row?.id}`);
+                          resetBranch();
+                         }
                         }
                         className="w-5 h-5 cursor-pointer"
                       />
                       <Edit
                         onClick={() =>
-                          navigate(`/branch/editbranchinfo/${row.id}`)
+                         {
+                           navigate(`/branch/editbranchinfo/${row?.id}`) ;
+                           resetBranch();
+                         }
                         }
                         className="w-5 h-5 cursor-pointer"
                       />

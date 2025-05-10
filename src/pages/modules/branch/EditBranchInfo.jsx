@@ -41,6 +41,7 @@ const EditBranchInfo = () => {
   }
  
  const formik = useFormik({
+  enableReinitialize : true,
   initialValues: {
     name: branchById?.branchName  || "",
     managerName: branchById?.branchManagerName  || "",
@@ -68,7 +69,6 @@ const EditBranchInfo = () => {
   }),
   onSubmit: handleFormSubmit
  });
-console.log(formik.values.pincode[0]?.length)
  const handleAddPincode = () => {
   setServicePincodes([...servicePinCode, ""]);
 };
@@ -233,7 +233,7 @@ const handlePincodeChange = (index, value) => {
               disabled ={loading}
               className="bg-[#FF6584] text-white px-14 py-2 rounded-lg"
             >
-              {loading ? "Loading.." : "Add"}
+              {loading ? "Loading.." : "Save"}
             </button>
           </div>
         </form>

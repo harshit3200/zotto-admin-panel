@@ -121,8 +121,8 @@ function useAllBranch() {
       });
       console.log(res);
       if (res?.success) {
-        setBranchById(res?.branch);
-        console.log("Branch details:", res.branch);
+        setBranchById(res.branch);
+        console.log("Branch details:", res.branch,branchById);
       }
     } catch (error) {
       console.error("Error viewing branch:", error);
@@ -253,10 +253,16 @@ function useAllBranch() {
       setLoading(false);
     }
   };
+
+    const resetBranch = () => {
+        setBranchById(null)
+      }
+  
   return {
     branches,
-    branchById,
     fetchBranches,
+    branchById,
+    resetBranch,
     addBranch,
     updateBranch,
     getBranchById,
