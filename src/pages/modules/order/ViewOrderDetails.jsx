@@ -18,7 +18,7 @@ const ViewOrderDetails = () => {
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4 py-4">
       <PagePath  
-      text="Order View" 
+      text="View Order Details" 
       path={"/Order"}       
       />
 
@@ -47,7 +47,7 @@ const ViewOrderDetails = () => {
               <br />
               {orderData?.customerInfo?.phone}
               <br />
-              {orderData?.customerInfo?.email}
+              
               <br />
               Address: {orderData?.customerInfo?.address}
             </p>
@@ -59,7 +59,7 @@ const ViewOrderDetails = () => {
               <br />
               {orderData?.branchInfo?.phone}
               <br />
-              Address: {orderData?.branchInfo?.fullAddress}
+              {orderData?.customerInfo?.email}
             </p>
           </div>
           <div className="gap-7 flex my-14">
@@ -111,7 +111,7 @@ const ViewOrderDetails = () => {
           <div className="gap-7 flex my-14">
             <h2 className="font-medium text-2xl capitalize">Price:</h2>
             <p className="text-md flex items-center font-[400] ">
-              {orderData?.Price}
+              &#8377; {orderData?.Price}
             </p>
           </div>
           <div className="gap-7 flex my-14">
@@ -123,7 +123,7 @@ const ViewOrderDetails = () => {
           <div className="gap-7 flex my-14">
             <h2 className="font-medium text-2xl capitalize">Grand Total:</h2>
             <p className="text-md flex items-center font-[400] ">
-              {orderData?.GrandTotal}
+              &#8377; {orderData?.GrandTotal}
             </p>
           </div>
           <div className="gap-7 flex my-14">

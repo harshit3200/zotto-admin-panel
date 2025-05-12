@@ -146,16 +146,16 @@ const AboutUs = () => {
                 name="image"
                 accept="image/*"
                 onChange={handleImageUpload}
-                className="hidden"
+                className="my-6 px-2"
                 ref={fileInputRef}
                 multiple
               />
-              <button
+              {/* <button
                 onClick={triggerFileInput}
                 className="px-4 py-2 bg-blue-500 text-white rounded-md mb-4"
               >
                 Select Images
-              </button>
+              </button> */}
 
               {imageFiles.length > 0 && (
                 <div className="mt-4">

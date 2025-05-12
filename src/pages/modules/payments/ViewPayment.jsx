@@ -64,7 +64,7 @@ const ViewPayment = () => {
           <Table
             columns={productColumns}
             rows={productRows}
-            tableClass="text-start w-full overflow-x-auto"
+            tableClass="text-start w-full overflow-x-auto border"
             headerRowClass="bg-[#EEEEEE] text-[#262626] border-b border-[#EEEEEE]"
             thClass="py-3 px-6"
             thTypoClass="text-base text-start"
@@ -74,7 +74,7 @@ const ViewPayment = () => {
                 <td className="px-4 py-2">{i + 1}</td>
                 <td className="px-4 py-2">{row.name}</td>
                 <td className="px-4 py-2">{row.customer}</td>
-                <td className="px-4 py-2">{row.amount}</td>
+                <td className="px-4 py-2">&#8377;{row.amount}</td>
               </>
             )}
           />
