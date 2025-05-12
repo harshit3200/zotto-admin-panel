@@ -12,7 +12,7 @@ const usePayments = () => {
   const [paymentDetails, setPaymentDetails] = useRecoilState(paymentDetailsState);
   const [paymentStatus, setPaymentStatus] = useRecoilState(paymentStatusState);
 
-  const fetchPaymentList = async (limit, payment, date) => {
+  const fetchPaymentList = async (limit, payment, date,page) => {
     setLoading(true);
     console.log(payment)
     try {
@@ -20,6 +20,7 @@ const usePayments = () => {
         limit: limit,
         paymentMethod: payment,
         date: date,
+        page: page
       });
       const res = await fetchData({
         method: "GET",
