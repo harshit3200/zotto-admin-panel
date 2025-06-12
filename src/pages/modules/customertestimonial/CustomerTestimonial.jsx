@@ -94,7 +94,7 @@ const CustomerTestimonial = () => {
               </tr>
             </thead>
             <tbody>
-              {filteredCustomers.length == 0 ? <tr>No Data Found</tr> :
+              {filteredCustomers?.length == 0 ? <tr>No Data Found</tr> :
               filteredCustomers?.map((customer, index) => (
                 <tr
                   key={customer?._id}

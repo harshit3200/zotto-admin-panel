@@ -17,6 +17,7 @@ const {fetchPaymentList, loading, paymentList, fetchPaymentStatus, paymentStatus
 const [limit, setLimit] = useState("10");
 const [paymentMethod, setPaymentMethod] = useState("");
 const [date, setDate] = useState("");
+const [page, setPage] = useState(1);
 
 useEffect(() => {
   fetchPaymentList(limit,paymentMethod,date);
@@ -30,7 +31,7 @@ console.log(paymentList,paymentStatus);
     const formattedDate = date
       ? new Date(date).toLocaleDateString("en-GB")
       : "";
-    fetchPaymentList(limit,status,formattedDate);
+    fetchPaymentList(limit,status,formattedDate,page);
     setSelectedBranch(status);
     setIsOpen(false);
   };
@@ -41,7 +42,16 @@ console.log(paymentList,paymentStatus);
       ? new Date(date).toLocaleDateString("en-GB")
       : "";
    setDate(date);
-   fetchPaymentList(limit,paymentMethod,formattedDate);
+   fetchPaymentList(limit,paymentMethod,formattedDate,page);
+  };
+
+   const onPageChange = (data) => {
+    setPage(data);
+    fetchPaymentList(limit,paymentMethod,date,data);
+  };
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    fetchPaymentList(data,paymentMethod,date,page);
   };
 
   return (
@@ -152,9 +162,17 @@ console.log(paymentList,paymentStatus);
                 of {paymentList?.totalRecords} Entries
               </>
             ) : (
-              ""
+              "Data not Found"
             )}
           </p>
+           <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={paymentList?.currentPage}
+              totalPage={paymentList?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
+          </div>
         </div>
       </div>
     </div>

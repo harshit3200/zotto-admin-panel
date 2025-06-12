@@ -11,12 +11,13 @@ import ConfirmationDialog from "../../../utils/ConfirmationDialog";
 import PagePath2 from "../../../components/PagePath2";
 import Pagination from "../../../components/Pagination";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
+import { LuArrowUpDown } from "react-icons/lu";
 
 
 const DelBoyList = () => {
 
   const { fetchDeliveryBoyList, deliveryBoys, deleteDeliveryBoy } = useDeliveryBoy()
-  const { fetchBranchNames , branchNameDetails } = useDashboard();
+  const { fetchBranchNames, branchNameDetails } = useDashboard();
 
 
   const [page, setPage] = useState(1);
@@ -25,18 +26,16 @@ const DelBoyList = () => {
   const [branch, setBranch] = useState("")
   const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false);
+  const [sortOrder, setSortOrder] = useState("asc");
 
   const [selectedBranch, setSelectedBranch] = useState("");
-
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedDelBoy, setSelectedDelBoy] = useState(null);
 
-  
-  
   useEffect(() => {
-    fetchDeliveryBoyList(limit, page, search, branch);
+    fetchDeliveryBoyList(limit, page, search, branch, sortOrder);
     fetchBranchNames()
-  }, [limit, page, search, branch]);
+  }, [limit, page, search, branch, sortOrder]);
 
 
   console.log("deliveryboys", deliveryBoys)
@@ -49,7 +48,7 @@ const DelBoyList = () => {
   const handleSelect = (branch) => {
     setSelectedBranch(branch);
     setIsOpen(false);
-    fetchDeliveryBoyList(limit, page, search, branch);
+    fetchDeliveryBoyList(limit, page, search, branch, sortOrder);
   };
 
   const confirmDelete = async () => {
@@ -57,8 +56,7 @@ const DelBoyList = () => {
       console.log("selectedDelBoy", selectedDelBoy);
       try {
         await deleteDeliveryBoy(selectedDelBoy._id);
-        // fetchCustomers(limit, page, search);
-        fetchDeliveryBoyList();
+        fetchDeliveryBoyList(limit, page, search, branch, sortOrder);
       } catch (error) {
         console.error("Error deleting customer:", error);
       }
@@ -68,19 +66,24 @@ const DelBoyList = () => {
 
   const onPageChange = (data) => {
     setPage(data);
-    fetchDeliveryBoyList(limit, data, search, branch);
+    fetchDeliveryBoyList(limit, data, search, branch, sortOrder);
   };
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    fetchDeliveryBoyList(data, page, search, branch);
+    fetchDeliveryBoyList(data, page, search, branch, sortOrder);
   };
 
   const handleSearch = (e) => {
-    console.log("hello world")
     const newSearch = e.target.value;
-    console.log("newsearch", newSearch)
     setSearch(newSearch);
-    fetchDeliveryBoyList(limit, page, search, branch);
+    fetchDeliveryBoyList(limit, page, newSearch, branch, sortOrder);
+  };
+  
+
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchDeliveryBoyList(limit, page, search, branch, newSortOrder);
   };
 
 
@@ -95,25 +98,24 @@ const DelBoyList = () => {
       />
 
       <PagePath2
-        title="Delivery Boy"
+        title="Delivery Boy List"
         showSearch={true}
         searchTerm={search}
         handleSearchTerm={handleSearch}
-        addButtonLink="/deliveryBoy/addDelBoy"
+        addButtonLink="/deliveryboy/addDelBoy"
         addButtonText="Add "
+        placeholder="Search by full name"
       />
 
-
-
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-        <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 rounded-md shadow">
-          <h1 className="ml-1">Select Branch</h1>
+        <div className="bg-white my-3 gap-4 text-black font-semibold p-5 rounded-md shadow">
+          <h1 className="ml-1 text-lg">Select Branch</h1>
           <div className="mx-auto mt-6 border rounded-md border-gray-200 bg-white">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center hover:bg-gray-100"
+              className="w-full px-4 py-3 text-left  text-gray-800 flex justify-between items-center hover:bg-gray-100"
             >
-             {selectedBranch || "Select Branch"}
+              {selectedBranch || "Supply Wing"}
               <span className="text-lg">
                 {isOpen ? (
                   <MdOutlineKeyboardArrowUp className="size-6" />
@@ -143,7 +145,15 @@ const DelBoyList = () => {
             <thead className="bg-[#FF6584] text-white">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="p-4 w-[20%]">Full Name</th>
+                <th className="p-4 text-left w-[20%]">
+                  <div className="flex items-center">
+                    Full Name{" "}
+                    <LuArrowUpDown
+                      className="ml-2 cursor-pointer"
+                      onClick={handleSort}
+                    />
+                  </div>
+                </th>
                 <th className="p-4">Email Address</th>
                 <th className="p-4">Phone Number</th>
                 <th className="p-4">Action</th>
@@ -154,13 +164,13 @@ const DelBoyList = () => {
               {deliveryBoys?.deliveryBoys?.map((deliveryBoy, index) => (
                 <tr key={deliveryBoy?._id}
                   className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] ">
-                  <td className="p-4 text-center">{ ((page-1) * 10)+(index+1) }</td>
+                  <td className="p-4 text-center">{((page - 1) * 10) + (index + 1)}</td>
                   <td className="py-4">
-                    <div className="flex justify-center items-center gap-4 ">
+                    <div className="flex  items-center gap-4 ">
                       <img
                         src={deliveryBoy?.image}
                         alt={deliveryBoy?.fullName}
-                        className="w-16 h-16 rounded-full"
+                        className="w-16 h-16 rounded-full object-cover"
                       />
                       <span className="flex items-center">{deliveryBoy?.fullName}</span>
                     </div>
@@ -168,10 +178,10 @@ const DelBoyList = () => {
                   <td className="p-4 text-center">{deliveryBoy?.email}</td>
                   <td className="p-4 truncate max-w-xs text-center">{deliveryBoy?.phoneNumber}</td>
                   <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3">
-                    <button onClick={() => { navigate(`/deliveryBoy/viewDelInfo/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
+                    <button onClick={() => { navigate(`/deliveryboy/viewDelInfo/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
                       <VscEye />
                     </button>
-                    <button onClick={() => { navigate(`/deliveryBoy/editDelBoy/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
+                    <button onClick={() => { navigate(`/deliveryboy/editDelBoy/${deliveryBoy?._id}`) }} className="text-red-500 cursor-pointer hover:text-red-700">
                       <FaEdit />
                     </button>
                     <button className="text-red-500 cursor-pointer hover:text-red-700"
@@ -199,7 +209,7 @@ const DelBoyList = () => {
                 of {deliveryBoys?.totalDeliveryBoys} Entries
               </>
             ) : (
-              "Loading..... "
+              "Data Not Found"
             )}
           </p>
 

@@ -120,7 +120,7 @@ const EditBannerList = () => {
       : bannerById?.image || banneroner
   }
   alt="Selected"
-  className="lg:size-40 md:size-30 size-25 my-5 mx-4"
+  className="lg:h-36 lg:w-100 md:size-30 size-25 my-2 "
 />
         </div>
 

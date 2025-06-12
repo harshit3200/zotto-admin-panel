@@ -17,4 +17,4 @@ const Navigator = ({to, title}) => {
 };
 
 
-export default Navigator;
+export default Navigator; 

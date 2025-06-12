@@ -80,8 +80,8 @@ const NotificationPopUp = ({ Notifications }) => {
                 <img src={dropDown} alt="Dropdown" className="" />
               </div>
               {openIndex === index && (
-                <div className="flex flex-col text-[#D9D9D9] gap-2 mt-2">
-                  <h1 className="text-sm font-[500]">{notification.message}</h1>
+                <div className="flex flex-col  gap-2 mt-2">
+                  <h1 className="text-sm font-[400]">{notification.message}</h1>
                 </div>
               )}
             </div>

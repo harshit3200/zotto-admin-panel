@@ -40,17 +40,17 @@ export default function ForgetPassword() {
     <div className="min-h-screen w-full flex items-center justify-center bg-white">
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
-        <div className="w-full lg:w-1/2 bg-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
-          <img src={logo} alt="Logo" className="w-40 lg:w-38 mb-10 lg:mb-26" />
+        <div className="w-full lg:w-1/2 bg-white p-10 lg:ps-36 flex flex-col justify-center items-center relative overflow-hidden">
+          <img src={logo} alt="Logo" className="w-40 lg:w-38 mb-10 lg:mt-10 lg:mb-24" />
           <img
             src={pana2}
             alt="Image"
-            className="w-3/4 max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-35"
+            className="w-full max-w-xs lg:max-w-md object-contain hidden sm:block  lg:mb-35"
           />
         </div>
 
         {/* Right Side - Form */}
-        <div className="w-full lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center items-center bg-white text-center">
+        <div className="w-full lg:w-1/2 p-8 lg:pe-36 flex flex-col justify-center items-center bg-white text-center">
           <h1 className="text-3xl lg:text-4xl font-bold mb-10 lg:mb-10">
             Forget Password
           </h1>
@@ -58,10 +58,10 @@ export default function ForgetPassword() {
             {" "}
             No worries! Enter your email address and
           </p>
-          <p className="text-lg lg:text-xl font-semibold   text-gray-700 mb-5 lg:mb-8">
+          <p className="text-lg lg:text-xl font-semibold text-gray-700 mb-5 lg:mb-8">
             we will send you a code to reset password
           </p>
-          <form onSubmit={forgetpasswordFormik.handleSubmit}>
+          <form onSubmit={forgetpasswordFormik.handleSubmit } className="w-full">
             <label
               className="block text-sm text-gray-500 mb-7 font-semibold"
               htmlFor="email"
@@ -73,7 +73,7 @@ export default function ForgetPassword() {
                 type="email"
                 id="email"
                 placeholder="Email"
-                className="w-[90%] p-3 mb-5  lg:mb-8 border border-rose-400 rounded-full focus:outline-none text-center"
+                className="w-[80%] p-3 mb-5  lg:mb-8 border border-rose-400 rounded-full focus:outline-none text-center"
                 value={forgetpasswordFormik.values.email}
                 onChange={forgetpasswordFormik.handleChange}
                 onBlur={forgetpasswordFormik.handleBlur}
